@@ -30,7 +30,7 @@ The gallery uses exactly five featured IDs. The full inventory can grow independ
 
 1. [products.js](../public/js/products.js) supplies two lists. The `wigs` array contains every style. The five entries in `featuredIds` choose the landing page portraits and featured cards.
 2. To add a product, give it a unique ID, name, texture, colour, inches, numeric price and description. Save its picture as `public/images/ID.webp`, replacing ID with the product ID. If a matching rear photo exists, add `ID-back.webp` and set `hasBack: true`. Only feature a style with both views and a wall colour. Keep five valid IDs on the rail.
-3. **Explore all wigs** is a normal link. The browser loads [catalogue.html](../public/catalogue.html). Its [catalogue.js](../public/js/catalogue.js) filters the complete array by search term and texture. It sorts that filtered copy by price or featured status. Subtracting two prices puts the smaller one first. Reversing the subtraction puts the higher one first.
+3. **Explore all wigs** is a normal link. The browser loads [catalogue.html](../public/catalogue.html). Its [catalogue.js](../public/js/catalogue.js) filters the complete array by search term, texture, colour and length. Both dropdowns use the unique values in the product list. Follow the [filter exercise](LEARNING.md) to see how a dropdown value becomes a number. It sorts that filtered copy by price or featured status. Subtracting two prices puts the smaller one first. Reversing the subtraction puts the higher one first.
 4. `slice(start, start + 8)` selects the next eight matches. `insertAdjacentHTML` adds them after the existing cards. Every displayed card still opens the product from the original list. At eight items or fewer the extra button stays hidden.
 5. [reveal.js](../public/js/reveal.js) uses IntersectionObserver to apply a CSS entrance once when a card becomes visible. New batches register with the same observer. Reduced motion and unsupported browsers get visible content without the effect.
 
@@ -38,7 +38,7 @@ For cross-page shopping tests use a single local server origin, such as Live Ser
 
 ## Checks to repeat
 
-- Verify five featured portraits and eight catalogue items. Search for Berry, then choose Curly to test the empty state. Clear filters.
+- Verify five featured portraits and eight catalogue items. Select Natural black, then 20 inches. Expect Body Wave. Choose Curly to test the empty state. Clear filters.
 - Sort by lowest price. Open the first style and compare its name and price with the card. Save it, add it to the bag and return home to check the counts.
 - Temporarily add more products and verify that Show more appends results while the portrait count stays at five. Check a phone-width layout and a desktop layout.
 

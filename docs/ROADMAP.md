@@ -10,7 +10,7 @@ Each phase ends with a demonstration. A phase can take several sessions. Record 
 | 2 · Homepage | HTML header and navigation, then styling, hero and featured wigs | The Shop link reaches the collection. No horizontal scroll at 360px or 1280px. Review a Firebase preview with sample content. |
 | 3 · Catalogue | Represent wigs as objects and render cards from an array | Add one sample object and see exactly one new card with a photograph, name and NGN price. |
 | 4 · Product details | Show a selected wig, its texture, colour, lace type, length options, price and availability | Switching length changes the price and availability together. A sold-out option cannot enter the bag. |
-| 5 · Discovery | Search names and filter by texture or length | Mixed-case searches work, combined filters narrow results and clearing filters restores the list. |
+| 5 · Discovery | Search names and filter by texture, colour and length | Mixed-case searches work, combined filters narrow results and clearing filters restores the list. |
 | 6 · Bag and wishlist | Add, change quantity, remove, save favourites and restore after reload | Two lengths stay separate. Adding the same option twice respects stock. Totals update after removal. |
 | 7 · Checkout rehearsal | Guest contact and delivery form, order summary and simulated confirmation | Missing fields are explained. A test destination produces a visible delivery cost and total. No money moves or personal details are retained. |
 | 8 · Accounts and store management | Review Firebase Authentication. Introduce shared product storage, access rules and owner inventory tools in separate lessons | A shopper cannot change stock. An authorised owner can update a sample item and a second browser sees it. |

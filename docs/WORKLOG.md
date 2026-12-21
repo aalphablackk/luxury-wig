@@ -1,5 +1,11 @@
 # Worklog
 
+## 21 December 2026 · Colour and length filters
+
+- Updated public/catalogue.html, public/css/style.css and public/js/catalogue.js. Both menus read the collection, remove duplicates and work with search, texture, sorting, reset and Show more. No dependencies were added.
+- All 12 browser checks passed, including five distinct colours, seven ordered lengths, mixed-case search, no matches, clearing filters and a temporary larger list with 14 matching items across two batches. Reviewed 340, 390, 820 and 1440 CSS pixel layouts. A physical phone remains untested.
+- Added a [classwork guide](LEARNING.md) and updated the roadmap, preview instructions, README and handoff. Next, explain the difference between a numeric length and the string in the dropdown. Then model two lengths for one style together. The preview still uses one length per style.
+
 ## 21 December 2026 · Landing page and separate catalogue
 
 - Kept the five-photo rail and linked the homepage and menu to the new catalogue. Added three sample styles, a length guide banner, scroll reveals, texture filtering, price sorting and eight-card batches.

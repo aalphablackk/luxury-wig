@@ -1,42 +1,82 @@
-# Build it and explain it
+# Build Luxury from the class exercises
 
-Each lesson starts with a prediction and ends with a small test. Work on one change at a time. If a new technique is needed, explain it separately before adding it to the shop.
+Start with one customer action. Find the closest exercise, predict the result, change one thing and check the page. Then explain what the program read, what changed and what the shopper saw. Use the [roadmap](ROADMAP.md) to keep track of the phases.
 
-## First exercise · Phase 2.1
+## Today's exercise · Find a 20-inch black wig
 
-Create `public/index.html` with a page title, the Luxury name, Home and Shop links, and a heading for Featured wigs. Give each link a matching destination on the same page.
+Open [All wigs](../public/catalogue.html) in a browser. Predict the number of matches at each step before looking at the last column.
 
-Open the page, click Shop, then Home. Try the links again with Tab and Enter. Add enough temporary space between the sections to see the movement if both fit on screen.
-
-**Explain it** — What is the difference between the page title and the visible heading? How does a link know which section to jump to? What breaks if the destination ID changes?
-
-Stop here for review. Styling and JavaScript come later.
-
-## JavaScript we can reuse
-
-| Feature | Familiar technique | Question to answer in your own words |
+| Action | What the code checks | Expected result with the eight examples |
 | --- | --- | --- |
-| Catalogue | Objects, arrays, `forEach()`, template literals and DOM updates | Why keep a stable product ID when the array already has indexes? |
-| Product details | `find()`, conditions and click events | What should appear when the requested ID does not exist? |
-| Search | `filter()`, `toLowerCase()` and `includes()` | Why does search return an array even for one match? |
-| Bag | `find()`, `push()`, `filter()` and `reduce()` | What is the difference between the number of rows and the number of wigs? |
-| Saved bag | `JSON.stringify()`, `localStorage` and `JSON.parse()` | What happens on a different phone? |
-| Delivery form | Input values, `trim()`, `Number()`, conditions and form events | How will the form distinguish an unknown delivery fee from a fee of zero? |
-| Sign-in | Firebase Authentication and promises | Why is signing in insufficient to establish owner permissions? |
+| Select Natural black | Does the colour match? | Four wigs |
+| Keep Natural black and select 20 inches | Does the same wig meet both conditions? | Body Wave, ₦125,000 |
+| Also select Curly | Can that wavy style pass a curly texture check? | No matches |
+| Clear filters | Are all the restrictions gone? | Eight wigs |
+| Select only 20 inches and sort by highest price | Which two wigs match and which costs more? | Mocha Wave, then Body Wave |
 
-Use plain text when displaying customer input. Keep sample data separate from real customer records.
+### Trace the dropdowns
 
-## A bag test to work through by hand
+1. Read two objects in [products.js](../public/js/products.js). Body Wave and Mocha Wave both have `inches: 20`. Their colours differ.
+2. Find `wigs.forEach` in [catalogue.js](../public/js/catalogue.js). The loop checks `includes()` before `push()`, so 20 appears once in the menu. The course registration exercise checked for an existing course object using `find()`. Here the list contains simple numbers.
+3. Follow `addOption()`. It creates an option, assigns a value and visible text, then adds it to the menu. This is the country dropdown idea using local product data. No network request is needed.
+4. Follow `lengthFilter.onchange` to `applyFilters()`. This is where the course search idea returns. Each product passes or fails a test inside `filter()`. The original array stays available for the next search.
+5. Find `showNextBatch()`. It takes up to eight matches with `slice()`, makes the cards with `map()` and updates the count. Filtering happens first so an item in position nine can appear as the first match.
 
-These are invented figures for practice.
+```js
+const lengthMatches = lengthFilter.value === '' || wig.inches === Number(lengthFilter.value);
+```
 
-| Selection | Quantity | Unit price | Line total |
-| --- | ---: | ---: | ---: |
-| Body wave, 16 inches | 2 | ₦80,000 | ₦160,000 |
-| Body wave, 20 inches | 1 | ₦110,000 | ₦110,000 |
+Read that as “accept any length if the menu is empty, or check that the lengths agree.” A dropdown gives us the string `"20"`. The wig stores the number `20`. Strict equality checks the type too. Try `"20" === 20` and `Number("20") === 20` in the console.
 
-Expect **two rows, three wigs and ₦270,000** before delivery. Remove the 16-inch row. The 20-inch row must remain at ₦110,000. A lookup based on the style alone would confuse these selections. Match both the product and its option.
+The final `&&` joins the separate tests. Changing it to `||` would let a product pass on a single match. An empty search string matches every name, so this mistake could let the entire catalogue through.
+
+**Your turn** · In a local copy, change only Mocha Wave from 20 to 26 inches. Predict which lengths will appear, then reload. The dropdown should include both 20 and 26. Explain why 20 survived, then undo the change.
+
+## What the preview already uses
+
+| Starting exercise | Where to look in Luxury | Explain it in your own words |
+| --- | --- | --- |
+| Variables, objects, arrays and student lists | [products.js](../public/js/products.js) uses an array of objects. `featuredIds.map()` and `find()` select five portraits. | Why does changing a price here update both pages? |
+| Calculator and grading conditions | [shop.js](../public/js/shop.js) multiplies quantity by price and adds each line to a running total. Filters compare values and combine conditions. | Why do we calculate with 125000 and format it as ₦125,000 only for display? |
+| Functions, loops, events and HTML output | [index.js](../public/js/index.js) builds the gallery from data and changes the selected look. | What happens when Previous runs on the first portrait? |
+| Registration and product search | [catalogue.js](../public/js/catalogue.js) trims input, changes case and searches with `includes()`. | Why can `filter()` return two waves while `find()` returns only one? |
+| Stopwatch and delayed actions | [index.js](../public/js/index.js) starts and stops the slideshow. [navigation.js](../public/js/navigation.js) delays closing a menu. | What goes wrong if every Play click starts another interval? |
+| Scroll effects | [reveal.js](../public/js/reveal.js) watches cards with `IntersectionObserver` and adds a CSS class as they enter view. | Why register new cards after Show more? |
+| To-do list and browser storage | [shop.js](../public/js/shop.js) toggles a saved ID, removes an item with `filter()` and stores lists using JSON and `localStorage`. | Why can one wig be in the bag twice but appear once in the wishlist? |
+
+The current scripts load separately with `defer`. The browser runs them in page order after parsing the HTML. See the [browser features to review](PREVIEW.md#new-browser-features-to-explain) for the drawer, touch gestures and animation details.
+
+## What we can build together next
+
+| Phase | Start from class | Small working change and test |
+| --- | --- | --- |
+| 4 · Product options | Arrays of objects, `find()`, grading conditions and form events | Give one style two length options with separate prices and stock. Select one, read its price and disable Add to bag at zero stock. Check colour and length against the same option. |
+| 5 · Search with options | Course search and the dropdown exercise | If a style has black 18-inch and brown 20-inch options, a black 20-inch search must exclude that style. |
+| 6 · Bag | Store exercise functions `changeCartQuantity()`, `renderCart()` and `updateCartCount()` | Store an option ID and quantity per row. Use `find()` to update the correct row, then `reduce()` to total quantities. Compare with the current loop. Reload, remove one length and check the other. |
+| 7 · Delivery rehearsal | Contacts form, calculator, country and state menus | Validate required fields using `trim()`. Keep phone numbers as text. Select a Nigerian state and show supported areas using sample data. An unknown fee should block the test order. A confirmed zero fee should work. |
+| 7 · Loading data | API example, JSON, promises and `async/await` | Load a local test file through Live Server with `fetch()`. Check `response.ok`, read `response.json()` and show a retry message if loading fails. Test a missing file. |
+| 8 · Inventory | Store upload, search and delete actions, contacts image preview | Preview a sample image with `FileReader`. Create, list, edit and remove a test product locally. Reject negative prices and fractional stock. Then introduce shared storage and permissions. |
+| 8 · Accounts | Firebase sign-up, sign-in, authentication state and sign-out | Use test accounts. Check what happens after refresh and sign-out. Add a separate test that a shopper cannot update stock. Password reset needs its own implementation. |
+| 9 · Orders | To-do checkboxes, dates and the three-tier notes | Make a practice packing list with dates and mark one order packed. Keep payment status separate. Explain which work belongs in the page, trusted server and database. |
+| 10 · Launch | Firebase Hosting notes | Review a test deployment on a phone, verify both pages and agree on release contents before publishing. |
+
+**Optional practice** · The class and module exercise starts an `Ecommerce` class. After the bag works, try exporting a small `Bag` class and importing it in a separate practice page. Run the same tests against both versions. Keep the simpler implementation if the class adds no useful structure.
+
+## Next exercise · One style, two lengths
+
+The current preview has one length per style and stores one product ID per unit. Work through this separate example on paper first. The figures below are invented for practice.
+
+| Selection | Option ID | Quantity | Unit price | Line total |
+| --- | --- | ---: | ---: | ---: |
+| Body Wave, natural black, 16 inches | wave-black-16 | 2 | ₦80,000 | ₦160,000 |
+| Body Wave, natural black, 20 inches | wave-black-20 | 1 | ₦110,000 | ₦110,000 |
+
+Expect **two rows, three wigs and ₦270,000** before delivery. Remove the 16-inch row. The 20-inch row must remain at ₦110,000. Explain why searching for the name alone could update the wrong row.
 
 ## New lessons before real orders
 
-Shared databases, permission rules, concurrent stock updates and server-side payment checks need their own examples. First demonstrate each with test data. A success message in the browser is insufficient evidence that an order has been paid.
+Firebase sign-in identifies a user. We still need to teach and test shared database permissions, owner access, simultaneous attempts to buy the last unit, trusted price checks and server-side payment verification. Keep private keys and real customer information out of the preview. Use plain text when displaying customer input.
+
+## First HTML exercise for revision
+
+Compare the page title with the visible heading in [index.html](../public/index.html). Use Tab and Enter to follow a section link and then **Explore all wigs**. Explain how a fragment like `#shop` uses an ID, how `href="catalogue.html"` opens another page and how an image uses `src`.

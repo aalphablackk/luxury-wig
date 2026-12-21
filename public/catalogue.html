@@ -62,6 +62,18 @@
           <input type="search" id="find" aria-label="Search the catalogue" placeholder="Search wigs">
         </label>
         <label class="sort">
+          <select id="colour" aria-label="Filter by colour">
+            <option value="">All colours</option>
+          </select>
+          <svg><use href="#chevron"/></svg>
+        </label>
+        <label class="sort">
+          <select id="lengthFilter" aria-label="Filter by length">
+            <option value="">All lengths</option>
+          </select>
+          <svg><use href="#chevron"/></svg>
+        </label>
+        <label class="sort">
           <select id="order" aria-label="Sort wigs">
             <option value="featured">Featured first</option>
             <option value="low">Lowest price</option>
@@ -78,13 +90,15 @@
         <button aria-pressed="false">Wavy</button>
         <button aria-pressed="false">Curly</button>
       </div>
-      <p id="count" role="status"></p>
+      <div class="filter-summary">
+        <button class="link" id="reset" hidden>Clear filters</button>
+        <p id="count" role="status"></p>
+      </div>
     </div>
     <div id="catalogueGrid"></div>
     <div id="empty" hidden>
       <h2>No matching wigs</h2>
-      <p>Try a different texture, name or colour.</p>
-      <button class="link" id="reset">Clear filters</button>
+      <p>Try another colour, length or texture, or clear the filters above.</p>
     </div>
     <button class="primary" id="more" hidden>Show more wigs</button>
   </main>
