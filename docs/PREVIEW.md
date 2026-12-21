@@ -1,0 +1,45 @@
+# How the portrait rail works
+
+Open [the homepage](../public/index.html) in a local browser from the checkout. GitHub's file viewer displays the source. No install, build step, Firebase account or network connection is needed for this preview.
+
+## Try it first
+
+1. Select **Honey Straight**. Its portrait comes forward, the wall changes tone, and the price becomes ₦145,000.
+2. Press **Back**. The same card turns over. Open **Shop this look** to check that the selected view carries into the drawer.
+3. Close the drawer. Press Play to run the five-second slideshow. Pause it or select any other control.
+4. Try **Shop wigs** with the mouse, then use the keyboard. Down opens a menu, Tab moves between items and Escape closes it. Try the bag and wishlist, then refresh.
+
+The photographs are AI-generated examples. Front and back images are separate illustrations. The prices, names and lengths are fictional. Replace each pair with photos of the same physical product before sale.
+
+## Trace one interaction
+
+Read [index.js](../public/js/index.js) alongside [the HTML](../public/index.html). Start with these four functions.
+
+| Function | Input and result | Familiar concept |
+| --- | --- | --- |
+| `buildGallery()` | Loops through five objects and makes one portrait and dot per object | `forEach`, template strings and `innerHTML` |
+| `choose(index)` | Records the selected index, computes each portrait's place and updates the caption and wall | Array indexes, conditions and DOM updates |
+| `move(step)` | Adds +1 or −1 and wraps at the first or last item | Arithmetic and `if` statements |
+| `turn(back)` | Changes a class to turn the centre print around | Boolean values and CSS classes |
+
+**Try this calculation.** With Body Wave selected, the current index is 2. Subtract 2 from the five indexes and the places are −2, −1, 0, 1, 2. The style sheet makes place 0 the widest. Select Honey Straight at index 3 and the first place becomes −3. Adding five wraps it to 2, keeping the first portrait on the rail.
+
+The layout currently expects **five featured looks** with two-word names. Keep that list separate from a future full inventory. Adding a sixth item directly will overlap slots. The order controls the gallery, but the wishlist and bag use stable IDs.
+
+## New browser features to explain
+
+- `dataset.place` writes a data attribute. CSS selectors read the value to position each print. Transitions animate width, position and rotation. No physics library runs here.
+- `classList.toggle('turned', back)` adds or removes one class. Two images sit back-to-back. CSS hides the reverse face and rotates the paper to reveal it.
+- `setInterval` and `clearInterval` start and stop the optional slideshow, much like a stopwatch. Swipes use the start and end touch coordinates. The page keeps normal vertical scrolling.
+- [navigation.js](../public/js/navigation.js) measures the menu button with `getBoundingClientRect()` and changes one panel's width, height and position. Narrow screens use a full-width menu.
+- [shop.js](../public/js/shop.js) uses the browser's `dialog` element for product views and shopping tools. `showModal()` opens it and `close()` dismisses it. Search filters local data. The bag stores a product ID per unit. Browser storage may be unavailable or isolated for local files.
+
+## Design references and limits
+
+The [21st skateboard rail](https://21st.dev/@dhxwhy/components/skate-deck-rail) and [fashion rail](https://21st.dev/@dhxwhy/components/product-rail-gallery) informed the arrangement. The implementation uses original plain JavaScript and CSS. It does not import React, use TypeScript, model collisions or simulate swinging hangers. The Atlas navigation example supplied for the project informed the menu layout and interactions. The original example's travel photos and hosted scripts are absent.
+
+Portrait Edit is a local subset of Playfair Display. See the [font licence](../public/fonts/OFL.txt).
+
+## Next exercise
+
+Predict the opening portrait if you change `current` from 2 to 0. Predict what Previous should display from that starting point, then check both in the browser. Restore the starting value afterwards.

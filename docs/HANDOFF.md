@@ -1,19 +1,16 @@
 # Current handoff
 
-**20 December 2026 · Phase 1 complete · Next up is Phase 2.1**
+**21 December 2026 · Phase 2 · Design preview ready for review**
 
-The store is for a real Nigerian business. Luxury is a temporary name. The visual direction is feminine and premium. The repository currently contains documentation only.
+Branch **preview/luxury-portrait-rail** contains a working alternative to the original static hero. The developer's local exercise and main branch stay separate. The [walkthrough](PREVIEW.md) explains how the gallery and menus work.
 
 ## Next session
 
-**Goal** — Make Home and Shop work on one unstyled page.
+1. Open the preview, compare the hanging portraits and the menu on desktop and phone, and decide what to keep.
+2. Trace `choose(2)`, `move(1)` and `turn(true)` together. Review the developer's own HTML before integrating this preview.
+3. Confirm whether the approved design should be merged into the homepage branch. Check the physical phone swipe, keyboard navigation and real product crops before a Firebase preview.
 
-1. Open the repository locally and check for existing work before editing. If starting fresh, clone the repository. If already cloned, check the current branch and pull the documentation when safe.
-2. Suggested branch for this lesson — `phase-2/homepage`.
-3. Follow the [first exercise](LEARNING.md#first-exercise--phase-21). The developer writes the markup and explains it. Review the smallest change together.
-4. Verify both destinations by mouse and keyboard. Record what passed and what needs another attempt.
-
-Stop for review before adding the hero, styling or product logic. The first Firebase preview comes after the homepage works locally.
+Search, wishlist, product views and bag controls here demonstrate navigation. They do not complete the inventory, stock, order or payment phases. No Firebase project was linked or deployed.
 
 ## Keep the next session easy to resume
 

@@ -1,5 +1,12 @@
 # Worklog
 
+## 21 December 2026 · Phase 2 preview
+
+- Combined a hanging portrait gallery with a shopper-controlled slideshow and an Atlas-inspired dropdown. Added five illustrative front/back pairs, mobile layouts and sample shopping controls.
+- Checked JavaScript syntax. Reviewed layouts in Chromium at 340, 390, 820 and 1440 CSS pixels. Tested selecting a look, switching to its back, opening the product, using navigation and the warm-tones filter, case-insensitive search, wishlist and bag persistence. Two Honey Straight units totalled ₦290,000, then both were removed.
+- Verified Play advances from Body Wave to Honey Straight and Pause stops the timer in the standalone preview. A physical phone and live commerce services remain untested.
+- Next up is a joint review of the [preview](PREVIEW.md). Main remains unchanged.
+
 ## 20 December 2026 · Phase 1
 
 - Agreed on a Nigerian wig store, a luxury feminine look, the working name Luxury and Firebase Hosting.

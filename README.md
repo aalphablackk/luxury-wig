@@ -4,7 +4,9 @@ A mobile-first wig shop for customers in Nigeria. **Luxury** is the working name
 
 The first shopping journey is simple. A customer finds a style, checks the texture and length, sees the exact price in naira and reviews the cost of delivery before ordering.
 
-**Status** · Phase 1 — planning. This repository contains project documentation. There is no running storefront or live checkout yet.
+**Status** · Phase 2 design preview. Open `public/index.html` in your browser from this branch. No package installation or build is needed. The catalogue and bag are local examples. There is no live checkout.
+
+[Try the controls and trace the code](docs/PREVIEW.md)
 
 ## Start here
 

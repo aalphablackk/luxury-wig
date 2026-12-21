@@ -2,7 +2,11 @@
 
 **Agreed direction** · Feminine, high-end and designed first for Nigerian shoppers on phones. The name and the choices below can change as the catalogue develops.
 
-## The first screen
+## Interactive proposal · 21 December
+
+The [branch preview](PREVIEW.md) combines hanging portraits with changing colour, a front/back turn and an optional slideshow. A left-aligned wordmark balances the shopping tools. The central menus share a dark wine panel that changes size and previews styles. A narrow screen shows three portraits at a time. All five remain accessible through controls. The proposal awaits review.
+
+## Original first screen
 
 A customer should see the hair clearly and know where to shop.
 
