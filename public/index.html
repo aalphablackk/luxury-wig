@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luxury — The Wig Edit</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js" defer></script>
   <script src="js/index.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/shop.js" defer></script>
+  <script src="js/reveal.js" defer></script>
 </head>
 <body id="home">
   <!-- Shared outline icons. Each button also has a text label for screen readers. -->
@@ -56,7 +58,7 @@
         <div class="gallery">
           <div id="rail" aria-label="Choose a hairstyle" role="group">
             <div class="rod"></div>
-            <!-- Five buttons are created from the wigs array in index.js. -->
+            <!-- Five buttons are created from the featured list in index.js. -->
           </div>
           <div class="controls">
             <button class="icon prev" aria-label="Previous style" onclick="move(-1)"><svg><use href="#chevron"/></svg></button>
@@ -78,14 +80,22 @@
             <button id="front" aria-pressed="true" onclick="turn(false)">Front</button>
             <button id="back" aria-pressed="false" onclick="turn(true)">Back</button>
           </div>
-          <button class="primary" onclick="showProduct(current)">Shop this look</button>
+          <button class="primary" onclick="showProduct(featured[current], showingBack)">Shop this look</button>
         </div>
       </div>
     </section>
 
     <section id="shop">
-      <div class="row"><h2>Featured wigs</h2><button class="link" onclick="showList('Search')">Explore all wigs</button></div>
+      <div class="row reveal"><h2>Featured wigs</h2><a class="link" href="catalogue.html">Explore all wigs</a></div>
       <div id="products"></div>
+    </section>
+    <section class="feature-banner reveal" aria-labelledby="guide-heading">
+      <img src="images/guide.webp" alt="" loading="lazy">
+      <div>
+        <p class="eyebrow">Wig guide</p>
+        <h2 id="guide-heading">Find your <em>length.</em></h2>
+        <button class="primary" onclick="openGuide('length')">View length guide</button>
+      </div>
     </section>
   </main>
   <footer><a class="logo" href="#home">LUXURY</a><small>Preview collection · Sample imagery and prices</small></footer>

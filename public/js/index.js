@@ -1,33 +1,3 @@
-// Sample products. Their positions in the array give the rail its starting order.
-const wigs = [
-    { id: 'bob', name: 'Sleek Bob', colour: 'Natural black', inches: 10, price: 85000,
-      wall: '#f1ddc6', detail: 'A clean, blunt bob with a centre part and a smooth finish.' },
-    { id: 'copper', name: 'Copper Curls', colour: 'Caramel brown', inches: 14, price: 115000,
-      wall: '#ead3c4', detail: 'Springy shoulder-length curls with warm copper highlights.' },
-    { id: 'wave', name: 'Body Wave', colour: 'Natural black', inches: 20, price: 125000,
-      wall: '#f4d4cb', detail: 'Long, soft waves with a sweeping side part and plenty of movement.' },
-    { id: 'honey', name: 'Honey Straight', colour: 'Honey brown', inches: 22, price: 145000,
-      wall: '#eed3b4', detail: 'A sleek centre part with darker roots and honey-toned lengths.' },
-    { id: 'deep', name: 'Deep Curl', colour: 'Natural black', inches: 18, price: 110000,
-      wall: '#f4d5bd', detail: 'Full, closely defined curls with a softly swept hairline.' }
-];
-
-function byId(id) {
-    return document.getElementById(id);
-}
-
-function money(amount) {
-    return '₦' + amount.toLocaleString('en-NG');
-}
-
-function photo(wig, back) {
-    return 'images/' + wig.id + (back ? '-back' : '') + '.webp';
-}
-
-function description(wig) {
-    return wig.colour + ' · ' + wig.inches + ' inches';
-}
-
 let current = 2; // Start with Body Wave. Counting starts at zero.
 let showingBack = false;
 const rail = byId('rail');
@@ -36,7 +6,7 @@ const rail = byId('rail');
 function buildGallery() {
     let portraits = '';
     let dots = '';
-    wigs.forEach((wig, index) => {
+    featured.forEach((wig, index) => {
         portraits += `
             <button class="print" id="print${index}" aria-label="${wig.name}" onclick="choose(${index})">
                 <span class="hook"></span>
@@ -54,11 +24,11 @@ function buildGallery() {
 // Five possible places, relative to the chosen print. Wrap around at either end.
 function choose(index) {
     current = index;
-    const wig = wigs[current];
-    wigs.forEach((item, i) => {
+    const wig = featured[current];
+    featured.forEach((item, i) => {
         let place = i - current;
-        if (place > 2) place -= wigs.length;
-        if (place < -2) place += wigs.length;
+        if (place > 2) place -= featured.length;
+        if (place < -2) place += featured.length;
         byId('print' + i).dataset.place = place;
         byId('print' + i).setAttribute('aria-pressed', i === current);
         byId('dot' + i).setAttribute('aria-pressed', i === current);
@@ -66,7 +36,11 @@ function choose(index) {
     turn(false);
     byId('hero').style.backgroundColor = wig.wall;
     const words = wig.name.split(' ');
-    byId('name').innerHTML = `${words[0]} <em>${words[1]}</em>`;
+    const lastWord = words.pop();
+    byId('name').textContent = words.join(' ') + ' ';
+    const accent = document.createElement('em');
+    accent.textContent = lastWord;
+    byId('name').appendChild(accent);
     byId('spec').textContent = description(wig);
     byId('price').textContent = money(wig.price);
     // Alternate two identical CSS animations to replay the entrance on each selection.
@@ -75,8 +49,8 @@ function choose(index) {
 
 function move(step) {
     let next = current + step;
-    if (next === wigs.length) next = 0;
-    if (next < 0) next = wigs.length - 1;
+    if (next === featured.length) next = 0;
+    if (next < 0) next = featured.length - 1;
     choose(next);
 }
 

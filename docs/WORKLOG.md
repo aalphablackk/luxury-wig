@@ -1,5 +1,11 @@
 # Worklog
 
+## 21 December 2026 · Landing page and separate catalogue
+
+- Kept the five-photo rail and linked the homepage and menu to the new catalogue. Added three sample styles, a length guide banner, scroll reveals, texture filtering, price sorting and eight-card batches.
+- Verified navigation, scroll reveals, a single-view product and responsive layout in Chromium. A temporary 21-item browser fixture passed the 8, 16 and 21 card checks, search, sort, reset, texture filtering, correct product selection and shared bag and wishlist checks. The fixture is excluded from the preview.
+- Next, review the product data model and agree on real length and stock options. No production deployment.
+
 ## 21 December 2026 · Phase 2 preview
 
 - Combined a hanging portrait gallery with a shopper-controlled slideshow and an Atlas-inspired dropdown. Added five illustrative front/back pairs, mobile layouts and sample shopping controls.

@@ -24,7 +24,24 @@ Read [index.js](../public/js/index.js) alongside [the HTML](../public/index.html
 
 **Try this calculation.** With Body Wave selected, the current index is 2. Subtract 2 from the five indexes and the places are −2, −1, 0, 1, 2. The style sheet makes place 0 the widest. Select Honey Straight at index 3 and the first place becomes −3. Adding five wraps it to 2, keeping the first portrait on the rail.
 
-The layout currently expects **five featured looks** with two-word names. Keep that list separate from a future full inventory. Adding a sixth item directly will overlap slots. The order controls the gallery, but the wishlist and bag use stable IDs.
+The gallery uses exactly five featured IDs. The full inventory can grow independently. Gallery order controls the five slots, while the wishlist and bag use stable IDs.
+
+## How the catalogue grows
+
+1. [products.js](../public/js/products.js) supplies two lists. The `wigs` array contains every style. The five entries in `featuredIds` choose the landing page portraits and featured cards.
+2. To add a product, give it a unique ID, name, texture, colour, inches, numeric price and description. Save its picture as `public/images/ID.webp`, replacing ID with the product ID. If a matching rear photo exists, add `ID-back.webp` and set `hasBack: true`. Only feature a style with both views and a wall colour. Keep five valid IDs on the rail.
+3. **Explore all wigs** is a normal link. The browser loads [catalogue.html](../public/catalogue.html). Its [catalogue.js](../public/js/catalogue.js) filters the complete array by search term and texture. It sorts that filtered copy by price or featured status. Subtracting two prices puts the smaller one first. Reversing the subtraction puts the higher one first.
+4. `slice(start, start + 8)` selects the next eight matches. `insertAdjacentHTML` adds them after the existing cards. Every displayed card still opens the product from the original list. At eight items or fewer the extra button stays hidden.
+5. [reveal.js](../public/js/reveal.js) uses IntersectionObserver to apply a CSS entrance once when a card becomes visible. New batches register with the same observer. Reduced motion and unsupported browsers get visible content without the effect.
+
+For cross-page shopping tests use a single local server origin, such as Live Server. Direct file URLs may have separate storage. The browser currently loads the complete sample data array, even though it displays cards in batches. For a much larger live inventory, move filtering and pagination to the database.
+
+## Checks to repeat
+
+- Verify five featured portraits and eight catalogue items. Search for Berry, then choose Curly to test the empty state. Clear filters.
+- Sort by lowest price. Open the first style and compare its name and price with the card. Save it, add it to the bag and return home to check the counts.
+- Temporarily add more products and verify that Show more appends results while the portrait count stays at five. Check a phone-width layout and a desktop layout.
+
 
 ## New browser features to explain
 

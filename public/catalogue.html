@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All wigs — Luxury</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/shop.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/catalogue.js" defer></script>
+</head>
+<body id="home">
+  <!-- Shared outline icons. Each button also has a text label for screen readers. -->
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.8a5.6 5.6 0 0 0-8 0l-.8.9-.9-.9a5.6 5.6 0 0 0-8 8L12 21l8.8-8.2a5.6 5.6 0 0 0 0-8Z"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.5 7h15l1.4 14H3.1L4.5 7ZM8 8V6a4 4 0 0 1 8 0v2"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header>
+    <button class="icon mobile" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h14"/></svg>
+    </button>
+    <a class="logo" href="index.html" aria-label="Luxury home">LUXURY</a>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <button data-menu="styles" aria-expanded="false" aria-controls="drop">Shop wigs <svg><use href="#chevron"/></svg></button>
+      <button data-menu="edits" aria-expanded="false" aria-controls="drop">Collections <svg><use href="#chevron"/></svg></button>
+      <button data-menu="guide" aria-expanded="false" aria-controls="drop">Wig guide <svg><use href="#chevron"/></svg></button>
+      <div id="drop" hidden>
+        <div id="styles" class="panel" hidden>
+          <div id="styleLinks"></div>
+          <img id="navPhoto" src="images/wave.webp" alt="">
+        </div>
+        <div id="edits" class="panel" hidden>
+          <button onclick="showList('Natural black')"><img src="images/bob.webp" alt="">Natural black</button>
+          <button onclick="showList('Warm tones')"><img src="images/copper.webp" alt="">Warm tones</button>
+        </div>
+        <div id="guide" class="panel" hidden>
+          <button onclick="openGuide('length')">Choosing a length</button>
+          <button onclick="openGuide('texture')">Understanding textures</button>
+          <button onclick="openGuide('care')">Caring for your wig</button>
+        </div>
+      </div>
+    </nav>
+    <div class="actions">
+      <button class="icon" aria-label="Search wigs" onclick="showList('Search')"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="M16 16l5.5 5.5"/></svg></button>
+      <button class="icon" aria-label="Wishlist" onclick="showList('Wishlist')"><svg><use href="#heart"/></svg><span id="savedCount"></span></button>
+      <button class="icon" aria-label="Shopping bag" onclick="showBag()"><svg><use href="#bag"/></svg><span id="bagCount"></span></button>
+    </div>
+  </header>
+
+  <main class="catalogue">
+    <div class="crumb"><a href="index.html">Home</a><span aria-hidden="true"> / </span> All wigs</div>
+    <div class="catalogue-head">
+      <h1>All <em>wigs</em></h1>
+      <div class="tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="M16 16l5.5 5.5"/></svg>
+          <input type="search" id="find" aria-label="Search the catalogue" placeholder="Search wigs">
+        </label>
+        <label class="sort">
+          <select id="order" aria-label="Sort wigs">
+            <option value="featured">Featured first</option>
+            <option value="low">Lowest price</option>
+            <option value="high">Highest price</option>
+          </select>
+          <svg><use href="#chevron"/></svg>
+        </label>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <div id="textures" role="group" aria-label="Filter by texture">
+        <button aria-pressed="true">All</button>
+        <button aria-pressed="false">Straight</button>
+        <button aria-pressed="false">Wavy</button>
+        <button aria-pressed="false">Curly</button>
+      </div>
+      <p id="count" role="status"></p>
+    </div>
+    <div id="catalogueGrid"></div>
+    <div id="empty" hidden>
+      <h2>No matching wigs</h2>
+      <p>Try a different texture, name or colour.</p>
+      <button class="link" id="reset">Clear filters</button>
+    </div>
+    <button class="primary" id="more" hidden>Show more wigs</button>
+  </main>
+  <footer><a class="logo" href="index.html">LUXURY</a><small>Preview collection · Sample imagery and prices</small></footer>
+
+  <dialog id="drawer" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle" tabindex="-1"></h2>
+      <button class="icon" aria-label="Close" onclick="drawer.close()"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="inside"></div>
+  </dialog>
+  <noscript>Turn on JavaScript to explore the collection.</noscript>
+</body>
+</html>

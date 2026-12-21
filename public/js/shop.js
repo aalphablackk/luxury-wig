@@ -15,6 +15,10 @@ let bag = readIds('luxury-bag');
 function refreshCounts() {
     byId('savedCount').textContent = saved.length || '';
     byId('bagCount').textContent = bag.length || '';
+}
+
+function saveShop() {
+    refreshCounts();
     try {
         localStorage.setItem('luxury-saved', JSON.stringify(saved));
         localStorage.setItem('luxury-bag', JSON.stringify(bag));
@@ -24,7 +28,7 @@ function refreshCounts() {
 }
 
 function openDrawer(title, html) {
-    stopShow();
+    if (byId('rail')) stopShow();
     closeMenus();
     byId('drawerTitle').textContent = title;
     inside.innerHTML = html;
@@ -37,15 +41,14 @@ drawer.addEventListener('click', event => {
     if (event.target === drawer && event.clientX < drawer.getBoundingClientRect().left) drawer.close();
 });
 
-function showProduct(i) {
-    const wig = wigs[i];
-    const back = current === i && showingBack;
+function showProduct(wig, back = false) {
+    const i = wigs.indexOf(wig);
     openDrawer(wig.name, `
         <img class="detailPhoto" id="detailPhoto" src="${photo(wig, back)}" alt="${wig.name} ${back ? 'back' : 'front'}">
-        <div class="angles">
+        ${wig.hasBack ? `<div class="angles">
             <button aria-pressed="${!back}" onclick="detailView(${i}, false)">Front</button>
             <button aria-pressed="${back}" onclick="detailView(${i}, true)">Back</button>
-        </div>
+        </div>` : ''}
         <p>${wig.detail}</p>
         <div class="row"><span>${description(wig)}</span><strong>${money(wig.price)}</strong></div>
         <button class="primary" onclick="addToBag(${i})">Add to bag</button>
@@ -68,8 +71,9 @@ function saveLook(i) {
     const wig = wigs[i];
     if (saved.includes(wig.id)) saved = saved.filter(id => id !== wig.id);
     else saved.push(wig.id);
-    refreshCounts();
-    byId('save').textContent = saveLabel(wig);
+    saveShop();
+    if (byId('save')) byId('save').textContent = saveLabel(wig);
+    updateHearts();
 }
 
 function showList(group) {
@@ -84,7 +88,7 @@ function showList(group) {
             if (group === 'Warm tones' && wig.colour === 'Natural black') return;
             const words = (wig.name + ' ' + description(wig)).toLowerCase();
             if (group === 'Search' && !words.includes(byId('query').value.trim().toLowerCase())) return;
-            html += `<button class="result" onclick="showProduct(${i})">
+            html += `<button class="result" onclick="showProduct(wigs[${i}])">
                 <img src="${photo(wig)}" alt=""><span>${wig.name}<small>${description(wig)}</small></span>
                 <strong>${money(wig.price)}</strong></button>`;
         });
@@ -100,14 +104,14 @@ function showList(group) {
 
 function addToBag(i) {
     bag.push(wigs[i].id);
-    refreshCounts();
+    saveShop();
     showBag();
 }
 
 function removeOne(i) {
     const position = bag.indexOf(wigs[i].id);
     if (position !== -1) bag.splice(position, 1);
-    refreshCounts();
+    saveShop();
     showBag();
 }
 
@@ -144,12 +148,44 @@ function openGuide(topic) {
     openDrawer(guides[topic][0], '<p>' + guides[topic][1] + '</p>');
 }
 
-wigs.forEach((wig, i) => {
-    byId('products').innerHTML += `
-        <button onclick="showProduct(${i})">
-            <img src="${photo(wig)}" alt="">
-            <span>${wig.name}</span><small>${description(wig)}</small>
+// Use the full catalogue index even after sorting, searching or filtering the cards.
+function productCard(wig, hearts) {
+    const index = wigs.indexOf(wig);
+    const heart = hearts ? `
+        <button class="icon favourite" data-id="${wig.id}" aria-label="Save ${wig.name}"
+                aria-pressed="${saved.includes(wig.id)}" onclick="saveLook(${index})">
+            <svg><use href="#heart"/></svg>
+        </button>` : '';
+    return `<article class="product reveal">
+        <button class="view" onclick="showProduct(wigs[${index}])">
+            <span class="crop"><img loading="lazy" src="${photo(wig)}" alt=""></span>
+            <span>${wig.name}</span>
+            <small>${description(wig)}</small>
             <strong>${money(wig.price)}</strong>
-        </button>`;
+        </button>
+        ${heart}
+    </article>`;
+}
+
+function updateHearts() {
+    document.querySelectorAll('.favourite').forEach(button => {
+        button.setAttribute('aria-pressed', saved.includes(button.dataset.id));
+    });
+}
+
+if (byId('products')) {
+    byId('products').innerHTML = featured.map(wig => productCard(wig, false)).join('');
+}
+
+// Reload saved items when Back restores an older copy of either page.
+function syncShop() {
+    saved = readIds('luxury-saved');
+    bag = readIds('luxury-bag');
+    refreshCounts();
+    updateHearts();
+}
+window.addEventListener('pageshow', event => {
+    if (event.persisted) syncShop();
 });
+window.addEventListener('storage', syncShop);
 refreshCounts();

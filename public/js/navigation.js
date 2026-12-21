@@ -87,13 +87,17 @@ document.addEventListener('keydown', event => {
 window.addEventListener('resize', closeMenus);
 
 // Preview a hairstyle by hovering over or tabbing to its name.
-wigs.forEach((wig, i) => {
+featured.forEach((wig, i) => {
     const button = document.createElement('button');
     button.textContent = wig.name;
     button.onfocus = button.onpointerenter = function () {
         byId('navPhoto').src = photo(wig, false);
     };
     button.onclick = function () {
+        if (!byId('rail')) {
+            showProduct(wig);
+            return;
+        }
         choose(i);
         closeMenus();
         byId('print' + i).focus({preventScroll:true});
@@ -102,7 +106,7 @@ wigs.forEach((wig, i) => {
     byId('styleLinks').appendChild(button);
 });
 const shopLink = document.createElement('a');
-shopLink.href = '#shop';
+shopLink.href = 'catalogue.html';
 shopLink.textContent = 'All wigs';
 shopLink.onclick = closeMenus;
 byId('styleLinks').appendChild(shopLink);
