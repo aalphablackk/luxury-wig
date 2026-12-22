@@ -1,114 +1,134 @@
+// Homepage only. The selected position belongs to the five featured wigs.
 let current = 2; // Start with Body Wave. Counting starts at zero.
 let showingBack = false;
-const rail = byId('rail');
+const rail = byId("rail");
 
 // Create each print once. Later we only change its position and the details.
 function buildGallery() {
-    let portraits = '';
-    let dots = '';
-    featured.forEach((wig, index) => {
-        portraits += `
-            <button class="print" id="print${index}" aria-label="${wig.name}" onclick="choose(${index})">
-                <span class="hook"></span>
-                <span class="paper">
-                    <img src="${photo(wig, false)}" alt="">
-                    <img class="reverse" src="${photo(wig, true)}" alt="">
-                </span>
-            </button>`;
-        dots += `<button id="dot${index}" aria-label="Show ${wig.name}" onclick="choose(${index})"></button>`;
-    });
-    rail.innerHTML += portraits;
-    byId('dots').innerHTML = dots;
+  let portraits = "";
+  let dots = "";
+  featured.forEach((wig, index) => {
+    portraits += `
+      <button class="print" id="print${index}" aria-label="${wig.name}" onclick="choose(${index})">
+        <span class="hook"></span>
+        <span class="paper">
+          <img src="${photo(wig, false)}" alt="">
+          <img class="reverse" src="${photo(wig, true)}" alt="">
+        </span>
+      </button>`;
+    dots += `<button id="dot${index}" aria-label="Show ${wig.name}" onclick="choose(${index})"></button>`;
+  });
+  rail.innerHTML += portraits;
+  byId("dots").innerHTML = dots;
 }
 
 // Five possible places, relative to the chosen print. Wrap around at either end.
 function choose(index) {
-    current = index;
-    const wig = featured[current];
-    featured.forEach((item, i) => {
-        let place = i - current;
-        if (place > 2) place -= featured.length;
-        if (place < -2) place += featured.length;
-        byId('print' + i).dataset.place = place;
-        byId('print' + i).setAttribute('aria-pressed', i === current);
-        byId('dot' + i).setAttribute('aria-pressed', i === current);
-    });
-    turn(false);
-    byId('hero').style.backgroundColor = wig.wall;
-    const words = wig.name.split(' ');
-    const lastWord = words.pop();
-    byId('name').textContent = words.join(' ') + ' ';
-    const accent = document.createElement('em');
-    accent.textContent = lastWord;
-    byId('name').appendChild(accent);
-    byId('spec').textContent = description(wig);
-    byId('price').textContent = money(wig.price);
-    // Alternate two identical CSS animations to replay the entrance on each selection.
-    byId('caption').classList.toggle('replay');
+  current = index;
+  arrangePortraits();
+  turn(false);
+  showCaption(featured[current]);
+}
+
+function arrangePortraits() {
+  featured.forEach((wig, index) => {
+    let place = index - current;
+    if (place > 2) place -= featured.length;
+    if (place < -2) place += featured.length;
+    byId("print" + index).dataset.place = place;
+    byId("print" + index).setAttribute("aria-pressed", index === current);
+    byId("dot" + index).setAttribute("aria-pressed", index === current);
+  });
+}
+
+// Give the last word of the style name the italic treatment.
+function showCaption(wig) {
+  byId("hero").style.backgroundColor = wig.wall;
+  const words = wig.name.split(" ");
+  const lastWord = words.pop();
+  byId("name").textContent = words.join(" ") + " ";
+  const accent = document.createElement("em");
+  accent.textContent = lastWord;
+  byId("name").appendChild(accent);
+  byId("spec").textContent = description(wig);
+  byId("price").textContent = money(wig.price);
+  // Alternate two identical CSS animations to replay the entrance on each selection.
+  byId("caption").classList.toggle("replay");
 }
 
 function move(step) {
-    let next = current + step;
-    if (next === featured.length) next = 0;
-    if (next < 0) next = featured.length - 1;
-    choose(next);
+  let next = current + step;
+  if (next === featured.length) next = 0;
+  if (next < 0) next = featured.length - 1;
+  choose(next);
 }
 
 function turn(back) {
-    showingBack = back;
-    rail.classList.toggle('turned', back);
-    byId('front').setAttribute('aria-pressed', !back);
-    byId('back').setAttribute('aria-pressed', back);
+  showingBack = back;
+  rail.classList.toggle("turned", back);
+  byId("front").setAttribute("aria-pressed", !back);
+  byId("back").setAttribute("aria-pressed", back);
 }
 
-byId('hero').addEventListener('keydown', event => {
-    stopShow();
-    if (event.key === 'ArrowRight') move(1);
-    if (event.key === 'ArrowLeft') move(-1);
+byId("hero").addEventListener("keydown", (event) => {
+  stopShow();
+  if (event.key === "ArrowRight") move(1);
+  if (event.key === "ArrowLeft") move(-1);
 });
 
 // A horizontal swipe changes looks. Let the page handle vertical scrolling.
-let startX, startY;
-rail.addEventListener('touchstart', event => {
-    startX = event.touches[0].clientX;
-    startY = event.touches[0].clientY;
+let startX;
+let startY;
+rail.addEventListener("touchstart", (event) => {
+  startX = event.touches[0].clientX;
+  startY = event.touches[0].clientY;
 });
-rail.addEventListener('touchend', event => {
-    const x = event.changedTouches[0].clientX - startX;
-    const y = event.changedTouches[0].clientY - startY;
-    if (Math.abs(x) > 42 && Math.abs(x) > Math.abs(y)) {
-        if (event.cancelable) event.preventDefault();
-        stopShow();
-        move(x < 0 ? 1 : -1);
+rail.addEventListener(
+  "touchend",
+  (event) => {
+    const distanceX = event.changedTouches[0].clientX - startX;
+    const distanceY = event.changedTouches[0].clientY - startY;
+    if (Math.abs(distanceX) > 42 && Math.abs(distanceX) > Math.abs(distanceY)) {
+      if (event.cancelable) event.preventDefault();
+      stopShow();
+      move(distanceX < 0 ? 1 : -1);
     }
-}, { passive: false });
-
-buildGallery();
-choose(current);
+  },
+  { passive: false },
+);
 
 // Optional slideshow. It runs only when the visitor explicitly presses Play.
 let timer = null;
-const play = byId('play');
+const play = byId("play");
+
 function stopShow() {
-    clearInterval(timer);
-    timer = null;
-    play.setAttribute('aria-pressed', 'false');
-    play.setAttribute('aria-label', 'Play slideshow');
-    byId('caption').setAttribute('aria-live', 'polite');
+  clearInterval(timer);
+  timer = null;
+  play.setAttribute("aria-pressed", "false");
+  play.setAttribute("aria-label", "Play slideshow");
+  byId("caption").setAttribute("aria-live", "polite");
 }
 
 play.onclick = function () {
-    if (timer !== null) {
-        stopShow();
-        return;
-    }
-    timer = setInterval(() => move(1), 5000);
-    play.setAttribute('aria-pressed', 'true');
-    play.setAttribute('aria-label', 'Pause slideshow');
-    byId('caption').setAttribute('aria-live', 'off');
+  if (timer !== null) {
+    stopShow();
+    return;
+  }
+  timer = setInterval(() => move(1), 5000);
+  play.setAttribute("aria-pressed", "true");
+  play.setAttribute("aria-label", "Pause slideshow");
+  byId("caption").setAttribute("aria-live", "off");
 };
 
-document.addEventListener('click', event => {
-    if (!play.contains(event.target)) stopShow();
+document.addEventListener("click", (event) => {
+  if (!play.contains(event.target)) stopShow();
 });
-document.addEventListener('visibilitychange', stopShow);
+document.addEventListener("visibilitychange", stopShow);
+
+// Render the homepage once. New selections only change the gallery and caption.
+buildGallery();
+choose(current);
+byId("products").innerHTML = featured
+  .map((wig) => productCard(wig, false))
+  .join("");
+watchReveals();
