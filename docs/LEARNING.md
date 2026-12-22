@@ -54,12 +54,12 @@ The current scripts load separately with `defer`. The browser runs them in page 
 
 | Phase | Start from class | Small working change and test |
 | --- | --- | --- |
-| 4 · Product options | Arrays of objects, `find()`, grading conditions and form events | Give one style two length options with separate prices and stock. Select one, read its price and disable Add to bag at zero stock. Check colour and length against the same option. |
+| 4 · Product options | Arrays of objects, `find()`, grading conditions and form events | Give Body Wave the three practice lengths in the [handoff](HANDOFF.md#resume-here), each with its own price and stock. Select one, read its price and disable Add to bag at zero stock. Check colour and length against the same option. |
 | 4 · WhatsApp order draft | Template literals, comparisons and click events | Compose a message from one selected option. Introduce URL encoding separately. Check spaces and special characters in a draft without sending it. |
 | 5 · Search with options | Course search and the dropdown exercise | If a style has black 18-inch and brown 20-inch options, a black 20-inch search must exclude that style. |
 | 6 · Bag | Store exercise functions `changeCartQuantity()`, `renderCart()` and `updateCartCount()` | Store an option ID and quantity per row. Use `find()` to update the correct row, then `reduce()` to total quantities. Compare with the current loop. Reload, remove one length and check the other. |
 | 8 · Data loading | API example, JSON, promises and `async/await` | Practise loading a local sample file with `fetch()` and handling failure. Learn how Firestore reads work in a separate exercise. |
-| 8 · Inventory | Store upload and edit actions, contacts image preview | Compare a local image preview with choosing a Cloudinary image. Use test records to validate prices and stock. Keep sold-out products visible. |
+| 8 · Inventory | Store upload and edit actions, contacts image preview | Compare a local image preview with choosing a Cloudinary image. Use test records to validate prices and stock. Check a colour change loads the right photo. Keep sold-out products visible. |
 | 8 · Accounts | Firebase sign-up, sign-in, auth state and sign-out | Learn anonymous sign-in and account linking. Check that a shopper keeps saved items and cannot change the catalogue. |
 | 10 · Launch | Firebase Hosting notes and to-do checkboxes | Rehearse the manual WhatsApp order steps on a checklist and review both hosted pages on a phone. |
 

@@ -1,6 +1,17 @@
-# Firebase Hosting
+# Firebase Hosting and service limits
 
 **Planned target** · No Firebase project is linked to this repository yet. The current two-page preview runs locally. The steps below are for a future Hosting review after the project is confirmed.
+
+## Service limits
+
+Checked against the provider pages on 22 December 2026. Recheck the project region, service plans and actual usage before launch. Actual costs depend on traffic and usage.
+
+| Service | Published allowance or requirement | Relevance to Luxury |
+| --- | --- | --- |
+| [Firebase Spark](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) | No payment information needed to start | Intended starting plan for the storefront |
+| [Cloud Firestore](https://firebase.google.com/docs/firestore/quotas) | One eligible free database per project, 1 GiB of stored data, 50,000 document reads and 20,000 document writes per day | Estimate catalogue reads and saved-item updates. Eight cards on screen do not guarantee only eight reads. |
+| [Cloudinary Free](https://cloudinary.com/pricing) | 25 monthly credits, up to three users on one account, no card required to start | Track image storage, transformations and delivery. Confirm the owner can use the picker on their phone. |
+| [Cloud Storage for Firebase](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024) | Requires the Blaze billing plan even where usage qualifies for a no-cost allowance | The first release plans to store product photos in Cloudinary. |
 
 ## First preview
 

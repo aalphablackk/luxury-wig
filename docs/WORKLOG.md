@@ -1,5 +1,13 @@
 # Worklog
 
+## 22 December 2026 · Product README and workflow review
+
+- Compared the five submitted documents with [the existing branch documentation](https://github.com/aalphablackk/luxury-wig/commit/38ebabb245871dde89875bdf4174b79f5bde6e61). Kept the tested two-page preview, previous results and Phase 4 starting point. The earlier planning copy described the repository before the storefront existed.
+- Rewrote the [product README](../README.md) around the boutique, shopping journey, release scope and stack. Moved local setup and the source map into the [technical README](README.md).
+- Updated [the workflow](WORKFLOW.md) with guest account recovery, variant IDs, current-price lookups, the photo selection sequence and order restrictions. Added [provider references](FIREBASE.md#service-limits) and [pending release checks](QA.md#planned-release-checks).
+- Checked internal document links, code examples and the existing workbook calculations. Storefront code is unchanged. No browser results, deployment or live service configuration were added.
+- Next, practise the three Body Wave options in the [handoff](HANDOFF.md#resume-here) and explain why each needs its own ID.
+
 ## 22 December 2026 · Readable pages and version 1 workflow
 
 [Commit de04793](https://github.com/aalphablackk/luxury-wig/commit/de047938c1b2221c4e138d3993fd3d51e95e1018)

@@ -1,6 +1,6 @@
 # Preview the landing page and catalogue
 
-[Set up the working branch](HANDOFF.md) · [Review recorded checks](QA.md) · [Trace the filters](LEARNING.md)
+[Set up the working branch](README.md#open-the-right-version) · [Review recorded checks](QA.md) · [Trace the filters](LEARNING.md)
 
 Open [the homepage](../public/index.html) in a local browser from the checkout. GitHub's file viewer displays the source. No install, build step, Firebase account or network connection is needed for this preview.
 

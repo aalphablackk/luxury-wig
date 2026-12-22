@@ -55,4 +55,17 @@ The following 12 checks passed in the filter session. Start each independent sce
 - Test multiple lengths, stock limits and separate bag rows when those features exist. A catalogue filter test cannot establish that stock is enforced.
 - Verify the hosted pages and actual inventory before release. The WhatsApp draft, authentication, shared inventory and manual fulfilment flow have no live test results.
 
-For local setup and the next exercise, see the [handoff](HANDOFF.md). Record new results with the date, commit, browser or device, steps and any remaining failures.
+## Planned release checks
+
+These are acceptance criteria from the [version 1 workflow](WORKFLOW.md). None of these end-to-end scenarios has passed yet. Use sample records and test accounts. Keep customer details out of the worklog.
+
+- [ ] Change a colour and length. The correct photo, price, stock and variant ID follow the selection. A sold-out or incomplete option cannot be added or ordered.
+- [ ] Add two lengths to the bag. Change the price and stock in the catalogue, reload and verify the updated total and quantity limits.
+- [ ] Inspect a WhatsApp draft without sending it. Confirm the recipient, variant and quantity. Check spaces and special characters. Practise a manual price, delivery and payment check with fictitious data.
+- [ ] Link a guest to a new account. Check saved items remain available. Repeat with an existing login, a cancelled login and a failed merge. Retry without duplicating quantities.
+- [ ] Reject a shopper's product writes, cross-account access and attempts to grant admin privileges. Remove a test admin and confirm subsequent writes are denied.
+- [ ] Reject blank product names, invalid or negative prices, and negative or fractional stock. Check both the form and direct database writes. The current draft rules have validation gaps.
+- [ ] On the owner's phone, pick an existing Cloudinary image. Save a sample wig and confirm a second device displays the correct image. Verify the agreed photo size limits.
+- [ ] Restore a catalogue backup in a test environment and rehearse restoring a prior Hosting release.
+
+For [local setup](README.md#open-the-right-version) and the next exercise, see the [handoff](HANDOFF.md). Record new results with the date, commit, browser or device, steps and any remaining failures.

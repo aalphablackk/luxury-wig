@@ -1,77 +1,106 @@
-# Luxury agreed workflow
+# Luxury · Version 1 workflow
 
-**22 December 2026 · Version 1 plan** · The local preview already supports browsing, filters, a basic bag and wishlist. All products are samples. The accounts, cloud storage, admin tools, Cloudinary picker and WhatsApp order flow below remain planned.
+[Product overview](../README.md) · [Roadmap](ROADMAP.md) · [Technical README](README.md) · [Launch checks](QA.md#planned-release-checks)
 
-[Current implementation](HANDOFF.md) · [Build phases](ROADMAP.md) · [Verification record](QA.md)
+**Current preview** · Shoppers can browse eight sample wigs, filter the catalogue and save a bag or wishlist in their browser. The workflow below describes the planned release. Account linking, admin access, live inventory and WhatsApp ordering have yet to be implemented and tested.
 
 ## Services
 
-| Service | Job |
+| Service | Responsibility |
 | --- | --- |
-| Firebase Hosting | Serves the website |
-| Firebase Authentication | Guest (anonymous), shopper and admin sign-in |
-| Cloud Firestore | Products, carts, wishlists, admin list |
-| Cloudinary | Product photos |
-| WhatsApp | All version 1 orders |
+| Firebase Hosting | Serve the home and catalogue pages |
+| Firebase Authentication | Identify guests, registered shoppers and staff |
+| Cloud Firestore | Store products, stock, saved items and the admin list |
+| Cloudinary | Store product photos and supply images to the storefront |
+| WhatsApp | Handle all version 1 enquiries and orders |
 
-## Roles
+The [service limits](FIREBASE.md#service-limits) explain the planned use of Spark and Cloudinary Free.
 
-- A **shopper** browses without an account. An anonymous ID keeps their cart and wishlist together. If they sign up with email or Google, link the anonymous account to retain saved items.
-- An **admin** signs in normally and has a document at `admins/{userId}`, created in the Firebase console. Delete the document to remove access.
+## Products and variants
 
-## Adding a product
+A **product** is a style such as Body Wave. A **variant** is a specific combination the customer can buy. Each combination has a stable ID. A change in price or stock leaves that ID intact. Cap size and density also belong in the combination when they affect price or availability.
 
-1. Upload the photo in the Cloudinary dashboard.
-2. Sign in to the website as admin.
-3. Choose **Add product**, then **Choose photo** (Cloudinary Media Library widget).
-4. Enter the name, texture, lengths, colours, prices and stock, then save.
-
-Admins edit variants and photos later. Sold-out wigs stay listed as out of stock. Each colour gets its own photo.
-
-```mermaid
-flowchart TD
-    A[Upload photo to Cloudinary] --> B[Admin signs in to website]
-    B --> C[Pick photo and enter details]
-    C --> D{In admins list?}
-    D -- Yes --> E[Saved in Firestore]
-    D -- No --> F[Rejected]
-    E --> G[Shopper sees product]
-```
-
-## Product data
+This example uses the same practice prices and stock counts as the [Phase 4 handoff](HANDOFF.md#resume-here). These are fictional values. The current page still uses one `inches` field per style. The planned records store a numeric `length` in inches on each variant.
 
 ```js
 const product = {
-  name: "Body Wave Lace Front",
-  texture: "body wave",
-  image: "<cloudinary url>",
+  id: "wave",
+  name: "Body Wave",
+  texture: "Wavy",
+  image: "<Cloudinary URL for Natural black>",
   variants: [
-    { id: "bw-16-black", length: 16, colour: "black", price: 80000, stock: 3 }
+    { id: "wave-black-16", length: 16, colour: "Natural black", price: 85000, stock: 5 },
+    { id: "wave-black-18", length: 18, colour: "Natural black", price: 105000, stock: 3 },
+    { id: "wave-black-20", length: 20, colour: "Natural black", price: 125000, stock: 0 }
   ]
 };
 ```
 
-### From the preview to variants
+The catalogue shows one card per style. A combined filter must match a single variant. On the product view, the selected variant determines the price, stock and matching colour photo. Sold-out choices stay visible. Each colour needs its own image. This one-colour example leaves the storage format for multiple colour photos open.
 
-The preview uses a single `inches`, `colour` and `price` per product. The planned `variants` array groups each available combination of length, colour, price and stock under one product. A variant ID distinguishes bag rows. The example above has one image. Before supporting multiple colours, choose a photo mapping for each colour and include it in the access and validation tests.
+## Guest and shopper accounts
 
-## Ordering
+Browsing requires no registration. In the planned release, Firebase gives a guest an anonymous user ID for their bag and wishlist.
 
-Version 1 takes orders on WhatsApp only. There is no website checkout or order database.
+| Situation | Expected behaviour |
+| --- | --- |
+| Guest creates a new account | Link the guest to the new email credential with `linkWithCredential` or to Google with `linkWithPopup`. Keep the same user ID and saved items. |
+| Credentials belong to an existing account | Retain the guest selections before changing accounts. Authenticate the shopper into the existing account, then merge by variant ID. Recheck quantities against stock. Keep the guest copy until saving succeeds. |
+| Sign-in is cancelled or a merge fails | Preserve the guest selections for retry. A retry must avoid adding the same quantities twice. |
 
-1. Shopper picks a wig, length and colour.
-2. **Order on WhatsApp** opens a pre-filled message (`https://wa.me/234...?text=...`). The shopper presses send.
-3. The business confirms price, stock, delivery area and fee in the chat.
-4. Shopper pays by bank transfer or another agreed method. The business verifies the money arrived, not just a screenshot.
-5. Dispatch, then the admin updates stock.
+The bag stores a variant ID and quantity per row. A wishlist needs one copy of each selected variant ID. On reload, retrieve current prices and stock. Show changes or unavailable items before the shopper proceeds. The preview currently stores a product ID per unit, so ambiguous older selections will need the shopper to choose a variant.
 
-- **Last wig** · first verified payment gets it. Tell other buyers before they pay (to confirm with the owner).
-- **Refunds and returns** · handled in the chat, following a written policy.
-- **Customer details** · keep chats and the order list private and delete what is no longer needed.
+See [Firebase account linking](https://firebase.google.com/docs/auth/web/account-linking). The project still needs a tested merge and recovery strategy.
+
+## Admin and photography
+
+An administrator signs in through Firebase. The owner grants access by creating `admins/{uid}` in the Firebase console using the account's Firebase user ID. An email address cannot serve as that document ID. Removing the record revokes future admin writes under the draft rules.
+
+The admin uploads photos in the Cloudinary dashboard first. The website's **Choose photo** control opens the [Media Library widget](https://cloudinary.com/documentation/media_library_widget) to select an existing asset. Cloudinary may require its own sign-in. The storefront needs no public upload preset for this flow.
+
+```mermaid
+sequenceDiagram
+    actor Admin
+    participant Page as Admin page
+    participant Auth as Firebase Auth
+    participant Media as Cloudinary
+    participant DB as Firestore
+    Admin->>Page: Sign in
+    Page->>Auth: Authenticate
+    Auth-->>Page: User ID
+    Admin->>Page: Choose photo
+    Page->>Media: Open Media Library
+    Admin->>Media: Select an uploaded image
+    Media-->>Page: Image URL
+    Admin->>Page: Enter product details and options
+    Page->>DB: Save product
+    DB->>DB: Check admin membership
+    alt Authorised
+        DB-->>Page: Saved
+    else Unauthorised
+        DB-->>Page: Permission denied
+    end
+```
+
+After a successful save, a second device should see the product from Firestore and load the correct photo from Cloudinary. Admins can later change variants and photos. Agree on a maximum image width and file size before uploading real stock. Load off-screen images only as needed to limit mobile data use.
+
+## WhatsApp ordering
+
+1. The shopper selects a complete, available variant and a valid quantity. Disable **Add to bag** and **Order on WhatsApp** when the combination is missing or sold out. Recheck availability when the shopper acts.
+2. The order button opens a draft containing the style, length, colour and quantity, plus any relevant cap size or density. The customer decides whether to send it. Opening a draft does not reserve stock.
+3. The business checks the current price and stock independently of the editable message. It confirms the delivery area, fee and total before requesting payment. An unsupported destination needs a separate response.
+4. The shopper pays by an agreed method. The business checks its account for receipt of funds before dispatch. A screenshot alone is insufficient.
+5. The business dispatches the order and the admin updates the stock. Returns and refunds follow the written policy in chat.
+
+**Link format** · Use `https://wa.me/<number>?text=<encoded-message>`. For a Nigerian mobile number, replace the initial local zero with `234`. Use digits only and URL-encode the message. See [WhatsApp click to chat](https://faq.whatsapp.com/5913398998672934). Use only the owner-confirmed number for live orders.
+
+**Last item** · The proposed policy gives the last unit to the first verified payment. The owner must confirm this policy and decide how to alert other buyers before they pay, especially while the website still shows stock.
+
+Version 1 has no website checkout or order database. Keep customer chats and any manual fulfilment list private. Agree on a retention period and collect only information needed for delivery.
 
 ## Firestore rules for review
 
-**Draft only.** This example is documentation. It has not been configured, deployed or tested. The update check restricts which top-level fields can change. It does not validate individual variants, numeric ranges or image URLs. Before connecting a real catalogue, test invalid records, unauthorised writes, access across two shopper accounts and admin removal with isolated test data.
+**Untested draft.** These rules appear here for review only. The website cannot assign admins or delete products under this draft. An admin can create products and update only the top-level `variants` and `image` fields. Hiding an admin button alone would leave the data unprotected.
 
 ```
 rules_version = '2';
@@ -100,30 +129,14 @@ service cloud.firestore {
 }
 ```
 
-## Security
+The draft does not validate new product fields, individual variants, prices, stock or image URLs. Its user path permits broad access to a user's own subtree. Review that scope before deciding the final document paths. Test invalid writes directly against the rules as well as through the form. Revisit the field list if colour photos require a new field. See [Firestore field controls](https://firebase.google.com/docs/firestore/security/rules-fields).
 
-- Never put the Cloudinary API secret in code, Firestore or GitHub.
-- Turn on two-step verification for Google, GitHub and Cloudinary.
-- Keep customer details out of the repo and collect only what delivery needs.
-- Give the owner their own Cloudinary user.
+## Account and data safeguards
 
-## Build order
+- Keep Cloudinary's API secret out of browser code, Firestore, GitHub and public documentation. Revoke and replace it if exposed.
+- Give the owner a separate Cloudinary login. Enable two-step verification on Google, GitHub and Cloudinary.
+- Keep shared customer data out of local practice examples and repository history.
 
-1. Homepage (Phase 2)
-2. Catalogue and product details, with the WhatsApp button (Phases 3 and 4)
-3. Adapt search, cart and wishlist in `localStorage` to variants (Phases 5 and 6)
-4. Firebase accounts, Firestore and admin page (Phase 8)
-5. Launch (Phase 10)
+## Decisions still open
 
-**Later** · website checkout, online payments and order storage (Phases 7 and 9).
-
-## Still open
-
-- Delivery areas, fees, dispatch times and support number
-- Written refund and return policy
-- Brand name, real photos, prices and stock
-- Accepted payment methods
-- Owner's approval of the last-wig rule
-- Price and stock validation inside the variants list (the rules above do not check it)
-- Privacy notice and how long to keep customer details
-- Backups of product data
+The [roadmap](ROADMAP.md#decisions-required-before-launch) tracks business information, photo limits, stock allocation, data validation, permissions, privacy and recovery. The [release checks](QA.md#planned-release-checks) remain pending.

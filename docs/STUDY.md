@@ -2,7 +2,7 @@
 
 **Goal** · Explain how a shopper gets from the homepage to one matching wig and why the bag shows the right total. Start with lesson 1. Each lesson takes about ten minutes.
 
-Open the [local preview](HANDOFF.md#open-the-right-version) alongside your editor. The class filenames below refer to your own copy of `Javascript.zip`. Each linked file opens the corresponding shop code. The short snippets are for practice. Type them yourself in the browser console on the indicated page, one expression at a time. They leave the store data unchanged.
+Open the [local preview](README.md#open-the-right-version) alongside your editor. The class filenames below refer to your own copy of `Javascript.zip`. Each linked file opens the corresponding shop code. The short snippets are for practice. Type them yourself in the browser console on the indicated page, one expression at a time. They leave the store data unchanged.
 
 For each exercise, **predict the answer first**, try it, then open the answer. If your prediction differs, explain which line changed your mind.
 
