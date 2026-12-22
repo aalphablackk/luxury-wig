@@ -1,6 +1,14 @@
-# How the portrait rail works
+# Preview the landing page and catalogue
+
+[Set up the working branch](HANDOFF.md) · [Review recorded checks](QA.md) · [Trace the filters](LEARNING.md)
 
 Open [the homepage](../public/index.html) in a local browser from the checkout. GitHub's file viewer displays the source. No install, build step, Firebase account or network connection is needed for this preview.
+
+## How the readable project fits together
+
+The supplied ZIP included a full copy of the product data, menus, shopping tools and scroll effects in each page script. In the branch those shared sections live once in `products.js`, `navigation.js`, `shop.js` and `reveal.js`. The last deferred script is specific to the page. The homepage draws five cards. The catalogue draws the filtered list. Both use the same `productCard()` function.
+
+All 14 supplied WebP files matched the existing images byte for byte. The branch keeps readable filenames such as `wave.webp` and `wave-back.webp`, plus the local Playfair font files and licence. HTML and JavaScript point to these files directly. No image data or font licence text is embedded in the page code.
 
 ## Try it first
 
@@ -18,7 +26,7 @@ Read [index.js](../public/js/index.js) alongside [the HTML](../public/index.html
 | Function | Input and result | Familiar concept |
 | --- | --- | --- |
 | `buildGallery()` | Loops through five objects and makes one portrait and dot per object | `forEach`, template strings and `innerHTML` |
-| `choose(index)` | Records the selected index, computes each portrait's place and updates the caption and wall | Array indexes, conditions and DOM updates |
+| `choose(index)` | Records the index, calls `arrangePortraits()`, returns to the front and calls `showCaption()` | Array indexes, conditions and DOM updates |
 | `move(step)` | Adds +1 or −1 and wraps at the first or last item | Arithmetic and `if` statements |
 | `turn(back)` | Changes a class to turn the centre print around | Boolean values and CSS classes |
 
@@ -57,6 +65,6 @@ The [21st skateboard rail](https://21st.dev/@dhxwhy/components/skate-deck-rail) 
 
 Portrait Edit is a local subset of Playfair Display. See the [font licence](../public/fonts/OFL.txt).
 
-## Next exercise
+## Optional gallery exercise
 
 Predict the opening portrait if you change `current` from 2 to 0. Predict what Previous should display from that starting point, then check both in the browser. Restore the starting value afterwards.

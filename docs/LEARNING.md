@@ -1,8 +1,12 @@
 # Build Luxury from the class exercises
 
+For practice, open the [study workbook](STUDY.md). This page maps the class exercises to the project.
+
 Start with one customer action. Find the closest exercise, predict the result, change one thing and check the page. Then explain what the program read, what changed and what the shopper saw. Use the [roadmap](ROADMAP.md) to keep track of the phases.
 
-## Today's exercise · Find a 20-inch black wig
+**Where to resume** · Start with the [Phase 4 exercise](HANDOFF.md) on three lengths of Body Wave. The filter walkthrough below explains the existing preview. The two-length bag calculation later in this guide is a separate Phase 6 exercise with different practice prices.
+
+## Filter revision · Find a 20-inch black wig
 
 Open [All wigs](../public/catalogue.html) in a browser. Predict the number of matches at each step before looking at the last column.
 
@@ -51,18 +55,19 @@ The current scripts load separately with `defer`. The browser runs them in page 
 | Phase | Start from class | Small working change and test |
 | --- | --- | --- |
 | 4 · Product options | Arrays of objects, `find()`, grading conditions and form events | Give one style two length options with separate prices and stock. Select one, read its price and disable Add to bag at zero stock. Check colour and length against the same option. |
+| 4 · WhatsApp order draft | Template literals, comparisons and click events | Compose a message from one selected option. Introduce URL encoding separately. Check spaces and special characters in a draft without sending it. |
 | 5 · Search with options | Course search and the dropdown exercise | If a style has black 18-inch and brown 20-inch options, a black 20-inch search must exclude that style. |
 | 6 · Bag | Store exercise functions `changeCartQuantity()`, `renderCart()` and `updateCartCount()` | Store an option ID and quantity per row. Use `find()` to update the correct row, then `reduce()` to total quantities. Compare with the current loop. Reload, remove one length and check the other. |
-| 7 · Delivery rehearsal | Contacts form, calculator, country and state menus | Validate required fields using `trim()`. Keep phone numbers as text. Select a Nigerian state and show supported areas using sample data. An unknown fee should block the test order. A confirmed zero fee should work. |
-| 7 · Loading data | API example, JSON, promises and `async/await` | Load a local test file through Live Server with `fetch()`. Check `response.ok`, read `response.json()` and show a retry message if loading fails. Test a missing file. |
-| 8 · Inventory | Store upload, search and delete actions, contacts image preview | Preview a sample image with `FileReader`. Create, list, edit and remove a test product locally. Reject negative prices and fractional stock. Then introduce shared storage and permissions. |
-| 8 · Accounts | Firebase sign-up, sign-in, authentication state and sign-out | Use test accounts. Check what happens after refresh and sign-out. Add a separate test that a shopper cannot update stock. Password reset needs its own implementation. |
-| 9 · Orders | To-do checkboxes, dates and the three-tier notes | Make a practice packing list with dates and mark one order packed. Keep payment status separate. Explain which work belongs in the page, trusted server and database. |
-| 10 · Launch | Firebase Hosting notes | Review a test deployment on a phone, verify both pages and agree on release contents before publishing. |
+| 8 · Data loading | API example, JSON, promises and `async/await` | Practise loading a local sample file with `fetch()` and handling failure. Learn how Firestore reads work in a separate exercise. |
+| 8 · Inventory | Store upload and edit actions, contacts image preview | Compare a local image preview with choosing a Cloudinary image. Use test records to validate prices and stock. Keep sold-out products visible. |
+| 8 · Accounts | Firebase sign-up, sign-in, auth state and sign-out | Learn anonymous sign-in and account linking. Check that a shopper keeps saved items and cannot change the catalogue. |
+| 10 · Launch | Firebase Hosting notes and to-do checkboxes | Rehearse the manual WhatsApp order steps on a checklist and review both hosted pages on a phone. |
+
+The contact form, state and city dropdowns and calculator can support a later checkout exercise. On-site checkout and online payment handling are outside version 1. See the [workflow](WORKFLOW.md).
 
 **Optional practice** · The class and module exercise starts an `Ecommerce` class. After the bag works, try exporting a small `Bag` class and importing it in a separate practice page. Run the same tests against both versions. Keep the simpler implementation if the class adds no useful structure.
 
-## Next exercise · One style, two lengths
+## Phase 6 practice · One style, two lengths
 
 The current preview has one length per style and stores one product ID per unit. Work through this separate example on paper first. The figures below are invented for practice.
 
@@ -73,9 +78,9 @@ The current preview has one length per style and stores one product ID per unit.
 
 Expect **two rows, three wigs and ₦270,000** before delivery. Remove the 16-inch row. The 20-inch row must remain at ₦110,000. Explain why searching for the name alone could update the wrong row.
 
-## New lessons before real orders
+## New lessons for this workflow
 
-Firebase sign-in identifies a user. We still need to teach and test shared database permissions, owner access, simultaneous attempts to buy the last unit, trusted price checks and server-side payment verification. Keep private keys and real customer information out of the preview. Use plain text when displaying customer input.
+Use mock data to study owner permissions, account linking and stock checks first. For version 1 the business confirms availability and verifies payment manually. Server-side payment verification belongs to a future online payment lesson. Keep private keys and real customer information out of the preview. Use plain text when displaying customer input.
 
 ## First HTML exercise for revision
 

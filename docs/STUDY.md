@@ -1,0 +1,206 @@
+# Study Luxury with your JavaScript exercises
+
+**Goal** · Explain how a shopper gets from the homepage to one matching wig and why the bag shows the right total. Start with lesson 1. Each lesson takes about ten minutes.
+
+Open the [local preview](HANDOFF.md#open-the-right-version) alongside your editor. The class filenames below refer to your own copy of `Javascript.zip`. Each linked file opens the corresponding shop code. The short snippets are for practice. Type them yourself in the browser console on the indicated page, one expression at a time. They leave the store data unchanged.
+
+For each exercise, **predict the answer first**, try it, then open the answer. If your prediction differs, explain which line changed your mind.
+
+## Where to start reading
+
+Read each HTML page from its main heading to the controls. Then find the script tags at the top. The browser runs the deferred scripts in their listed order after parsing the page. The shared scripts supply data, navigation, shopping actions and scroll effects. Read the last script for what makes each page different.
+
+| Action | Follow these functions in order | What changes |
+| --- | --- | --- |
+| Click Next on the [homepage](../public/js/index.js) | `move(1)` → `choose()` → `arrangePortraits()`, `turn(false)`, `showCaption()` | The next portrait comes forward and its name, colour and price appear. |
+| Select a [catalogue](../public/js/catalogue.js) length | `applyFilters()` → `sortMatches()` → `showNextBatch()` → `updateResultCount()` | Matching cards and the result count change together. |
+| Add a wig in [shop.js](../public/js/shop.js) | `addToBag()` → `saveShop()` → `showBag()` | One product ID is added and the subtotal is calculated again. |
+
+## 1 · How does the browser know what to open?
+
+**Class revision** · HTML attributes and `document.getElementById()` in the course registration exercise. Open [index.html](../public/index.html) and search for “Explore all wigs”.
+
+```html
+<a class="link" href="catalogue.html">Explore all wigs</a>
+```
+
+The text between the tags is what the shopper reads. The browser follows the address in `href`. An image uses `src` to load its picture. The page uses an `id` to identify a particular element.
+
+**Try on the homepage.** What do these expressions return? What changes if you click Next and repeat them?
+
+```js
+document.getElementById('price').textContent
+byId('price').textContent
+```
+
+<details>
+<summary>Check your explanation</summary>
+
+Both return ₦125,000 on the original Body Wave screen and ₦145,000 on Honey Straight. The helper `byId()` in [products.js](../public/js/products.js) calls `document.getElementById()`. Both expressions read the same element. Its content changes when the selected wig changes.
+
+A link to `#shop` points to an element on the current page. The catalogue link loads a separate HTML document. A missing ID makes the lookup return `null`, so trying to read its text would fail.
+
+</details>
+
+## 2 · Why are there five portraits and eight products?
+
+**Class revision** · Arrays, objects and callbacks in `index.js`, then the duplicate lookup in `course registration/index.js`. Find `wigs`, `featuredIds` and `featured` in [products.js](../public/js/products.js).
+
+A wig object keeps related properties together. An array keeps several wig objects in order. An index identifies a position. An ID such as `'wave'` identifies a particular product even after sorting.
+
+**Try on either page.** Predict whether each result is a number, a string, an object or an array.
+
+```js
+wigs.length
+featured[2].name
+wigs.find(wig => wig.id === 'wave')
+wigs.filter(wig => wig.inches === 20).map(wig => wig.name)
+```
+
+<details>
+<summary>Check the four results and explain the arrow</summary>
+
+1. The number `8`. The homepage selects five of those products.
+2. The string `"Body Wave"`. Array indexes start at zero, so position 2 is the third item.
+3. One object with the ID `wave`. If nothing matches, `find()` returns `undefined`.
+4. The array `["Body Wave", "Mocha Wave"]`. With no matches, `filter()` returns an empty array.
+
+In `wig => wig.inches === 20`, the name before the arrow represents the current object. The expression after the arrow returns true or false. The filter keeps objects that return true. The final `map()` takes the name from each one.
+
+</details>
+
+**Defend it aloud** · A shopper sorts by price. Why could saving “the first item” in a wishlist restore the wrong wig tomorrow?
+
+## 3 · What happens when a shopper selects 20 inches?
+
+**Class revision** · The menus in `api.html`, the search in `course registration/index.js` and the conditions in `Grading/index.js`. Follow `addOption()`, `lengthFilter.onchange` and `applyFilters()` in [catalogue.js](../public/js/catalogue.js).
+
+The products supply the menu options. The loop uses `includes()` to see whether it already collected a length. Only a new length gets added with `push()`. A change event runs the filtering function.
+
+**Try on All wigs.** Clear filters and choose only 20 inches. Read the first two results carefully.
+
+```js
+lengthFilter.value
+typeof lengthFilter.value
+20 === lengthFilter.value
+20 === Number(lengthFilter.value)
+matches.map(wig => wig.name)
+```
+
+Now choose Natural black as well. Run the last expression again. Try Curly and repeat it once more.
+
+<details>
+<summary>Check the results and trace the conditions</summary>
+
+The menu returns `"20"` as a string. Strict equality gives `false` until `Number()` converts it. The final expression lists both waves, then just Body Wave, then an empty array.
+
+| Wig | Is it 20 inches? | Is it Natural black? | Does it pass both? |
+| --- | --- | --- | --- |
+| Body Wave | Yes | Yes | Yes |
+| Mocha Wave | Yes | No | No |
+| Deep Curl | No | Yes | No |
+
+Within a single filter, `||` accepts either an empty menu or a matching value. Between filters, `&&` requires every active condition to pass. Clearing the filters works because `filter()` returns a new array and leaves the original collection available.
+
+</details>
+
+**Find the bug.** A student writes `lengthFilter.onchange = applyFilters()`. Why might the page look right on first load but ignore later changes?
+
+<details>
+<summary>Reveal the repair</summary>
+
+The parentheses run the function immediately. It returns no value for the browser to call later. Use `lengthFilter.onchange = applyFilters` to pass the function itself. The separate `applyFilters()` at the bottom draws the first result.
+
+</details>
+
+## 4 · How does the gallery move and why do cards appear on scroll?
+
+**Class revision** · Compare the timer in `Stopwatch/index.js` with [index.js](../public/js/index.js). Compare the scroll effect in `firebase/(public)/script.js` with [reveal.js](../public/js/reveal.js).
+
+**Try on the homepage.** Select Sleek Bob and press Previous. Predict the new index. Then press Play, watch one change and press Pause. Locate the lines that start and stop the timer.
+
+<details>
+<summary>Check the sequence</summary>
+
+Sleek Bob is at index 0. Subtracting 1 gives −1, so `move()` replaces it with `featured.length - 1`, which is 4. Deep Curl appears. Play schedules `move(1)` every 5,000 milliseconds. From index 4, the next step wraps to 0. Pause calls `clearInterval(timer)`.
+
+The card entrance uses a different trigger. `IntersectionObserver` reports when the card enters view. JavaScript adds the `visible` class and stops watching that card. CSS handles the visual transition. Adding another batch of cards requires watching the new elements too.
+
+</details>
+
+**Explain the order.** Imagine 21 wigs where only item 17 is burgundy. Why should `filter()` run before `slice(0, 8)`?
+
+<details>
+<summary>Check your reasoning</summary>
+
+Taking only the first eight products would miss item 17. Filtering the complete array first places the matching product in the first batch. The preview loads the sample data together and limits the number of cards shown.
+
+</details>
+
+## 5 · Why can two wigs occupy one bag row?
+
+**Class revision** · Compare `renderCart()` and `updateCartCount()` in `ecommercestore/index.js` with `showBag()` in [shop.js](../public/js/shop.js). Revisit `storage.js` and the calculator exercise.
+
+**Try on either page.** This practice array is separate from your saved bag. Calculate the total by hand before evaluating the code.
+
+```js
+const practiceBag = ['wave', 'wave', 'bob'];
+let practiceTotal = 0;
+
+wigs.forEach(wig => {
+    const quantity = practiceBag.filter(id => id === wig.id).length;
+    practiceTotal += quantity * wig.price;
+});
+
+money(practiceTotal)
+```
+
+How many units are in this bag? How many different styles? Why multiply before formatting the price?
+
+<details>
+<summary>Check the calculation</summary>
+
+| Style | Quantity | Price | Total |
+| --- | ---: | ---: | ---: |
+| Body Wave | 2 | ₦125,000 | ₦250,000 |
+| Sleek Bob | 1 | ₦85,000 | ₦85,000 |
+
+Three units, two styles, **₦335,000**. Each loop counts how many IDs match the current wig. The other six styles contribute zero. `+=` adds the line total to the running amount. `money()` turns the final number into display text.
+
+The preview stores an ID for each unit. The class cart also demonstrates `reduce()`, which we can revisit when bag rows hold quantities. A wishlist needs a single copy of each saved ID.
+
+</details>
+
+**Storage check.** Predict the difference between `JSON.stringify(practiceBag)` and `JSON.parse(JSON.stringify(practiceBag))`.
+
+<details>
+<summary>Reveal the answer</summary>
+
+The first gives text suitable for browser storage. The second reads that text back into an array. The saved bag belongs to that browser and site. Another device needs shared storage to retrieve it. A shopping bag alone cannot confirm an order or reserve stock.
+
+</details>
+
+## Before Phase 4 · Explain it without your editor
+
+Score one point per answer you can explain aloud and demonstrate. Revisit any lesson where you need the answer panel.
+
+1. Explain the difference between clicking `href="catalogue.html"` and finding an element by ID.
+2. Choose between `find()`, `filter()` and `map()` for one product, all black wigs and a list of names.
+3. Explain why a menu showing 20 inches can fail a comparison with the number 20.
+4. Explain why selecting a colour and length must narrow the results.
+5. Describe how Play, Pause and a scroll entrance are triggered.
+6. Calculate the new practice total if one Body Wave is removed.
+
+<details>
+<summary>Mark your answers</summary>
+
+1. The link loads another page. The lookup finds an element in the current document.
+2. Use `find()`, then `filter()`, then `map()` respectively.
+3. The select value is text. Convert the chosen value to a number before strict comparison.
+4. The same product must satisfy both conditions. Use `&&` between their tests.
+5. A click starts an interval, Pause clears it and a visibility observer triggers the entrance.
+6. One Body Wave and one Sleek Bob cost **₦210,000**.
+
+</details>
+
+**Bring to our next session** · Look at the [three Body Wave choices](HANDOFF.md#resume-here). Sketch one product with several options. Which details stay the same across lengths? Which must change together? Write pseudocode for choosing a length and handling zero stock. Leave the existing website unchanged while you practise.

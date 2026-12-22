@@ -2,39 +2,30 @@
 
 **Agreed direction** · Feminine, high-end and designed first for Nigerian shoppers on phones. The name and the choices below can change as the catalogue develops.
 
-## Interactive proposal · 21 December
+## Selected direction · 21 December 2026
 
-The [branch preview](PREVIEW.md) combines hanging portraits with changing colour, a front/back turn and an optional slideshow. A left-aligned wordmark balances the shopping tools. The central menus share a dark wine panel that changes size and previews styles. A narrow screen shows three portraits at a time. All five remain accessible through controls. The proposal awaits review.
+Keep the five hanging portraits on the homepage. The selected portrait comes forward against a changing wall colour. The shopper controls the front and back views and can start or pause the slideshow. A shared wine-coloured navigation panel previews the collections. Three portraits appear at once on narrow screens, with controls to reach all five.
 
-## Original first screen
+**Explore all wigs** and **Shop wigs → All wigs** open a dedicated catalogue. This keeps the landing page focused while the collection grows. The catalogue combines search, colour, length, texture and sorting. It reveals up to eight matching cards at a time. The [preview guide](PREVIEW.md) credits the rail and navigation references.
 
-A customer should see the hair clearly and know where to shop.
+Use **Featured wigs** until sales records justify a best-seller claim. Replace the generated examples with photographs of the actual stock, including hairlines and rear views. When a style offers several prices, use “From” only when the minimum shown can be purchased.
 
-1. **Header** — A simple Luxury wordmark. Begin with Home and Shop. Add Search, Wishlist and Bag when those features work. Keep the bag count legible.
-2. **Hero** — One well-lit portrait showing the hairline, texture and fall of the hair. Try “Find your signature look” with one **Shop wigs** link. Keep the headline as HTML so it can wrap independently of the picture.
-3. **Featured wigs** — Start with a small selection. Lead with consistent portrait crops, then the wig name, available length range and price. Use “From” only when the options have different prices.
-4. **Shopping help** — A short length guide, delivery information, returns and a support link once the business confirms them.
+## Current visual choices
 
-Use **Featured wigs** until sales records justify a best-seller claim. Sample imagery is for layout tests. A live listing should show the actual product, including the hairline and back.
+The [style sheet](../public/css/style.css) defines the colours and fonts used by both pages.
 
-## Proposed visual choices
-
-| Role | Choice | Use |
-| --- | --- | --- |
-| Page | Porcelain `#FAFAF9` | Keep the grid quiet so texture and colour stand out. |
-| Text | Espresso `#1C1917` | Names, prices and instructions |
-| Primary action | Wine `#641D35` with white text | Shop wigs, Add to bag and checkout |
-| Soft accent | Blush `#F8E5E9` | Hero background or a small information panel |
-| Detail | Antique gold `#A16207` | Occasional decorative accent |
-| Headings | Playfair Display with Georgia fallback | Wordmark and short headings |
-| Body | Inter with Arial fallback | Navigation, price, form fields and buttons |
-
-Begin with the fallback fonts. Check the naira symbol and digits on real devices before adding any font downloads.
+| Role | Current choice |
+| --- | --- |
+| Page background | Warm ivory `#FFFBF7` |
+| Text | Dark brown `#30141A` |
+| Headings and primary buttons | Wine `#64172D` |
+| Headings | Locally stored Playfair Display subset with Georgia fallback |
+| Body and prices | Arial with a sans-serif fallback |
 
 ## Responsive behaviour
 
-- On narrow screens, let the portrait and copy stack when the hair would be obscured. Show two product columns only if names and prices fit comfortably. Try four on desktop.
+- Keep the selected hairstyle visible beneath the mobile navigation. Check names, full prices and saved-item controls in the two-column mobile grid and four-column desktop grid.
 - Keep body copy at least 16px and aim for 44px tap areas with space between adjacent buttons. Use clear labels and visible keyboard focus.
 - Make selected, unavailable and error states understandable without colour alone. Place stock and price beside the chosen length.
-- Use a contrasting solid button for checkout. Show subtotal, delivery fee and total before payment. Avoid distracting effects and countdowns.
+- Plan a clear Order on WhatsApp button for available selections. Label the subtotal clearly and explain that the business will confirm delivery fees in chat. Avoid distracting effects and countdowns.
 - Review at 360px, 390px, 768px and 1280px. Check with a keyboard, enlarged text and a slow connection.

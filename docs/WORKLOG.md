@@ -1,6 +1,25 @@
 # Worklog
 
+## 22 December 2026 · Readable pages and version 1 workflow
+
+[Commit de04793](https://github.com/aalphablackk/luxury-wig/commit/de047938c1b2221c4e138d3993fd3d51e95e1018)
+
+- Adapted the supplied HTML, CSS and JavaScript for both pages. Kept the shared product, menu, shopping and scroll code in separate scripts. Reused all 14 matching images and the existing font files. Split gallery layout, captions, catalogue sorting and result counts into named functions.
+- A 390-pixel browser test exposed an 882-pixel length guide. Set its width explicitly and verified the fix. All 38 interaction checks and 26 page-width checks passed in the final run. See [QA](QA.md) for limits.
+- Recorded the [agreed workflow](WORKFLOW.md). Version 1 uses WhatsApp for orders. The website checkout and payments phases are deferred. Added function walkthroughs to the [study workbook](STUDY.md).
+- Next, work through the [Body Wave option exercise](HANDOFF.md#resume-here) with the learner. The storefront still uses sample products with one length each. No account, inventory service, order link or deployment was added.
+
+## 21 December 2026 · Documentation checkpoint before Phase 4
+
+- Recorded the working branch, local setup, source files, current limitations and open business decisions in the [handoff](HANDOFF.md). Updated the README, design brief, preview guide, roadmap, learning guide and Firebase notes.
+- Added a [study workbook](STUDY.md) with five short lessons, console exercises, expandable answers and six questions for oral revision. The Phase 4 design exercise is left for the learner.
+- Consolidated the previous browser results in [QA.md](QA.md). This pass checked documentation links and script syntax. It introduced no storefront changes or new browser test results.
+- The learner explained how links, media sources, IDs and separate files work. The next discussion is how one object can hold several lengths, each with its own price and stock. Begin with the learner's pseudocode before changing product data.
+- No merge, Firebase configuration or deployment. The next session starts with the three-length Body Wave example.
+
 ## 21 December 2026 · Colour and length filters
+
+[Commit 72decbf](https://github.com/aalphablackk/luxury-wig/commit/72decbf8aea93db94cc2bcd258b8d2aa967945d9)
 
 - Updated public/catalogue.html, public/css/style.css and public/js/catalogue.js. Both menus read the collection, remove duplicates and work with search, texture, sorting, reset and Show more. No dependencies were added.
 - All 12 browser checks passed, including five distinct colours, seven ordered lengths, mixed-case search, no matches, clearing filters and a temporary larger list with 14 matching items across two batches. Reviewed 340, 390, 820 and 1440 CSS pixel layouts. A physical phone remains untested.
@@ -8,11 +27,15 @@
 
 ## 21 December 2026 · Landing page and separate catalogue
 
+[Commit d96498e](https://github.com/aalphablackk/luxury-wig/commit/d96498e5a8bd829823af449e1acdbcd2d54bb6b5)
+
 - Kept the five-photo rail and linked the homepage and menu to the new catalogue. Added three sample styles, a length guide banner, scroll reveals, texture filtering, price sorting and eight-card batches.
 - Verified navigation, scroll reveals, a single-view product and responsive layout in Chromium. A temporary 21-item browser fixture passed the 8, 16 and 21 card checks, search, sort, reset, texture filtering, correct product selection and shared bag and wishlist checks. The fixture is excluded from the preview.
 - Next, review the product data model and agree on real length and stock options. No production deployment.
 
 ## 21 December 2026 · Phase 2 preview
+
+[Commit 1b5ff00](https://github.com/aalphablackk/luxury-wig/commit/1b5ff00c65f010dc699fdcc1da78509f00ab7129)
 
 - Combined a hanging portrait gallery with a shopper-controlled slideshow and an Atlas-inspired dropdown. Added five illustrative front/back pairs, mobile layouts and sample shopping controls.
 - Checked JavaScript syntax. Reviewed layouts in Chromium at 340, 390, 820 and 1440 CSS pixels. Tested selecting a look, switching to its back, opening the product, using navigation and the warm-tones filter, case-insensitive search, wishlist and bag persistence. Two Honey Straight units totalled ₦290,000, then both were removed.
@@ -21,13 +44,15 @@
 
 ## 20 December 2026 · Phase 1
 
+[Commit 2cf6602](https://github.com/aalphablackk/luxury-wig/commit/2cf6602e971e401c27be7c3ea805f8f3909f987d)
+
 - Agreed on a Nigerian wig store, a luxury feminine look, the working name Luxury and Firebase Hosting.
 - Reviewed existing JavaScript exercises and mapped familiar techniques to storefront features.
 - Reviewed luxury retail, typography, layout and accessibility guidance. Proposed a portrait-led homepage with a clear shopping action.
 - Documented ten phases, a first exercise, release checks and business decisions still to make.
 - No storefront implementation, Firebase setup or deployment took place. Browser checks start in Phase 2.
 
-**Next** · [Phase 2.1 — HTML navigation](HANDOFF.md).
+The first task at that point was HTML navigation. See the [current handoff](HANDOFF.md) for the latest task.
 
 ## Entry format for future sessions
 
