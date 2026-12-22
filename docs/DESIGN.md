@@ -27,5 +27,5 @@ The [style sheet](../public/css/style.css) defines the colours and fonts used by
 - Keep the selected hairstyle visible beneath the mobile navigation. Check names, full prices and saved-item controls in the two-column mobile grid and four-column desktop grid.
 - Keep body copy at least 16px and aim for 44px tap areas with space between adjacent buttons. Use clear labels and visible keyboard focus.
 - Make selected, unavailable and error states understandable without colour alone. Place stock and price beside the chosen length.
-- Plan a clear Order on WhatsApp button for available selections. Label the subtotal clearly and explain that the business will confirm delivery fees in chat. Avoid distracting effects and countdowns.
+- Enable Preview WhatsApp order for available selections. Show each colour photo next to the chosen length and keep a Save photo link beside it. Label the subtotal clearly and explain that the business will confirm delivery fees in chat. Avoid distracting effects and countdowns.
 - Review at 360px, 390px, 768px and 1280px. Check with a keyboard, enlarged text and a slow connection.

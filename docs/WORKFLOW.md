@@ -2,7 +2,7 @@
 
 [Product overview](../README.md) · [Roadmap](ROADMAP.md) · [Technical README](README.md) · [Launch checks](QA.md#planned-release-checks)
 
-**Current preview** · Shoppers can browse eight sample wigs, filter the catalogue and save a bag or wishlist in their browser. The workflow below describes the planned release. Account linking, admin access, live inventory and WhatsApp ordering have yet to be implemented and tested.
+**Current preview** · Both pages use the same eight sample styles and twelve variants. The shopper can save exact choices and prepare a photo enquiry locally. The live shop number, account linking, admin access and shared stock are pending. The services below describe the planned release.
 
 ## Services
 
@@ -20,23 +20,18 @@ The [service limits](FIREBASE.md#service-limits) explain the planned use of Spar
 
 A **product** is a style such as Body Wave. A **variant** is a specific combination the customer can buy. Each combination has a stable ID. A change in price or stock leaves that ID intact. Cap size and density also belong in the combination when they affect price or availability.
 
-This example uses the same practice prices and stock counts as the [Phase 4 handoff](HANDOFF.md#resume-here). These are fictional values. The current page still uses one `inches` field per style. The planned records store a numeric `length` in inches on each variant.
+The [sample data](../public/js/products.js) keeps the style name, texture and lace type together. Its `variants` array stores one record per combination. These two entries have the same length and different prices.
 
 ```js
-const product = {
-  id: "wave",
-  name: "Body Wave",
-  texture: "Wavy",
-  image: "<Cloudinary URL for Natural black>",
-  variants: [
-    { id: "wave-black-16", length: 16, colour: "Natural black", price: 85000, stock: 5 },
-    { id: "wave-black-18", length: 18, colour: "Natural black", price: 105000, stock: 3 },
-    { id: "wave-black-20", length: 20, colour: "Natural black", price: 125000, stock: 0 }
-  ]
-};
+const examples = [
+  { id: "wave-black-18", length: 18, colour: "Natural black", price: 105000, stock: 3 },
+  { id: "wave-chestnut-18", length: 18, colour: "Chestnut brown", price: 115000, stock: 2, image: "wave-chestnut" }
+];
 ```
 
-The catalogue shows one card per style. A combined filter must match a single variant. On the product view, the selected variant determines the price, stock and matching colour photo. Sold-out choices stay visible. Each colour needs its own image. This one-colour example leaves the storage format for multiple colour photos open.
+The catalogue shows one card per style. Colour and length must match the same variant. Cards use the lowest available matching price, with “From” when available prices vary. A single matching variant opens preselected. Otherwise the shopper chooses a length. Changing colour resets the length and quantity. Sold-out choices remain visible.
+
+The image name defaults to the style ID. A colour can override it using `image`. Natural black uses `wave.webp` and `wave-back.webp`. Chestnut brown uses `wave-chestnut.webp` and hides the back control because only one view is available. These generated portraits illustrate colour and are reused across lengths. See [all five example options](HANDOFF.md#resume-here).
 
 ## Guest and shopper accounts
 
@@ -48,7 +43,7 @@ Browsing requires no registration. In the planned release, Firebase gives a gues
 | Credentials belong to an existing account | Retain the guest selections before changing accounts. Authenticate the shopper into the existing account, then merge by variant ID. Recheck quantities against stock. Keep the guest copy until saving succeeds. |
 | Sign-in is cancelled or a merge fails | Preserve the guest selections for retry. A retry must avoid adding the same quantities twice. |
 
-The bag stores a variant ID and quantity per row. A wishlist needs one copy of each selected variant ID. On reload, retrieve current prices and stock. Show changes or unavailable items before the shopper proceeds. The preview currently stores a product ID per unit, so ambiguous older selections will need the shopper to choose a variant.
+The bag stores a variant ID and quantity per row. A wishlist needs one copy of each selected variant ID. On reload, retrieve current prices and stock. Show changes or unavailable items before the shopper proceeds. The preview maps earlier style IDs to their original choices. An old `wave` becomes `wave-black-20` and stays visible as sold out. Reduce or remove unavailable rows before previewing a bag. Unknown IDs are skipped.
 
 See [Firebase account linking](https://firebase.google.com/docs/auth/web/account-linking). The project still needs a tested merge and recovery strategy.
 
@@ -86,11 +81,13 @@ After a successful save, a second device should see the product from Firestore a
 
 ## WhatsApp ordering
 
-1. The shopper selects a complete, available variant and a valid quantity. Disable **Add to bag** and **Order on WhatsApp** when the combination is missing or sold out. Recheck availability when the shopper acts.
-2. The order button opens a draft containing the style, length, colour and quantity, plus any relevant cap size or density. The customer decides whether to send it. Opening a draft does not reserve stock.
+1. The shopper chooses an available variant and a valid quantity. Both **Add to bag** and **Preview WhatsApp order** stay disabled for unavailable or incomplete choices. The bag also checks units already added.
+2. The shopper previews one selection or the whole bag. Each line has the style, colour, length, quantity, unit price, line total and a public photo link. The preview shows a thumbnail per row and a subtotal before delivery. Opening it sends nothing and reserves no stock.
 3. The business checks the current price and stock independently of the editable message. It confirms the delivery area, fee and total before requesting payment. An unsupported destination needs a separate response.
 4. The shopper pays by an agreed method. The business checks its account for receipt of funds before dispatch. A screenshot alone is insufficient.
 5. The business dispatches the order and the admin updates the stock. Returns and refunds follow the written policy in chat.
+
+**Sharing photos** · The WhatsApp link can prefill text containing image URLs. File sharing is a separate action. On supported devices, the user chooses the destination through the share menu. Otherwise save each photo and attach it manually with the copied message. The direct link stays hidden while the business number is blank. See [configuration and limitations](README.md#photos-and-whatsapp).
 
 **Link format** · Use `https://wa.me/<number>?text=<encoded-message>`. For a Nigerian mobile number, replace the initial local zero with `234`. Use digits only and URL-encode the message. See [WhatsApp click to chat](https://faq.whatsapp.com/5913398998672934). Use only the owner-confirmed number for live orders.
 

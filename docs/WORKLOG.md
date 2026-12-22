@@ -1,5 +1,15 @@
 # Worklog
 
+## 22 December 2026 · Phase 4 selections and photo enquiries
+
+[Photo 94f4f62](https://github.com/aalphablackk/luxury-wig/commit/94f4f62fbe751c8eba11f8a248cab54c9364fd77) · [Storefront 835f792](https://github.com/aalphablackk/luxury-wig/commit/835f7927ceee2a22964628a3e85b58f74ccc426e)
+
+- Added the generated chestnut Body Wave example. The two views of the black option remain separate. Both pages use the same sample options, pictures, prices and stock.
+- Updated filtering and storage alongside the option picker so a shopper keeps the correct selection from card to bag. Previous Body Wave IDs retain their original 20-inch Natural black choice.
+- Added a local WhatsApp preview with thumbnails, public image links, photo downloads, copying and optional device sharing. Left the public recipient blank. No messages were sent.
+- Separated the sort menu ID from the order control. Recorded 31 browser checks, 14 width checks, two simulated share checks and the Node test in [QA](QA.md).
+- Revised the product overview, technical notes, workflow, design notes, roadmap, handoff and [study workbook](STUDY.md). The next lesson asks why Body Wave fails the chestnut 20-inch filter. Real-phone sharing and business details remain open.
+
 ## 22 December 2026 · Product README and workflow review
 
 - Compared the five submitted documents with [the existing branch documentation](https://github.com/aalphablackk/luxury-wig/commit/38ebabb245871dde89875bdf4174b79f5bde6e61). Kept the tested two-page preview, previous results and Phase 4 starting point. The earlier planning copy described the repository before the storefront existed.

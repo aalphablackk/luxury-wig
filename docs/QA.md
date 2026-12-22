@@ -1,5 +1,28 @@
 # Preview verification record
 
+## 22 December 2026 · Phase 4 illustrated preview
+
+[Commit 835f792](https://github.com/aalphablackk/luxury-wig/commit/835f7927ceee2a22964628a3e85b58f74ccc426e) · [Local setup and test command](README.md#run-the-local-checks)
+
+| Check | Actual result |
+| --- | --- |
+| Syntax and data | All nine storefront scripts and the test script passed Node syntax checks. `node tests/variants.test.js` passed, including unique IDs, local images, price and stock changes, invalid orders and older saved choices. |
+| Shopping journey | 31 local Chromium checks passed at 390 CSS pixels. Included front and back views, selecting or changing colour, stock limits, separate rows, two-photo draft, cross-page restoration, filters, sorting, empty state and removal. |
+| Layout | 14 width checks passed. Both pages and an open product drawer fit at 320, 360, 390, 430, 768, 1024 and 1440 CSS pixels. Visually reviewed available, sold-out and preview panels at simulated phone widths. |
+| Photo handling | Both simulated share checks passed. A mock received two WebP files with the message. A mock that declined files left file sharing hidden. All nine public sample front images matched the local files at the pinned GitHub revision. |
+
+The browser fixtures were temporary and used separate test storage for the bag. The first sold-out check looked up `order`. That ID also belonged to the catalogue sort menu, so the test could pass while reading the wrong element. Renamed the button `orderPreview` and checked both controls independently. The final run also opened a draft from a filtered catalogue card.
+
+### Repeat the important checks
+
+1. Open Body Wave. Natural black at 20 inches is sold out. Choose 18 inches and add two. The bag shows ₦210,000.
+2. Open Body Wave again. Switch to Chestnut brown. The image changes, the rear view disappears and the length clears. Choose 22 inches. Quantity cannot exceed one.
+3. Preview that selection. Check the brown photo, photo link and ₦145,000. Go back and add it. Preview the bag. Expect two images, three units and ₦355,000.
+4. Open All wigs. Chestnut brown at 20 inches shows Mocha Wave alone. At 22 inches Body Wave opens with the brown picture. Natural black at 20 inches blocks the order button. Close it and check sorting still works.
+5. Clear filters. The current length menu includes 16 inches and the 18-inch results include both Body Wave and Deep Curl. Earlier records below describe older data.
+
+The checks used a local browser and a simulated sharing destination. No real WhatsApp recipient, attachment delivery, live inventory or hosted deployment was tested.
+
 ## 22 December 2026 · Readable storefront
 
 [Commit de04793](https://github.com/aalphablackk/luxury-wig/commit/de047938c1b2221c4e138d3993fd3d51e95e1018)
@@ -52,12 +75,12 @@ The following 12 checks passed in the filter session. Start each independent sce
 
 - Repeat the shopping journey on a real phone. Check swiping while scrolling, long colour labels, menu closing and the drawer.
 - Walk both pages using only the keyboard, enlarge the text and try reduced motion. Check slow image loading and storage restrictions.
-- Test multiple lengths, stock limits and separate bag rows when those features exist. A catalogue filter test cannot establish that stock is enforced.
+- Repeat the local stock checks against real inventory once configured. Confirm each photo URL opens on a separate phone. Check whether the receiving app keeps both the images and message.
 - Verify the hosted pages and actual inventory before release. The WhatsApp draft, authentication, shared inventory and manual fulfilment flow have no live test results.
 
 ## Planned release checks
 
-These are acceptance criteria from the [version 1 workflow](WORKFLOW.md). None of these end-to-end scenarios has passed yet. Use sample records and test accounts. Keep customer details out of the worklog.
+These are acceptance criteria from the [version 1 workflow](WORKFLOW.md). These boxes track the hosted release with approved data. The local checks above cover only part of that journey. Use sample records and test accounts. Keep customer details out of the worklog.
 
 - [ ] Change a colour and length. The correct photo, price, stock and variant ID follow the selection. A sold-out or incomplete option cannot be added or ordered.
 - [ ] Add two lengths to the bag. Change the price and stock in the catalogue, reload and verify the updated total and quantity limits.

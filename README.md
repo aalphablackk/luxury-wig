@@ -1,28 +1,32 @@
 # Luxury
 
-**A mobile-first wig boutique for shoppers in Nigeria.** Luxury brings the front and back of a style, its texture, length and price in naira into one place. Shoppers can compare looks at their own pace before discussing an order with the business on WhatsApp.
+**A mobile-first wig boutique for shoppers in Nigeria.** Luxury lets shoppers compare textures, see a style from different angles and choose a colour and length at a price in naira. The first release will take orders through WhatsApp.
 
 ![The Luxury wig collection, with long black waves against a blush background](public/images/guide.webp)
 
-**Current availability** · Luxury is the working name. The storefront is a local preview with eight sample wigs, illustrative prices and AI-generated imagery. Live orders are planned for the first release.
+**Current availability** · Luxury is the working name. The preview uses eight sample styles, twelve colour and length combinations, illustrative prices and stock counts, and AI-generated photos. Shoppers can review an enquiry locally. The shop’s WhatsApp number is still unconnected.
 
 ## The shopping experience
 
-- **The Wig Edit** presents five featured looks. Each portrait turns to show the back, with the selected style’s name, colour, length and price alongside it.
-- **All wigs** brings the full collection together. Shoppers can combine texture, colour and length filters, search by name and sort by price.
-- **Wishlist and bag** keep favourite looks and quantities in the same browser. The bag shows a subtotal in naira before delivery.
+- **The Wig Edit** features five portraits with front and back views. Body Wave starts at ₦85,000.
+- **All wigs** opens the complete collection. Shoppers can search by name, combine texture, colour and length filters, and sort by price.
+- **Product details** show the selected colour, available lengths, lace type, price and stock. Sold-out lengths stay visible for comparison.
+- **Wishlist and bag** remember the exact selection in the same browser. Two colours of the same style appear separately, each with its photo and price.
 - **The wig guide** explains how to measure length, compare textures and care for a wig.
 
-## How orders will work
+## One style, two colours
 
-For the first release, shoppers will be able to order without creating an account. Each available combination of colour and length will have its own price and stock count.
+| Body Wave in Natural black | Body Wave in Chestnut brown |
+| --- | --- |
+| <img src="public/images/wave.webp" alt="Natural black Body Wave" width="220"> | <img src="public/images/wave-chestnut.webp" alt="Chestnut brown Body Wave" width="220"> |
+| 18 inches · ₦105,000 | 18 inches · ₦115,000 |
 
-1. The shopper selects a wig and an available option. Sold-out options stay visible.
-2. **Order on WhatsApp** prepares a message with the style, colour, length and quantity. The shopper reviews it and chooses whether to send it.
-3. The business confirms stock, price and the delivery fee for the destination before payment.
-4. The business verifies payment, dispatches the wig and updates the remaining stock.
+## From browsing to an order
 
-The owner will manage product photos and options through an admin page. Website checkout and automated payments are outside the first release.
+1. The shopper chooses an available option and quantity or prepares an enquiry for the whole bag. No account is required.
+2. **Preview WhatsApp order** shows each photo alongside the selection. The message includes photo links, quantities, prices and a subtotal before delivery. Shoppers can save the pictures or share the files on supported devices.
+3. Once the shop number is connected, the shopper can review the draft in WhatsApp and decide whether to send it. The business confirms stock, price and delivery costs before payment.
+4. The business verifies payment, dispatches the wig and updates the remaining stock. The owner will manage products through a planned admin page.
 
 ## Technology stack
 
@@ -30,10 +34,10 @@ The owner will manage product photos and options through an admin page. Website 
 | --- | --- | --- |
 | Storefront and interactions | HTML, CSS and plain JavaScript | Working preview |
 | Saved favourites and bag | Browser local storage | Working preview |
+| Order enquiries | WhatsApp | Local draft with photos, shop connection pending |
 | Hosting | Firebase Hosting | Planned |
 | Guest, shopper and admin accounts | Firebase Authentication | Planned |
 | Shared catalogue, stock, bags and wishlists | Cloud Firestore | Planned |
 | Product photography | Cloudinary Media Library | Planned |
-| Order enquiries and confirmation | WhatsApp | Planned |
 
 [Product workflow](docs/WORKFLOW.md) · [Design brief](docs/DESIGN.md) · [Roadmap](docs/ROADMAP.md) · [Technical README](docs/README.md)

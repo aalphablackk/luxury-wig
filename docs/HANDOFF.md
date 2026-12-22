@@ -1,40 +1,31 @@
 # Luxury project handoff
 
-**22 December 2026 · Ready for the Phase 4 lesson**
+**22 December 2026 · Phase 4 preview ready for review**
 
-Work on `preview/luxury-portrait-rail`. [Commit de04793](https://github.com/aalphablackk/luxury-wig/commit/de047938c1b2221c4e138d3993fd3d51e95e1018) contains the tested, readable two-page preview. The [technical README](README.md#where-the-work-lives) maps each source file to its purpose. No merge or Firebase deployment has taken place.
+Work on `preview/luxury-portrait-rail`. [Commit 835f792](https://github.com/aalphablackk/luxury-wig/commit/835f7927ceee2a22964628a3e85b58f74ccc426e) adds product choices and illustrated drafts to both pages. See the [technical README](README.md#open-the-right-version) for local setup and [QA](QA.md) for results. No merge or Firebase deployment has taken place.
 
-**Current scope** · The [agreed workflow](WORKFLOW.md) makes WhatsApp the only version 1 ordering channel. There is no order button yet. Accounts, Firestore, Cloudinary and the admin interface remain planned. The current bag and wishlist store sample product IDs on this browser. Phases 7 and 9 are deferred.
-
-**Resume with the learner's Body Wave exercise below.** The learner wants to explain and defend each change. Start with their pseudocode, trace it together and try one small change. Introduce unfamiliar techniques separately. The next implementation has not started.
-
-**Independent study** · The [five short lessons](STUDY.md) cover the code already built. Each includes a prediction, an exercise and an answer. The last task leads back to the Phase 4 discussion.
-
-## Open the right version
-
-The [technical README](README.md#open-the-right-version) covers local setup and the [starting checks](README.md#confirm-the-starting-point). Confirm that selecting Natural black and 20 inches returns only Body Wave before testing variants.
-
-**Important distinction** · The current length filter searches products that each have one length. Customers cannot yet choose different lengths of the same wig. The bag stores one product ID per unit. It cannot distinguish two lengths sharing that ID.
+**Scope** · The preview includes local filtering and saved selections from phases 5 and 6. Eight sample styles have twelve variants. The WhatsApp recipient is blank. There is no live stock, reservation, account, admin page, payment or order database. See the [version 1 workflow](WORKFLOW.md) and [roadmap](ROADMAP.md).
 
 ## Resume here
 
-Ask the learner how they would represent **one Body Wave product with several lengths** using an object and an array. These are practice figures only. They leave the current preview untouched.
+The learner has explained `href`, `src`, `id` and file separation. Start with the two photos in [lesson 6](STUDY.md#6-which-photo-belongs-in-the-order). Ask the learner to predict what the program should do before opening the answer. Their explanation of the new code is still pending.
 
-| Length | Example price | Example stock | Expected result when selected |
-| --- | ---: | ---: | --- |
-| 16 inches | ₦85,000 | 5 | Show ₦85,000 and allow adding |
-| 18 inches | ₦105,000 | 3 | Show ₦105,000 and allow adding |
-| 20 inches | ₦125,000 | 0 | Show ₦125,000 and Sold out, then prevent adding |
+| Body Wave colour | Inches | Sample price | Stock | Expected behaviour |
+| --- | ---: | ---: | ---: | --- |
+| Natural black | 16 | ₦85,000 | 5 | Starting price |
+| Natural black | 18 | ₦105,000 | 3 | Two units total ₦210,000 |
+| Natural black | 20 | ₦125,000 | 0 | Visible, add and order disabled |
+| Chestnut brown | 18 | ₦115,000 | 2 | Brown photo, separate bag row |
+| Chestnut brown | 22 | ₦145,000 | 1 | One unit maximum |
 
-1. **First session** · Sketch the data. Revisit the course registration lookup and explain how `find()` locates the chosen length. Predict what should happen when no option matches. Discuss the answer before editing the storefront.
-2. **First implementation** · Try the three options for one sample style. When the choice changes, update the price, availability and Add to bag state together. Verify that selecting 18 after 20 restores the available state. Check the add action itself rejects a sold-out option.
-3. **Before extending the catalogue** · Assign each purchasable combination a stable variant ID. Include cap size or density when it changes the price or stock. A black 18-inch option and a brown 20-inch option must never produce a black 20-inch match. Decide how to migrate old product IDs when more than one option exists. Recheck price and stock on reload. Never silently pick a length for the shopper. See [phases 5 and 6](ROADMAP.md).
-4. **WhatsApp rehearsal** · Once a valid variant is selected, design a draft containing its name, colour, length and quantity. Get the correct business number before connecting it. Leave sending to the customer. Keep the order button disabled until the selection is complete and available. The business confirms stock, delivery, fees and payment manually.
+**One exercise for the next session** · Predict which style appears for Chestnut brown and 20 inches. Write the condition using `&&`. Compare it with `matchingOptions()` in [products.js](../public/js/products.js), then try the filters. Only Mocha Wave should appear. Body Wave has each value separately, but no single option has both.
 
-## Decisions still open
+**Walkthrough** · On the homepage, open Shop this look and select 18 inches. Change to Chestnut brown, choose 18 again and preview the enquiry. The photo and price should change together. On All wigs, repeat with both filters. An exact match opens with the length selected. The [study workbook](STUDY.md) traces the lookup, bag calculation and message.
 
-- **Product owner** · Confirm the permanent name, photographs, lace types, available colour and length combinations, prices and stock. The sample pictures are AI-generated. The two views may differ.
-- **Delivery and support** · Confirm the WhatsApp number, Nigerian delivery areas, fees, dispatch times, accepted payment methods, returns and the last-unit policy.
-- **Technical review** · Confirm the Firebase project. Test anonymous account linking, Firestore rules, variant validation, colour photos, admin removal and backups before launch. Test touch behaviour on a physical phone.
+## Before live use
 
-At session end, update this handoff, the [roadmap](ROADMAP.md) and the [worklog](WORKLOG.md). Record the last working commit, what the learner can explain, actual test outcomes, open decisions and the next single exercise. Update the [product overview](../README.md) for customer-facing changes and the [technical README](README.md) for setup or code changes.
+- **Owner** · Confirm the brand, actual photos for each option, lace types, available combinations, prices and stock. Current photos illustrate colours. Different lengths can use the same portrait.
+- **Orders** · Confirm the public WhatsApp number, delivery areas, fees, dispatch estimates, payment and return policies, and the last-unit policy. Try both the text links and file sharing on a physical phone. Confirm the recipient before any test send.
+- **Technical review** · Replace the sample photo URLs. Confirm the Firebase project, account linking, inventory rules, image selection, admin removal and backups. Keep phases 7 and 9 deferred.
+
+At session end, record what the learner explained, what changed, the checks run and the next exercise in the [worklog](WORKLOG.md). Keep the [product overview](../README.md) and [technical guide](README.md) aligned with the working branch.

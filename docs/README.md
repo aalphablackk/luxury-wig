@@ -25,9 +25,9 @@ Open `public/index.html` with Live Server. Keep both pages on the same address a
 
 ## Confirm the starting point
 
-1. The homepage opens on **Body Wave** with five featured portraits. Try Back, Front and Shop this look.
-2. **Explore all wigs** opens a separate catalogue with eight sample styles. Choose Natural black, then 20 inches. The count changes from eight to four to one. Body Wave costs ₦125,000 in this preview.
-3. Choose Curly to reach the empty state. Clear filters to restore all eight products. See the [test record](QA.md) for the other checks.
+1. The homepage opens on **Body Wave** with five portraits and **From ₦85,000**. Try Back, Front and Shop this look.
+2. Choose 20 inches in Natural black. Both purchase actions are disabled. Switch to 18 inches. Two units total ₦210,000. Switch to Chestnut brown, choose 18 and preview the photo and ₦115,000 price.
+3. **Explore all wigs** opens eight styles. Select Natural black, then 20 inches. Expect four styles and then only the sold-out Body Wave. Swap to Chestnut brown for Mocha Wave. Choose Curly for no matches. Reset and check sorting.
 
 ## Where the work lives
 
@@ -36,14 +36,33 @@ Open `public/index.html` with Live Server. Keep both pages on the same address a
 | Landing page | [index.html](../public/index.html) and [index.js](../public/js/index.js) display the five portraits, featured cards and length guide. |
 | Catalogue | [catalogue.html](../public/catalogue.html) and [catalogue.js](../public/js/catalogue.js) search, filter and sort before showing batches of eight. |
 | Product data | [products.js](../public/js/products.js) supplies both pages. It holds the sample products, five featured IDs and helpers for photos and naira prices. |
-| Shopping | [shop.js](../public/js/shop.js) opens the product drawer, handles the wishlist and bag and saves IDs under `luxury-saved` and `luxury-bag` in browser storage. |
+| Shared interface | [shop.js](../public/js/shop.js) draws cards, opens the drawer and displays guide, search and wishlist results. |
+| Options | [details.js](../public/js/details.js) handles colour, length, photo, quantity and availability. |
+| Saved selections | [bag.js](../public/js/bag.js) saves variant IDs in `luxury-saved` and rows of `{ id, quantity }` in `luxury-bag`. |
+| Order draft | [order.js](../public/js/order.js) validates rows, totals prices, displays the photos and prepares copying, saving and optional sharing. |
 | Shared presentation | [navigation.js](../public/js/navigation.js), [reveal.js](../public/js/reveal.js) and [style.css](../public/css/style.css) handle menus, entrance effects and responsive styling. |
 
 ## How a page starts
 
 Both pages use deferred scripts. The browser finishes parsing the HTML, then runs the files in the order listed in each page. The shared scripts provide data, menus, shopping controls and scroll effects. The last script builds the homepage or catalogue.
 
-The current product records contain one length, colour and price. The bag saves one product ID per unit. The next data model will use [variants](WORKFLOW.md#products-and-variants). Do not assume the saved IDs already identify specific lengths.
+Load `products.js`, `navigation.js`, `shop.js`, `bag.js`, `order.js`, `details.js` and `reveal.js` before `index.js` or `catalogue.js`. Event handlers run after setup. Both pages use the same [variants](WORKFLOW.md#products-and-variants). A saved ID is looked up again for its current price and stock.
+
+## Photos and WhatsApp
+
+The browser loads local WebP files for the preview. The draft links to the same filenames under `pictureBase` in [order.js](../public/js/order.js), pinned to [the public sample images](https://github.com/aalphablackk/luxury-wig/tree/94f4f62fbe751c8eba11f8a248cab54c9364fd77/public/images). A file changed only on your computer will still point to the older photo in the message. Update the public source when changing images and check each link from another device. Replace the sample URLs with approved hosted product photos before launch.
+
+Leave `businessNumber` empty for local tests. A confirmed public number in international digits enables **Open WhatsApp**. This link carries encoded text with photo URLs. **Share with photos** separately requests the device share menu when it accepts the files. The shopper must choose the app and recipient. Check that both text and photos survive on the receiving device. **Save photo** and **Copy message** are the manual alternatives.
+
+## Run the local checks
+
+With Node.js installed, run the following from the project root. No packages are required.
+
+```sh
+node tests/variants.test.js
+```
+
+The [test script](../tests/variants.test.js) uses temporary data in memory and checks each local product photo, filters, stock, saved selections and message totals. It leaves the browser bag untouched. See [QA](QA.md) for the separate browser checks.
 
 ## How we work
 

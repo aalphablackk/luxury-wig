@@ -14,7 +14,7 @@ Read each HTML page from its main heading to the controls. Then find the script 
 | --- | --- | --- |
 | Click Next on the [homepage](../public/js/index.js) | `move(1)` → `choose()` → `arrangePortraits()`, `turn(false)`, `showCaption()` | The next portrait comes forward and its name, colour and price appear. |
 | Select a [catalogue](../public/js/catalogue.js) length | `applyFilters()` → `sortMatches()` → `showNextBatch()` → `updateResultCount()` | Matching cards and the result count change together. |
-| Add a wig in [shop.js](../public/js/shop.js) | `addToBag()` → `saveShop()` → `showBag()` | One product ID is added and the subtotal is calculated again. |
+| Add a wig in [bag.js](../public/js/bag.js) | `addToBag()` → `saveShop()` → `showBag()` | The variant gets a new row or a higher quantity. The subtotal changes. |
 
 ## 1 · How does the browser know what to open?
 
@@ -36,7 +36,7 @@ byId('price').textContent
 <details>
 <summary>Check your explanation</summary>
 
-Both return ₦125,000 on the original Body Wave screen and ₦145,000 on Honey Straight. The helper `byId()` in [products.js](../public/js/products.js) calls `document.getElementById()`. Both expressions read the same element. Its content changes when the selected wig changes.
+Both return “From ₦85,000” on the opening Body Wave screen and ₦145,000 on Honey Straight. The helper `byId()` in [products.js](../public/js/products.js) calls `document.getElementById()`. Both expressions read the same element. Its content changes when the selected wig changes.
 
 A link to `#shop` points to an element on the current page. The catalogue link loads a separate HTML document. A missing ID makes the lookup return `null`, so trying to read its text would fail.
 
@@ -54,7 +54,7 @@ A wig object keeps related properties together. An array keeps several wig objec
 wigs.length
 featured[2].name
 wigs.find(wig => wig.id === 'wave')
-wigs.filter(wig => wig.inches === 20).map(wig => wig.name)
+wigs.filter(wig => matchingOptions(wig, "", "20").length > 0).map(wig => wig.name)
 ```
 
 <details>
@@ -65,7 +65,7 @@ wigs.filter(wig => wig.inches === 20).map(wig => wig.name)
 3. One object with the ID `wave`. If nothing matches, `find()` returns `undefined`.
 4. The array `["Body Wave", "Mocha Wave"]`. With no matches, `filter()` returns an empty array.
 
-In `wig => wig.inches === 20`, the name before the arrow represents the current object. The expression after the arrow returns true or false. The filter keeps objects that return true. The final `map()` takes the name from each one.
+In `wig => matchingOptions(wig, "", "20").length > 0`, the name before the arrow represents the current object. The expression after the arrow returns true or false. The empty string accepts any colour. Here `.length` counts matching options, while `option.length` measures the hair in inches. The filter keeps styles with at least one match. The final `map()` takes the name from each one.
 
 </details>
 
@@ -84,7 +84,7 @@ lengthFilter.value
 typeof lengthFilter.value
 20 === lengthFilter.value
 20 === Number(lengthFilter.value)
-matches.map(wig => wig.name)
+matches.map(offer => offer.wig.name)
 ```
 
 Now choose Natural black as well. Run the last expression again. Try Curly and repeat it once more.
@@ -92,7 +92,7 @@ Now choose Natural black as well. Run the last expression again. Try Curly and r
 <details>
 <summary>Check the results and trace the conditions</summary>
 
-The menu returns `"20"` as a string. Strict equality gives `false` until `Number()` converts it. The final expression lists both waves, then just Body Wave, then an empty array.
+The menu returns `"20"` as a string. Strict equality gives `false` until `Number()` converts it. Each result is an offer containing a wig and the matching price. The final expression lists both waves, then just Body Wave, then an empty array. The black 20-inch Body Wave is visible even though its stock is zero.
 
 | Wig | Is it 20 inches? | Is it Natural black? | Does it pass both? |
 | --- | --- | --- | --- |
@@ -139,35 +139,38 @@ Taking only the first eight products would miss item 17. Filtering the complete 
 
 ## 5 · Why can two wigs occupy one bag row?
 
-**Class revision** · Compare `renderCart()` and `updateCartCount()` in `ecommercestore/index.js` with `showBag()` in [shop.js](../public/js/shop.js). Revisit `storage.js` and the calculator exercise.
+**Class revision** · Compare `renderCart()` and `updateCartCount()` in `ecommercestore/index.js` with `showBag()` in [bag.js](../public/js/bag.js). Revisit `storage.js` and the calculator exercise.
 
 **Try on either page.** This practice array is separate from your saved bag. Calculate the total by hand before evaluating the code.
 
 ```js
-const practiceBag = ['wave', 'wave', 'bob'];
+const practiceBag = [
+  { id: "wave-black-18", quantity: 2 },
+  { id: "wave-chestnut-18", quantity: 1 }
+];
 let practiceTotal = 0;
 
-wigs.forEach(wig => {
-    const quantity = practiceBag.filter(id => id === wig.id).length;
-    practiceTotal += quantity * wig.price;
+practiceBag.forEach(row => {
+  const item = findItem(row.id);
+  practiceTotal += row.quantity * item.option.price;
 });
 
 money(practiceTotal)
 ```
 
-How many units are in this bag? How many different styles? Why multiply before formatting the price?
+How many units, rows and styles are in this bag? Why multiply before formatting the price?
 
 <details>
 <summary>Check the calculation</summary>
 
-| Style | Quantity | Price | Total |
+| Body Wave at 18 inches | Quantity | Unit price | Line total |
 | --- | ---: | ---: | ---: |
-| Body Wave | 2 | ₦125,000 | ₦250,000 |
-| Sleek Bob | 1 | ₦85,000 | ₦85,000 |
+| Natural black | 2 | ₦105,000 | ₦210,000 |
+| Chestnut brown | 1 | ₦115,000 | ₦115,000 |
 
-Three units, two styles, **₦335,000**. Each loop counts how many IDs match the current wig. The other six styles contribute zero. `+=` adds the line total to the running amount. `money()` turns the final number into display text.
+Three units, two rows, one style and **₦325,000**. The variant ID tells `findItem()` which price to use. `+=` adds each line total. `money()` turns the final number into display text. The real bag uses `reduce()` to add up quantities for the badge.
 
-The preview stores an ID for each unit. The class cart also demonstrates `reduce()`, which we can revisit when bag rows hold quantities. A wishlist needs a single copy of each saved ID.
+In [bag.js](../public/js/bag.js), `const { wig, option } = findItem(row.id)` is called destructuring. It gives names to two properties of the returned object. The longer version is `const item = findItem(row.id)` followed by `const wig = item.wig` and `const option = item.option`.
 
 </details>
 
@@ -180,7 +183,49 @@ The first gives text suitable for browser storage. The second reads that text ba
 
 </details>
 
-## Before Phase 4 · Explain it without your editor
+## 6. Which photo belongs in the order?
+
+| Natural black · 18 inches | Chestnut brown · 18 inches |
+| --- | --- |
+| <img src="../public/images/wave.webp" alt="Body Wave in Natural black" width="190"> | <img src="../public/images/wave-chestnut.webp" alt="Body Wave in Chestnut brown" width="190"> |
+
+**Predict first** · A shopper switches from black to chestnut. Both have an 18-inch option. What could go wrong if the program used only the length to find the price and photo?
+
+On either page, run these lines once. The last expression creates a local message for practice.
+
+```js
+const style = wigs.find(wig => wig.id === "wave");
+const choice = findVariant(style, "Chestnut brown", 18);
+choice.price
+photo(style, false, choice)
+findVariant(style, "Chestnut brown", 20)
+buildOrder([{ id: choice.id, quantity: 2 }]).message
+```
+
+<details>
+<summary>Check the result and defend the logic</summary>
+
+A length-only `find()` would stop at the first 18-inch entry, Natural black. [products.js](../public/js/products.js) checks both properties on one object. Chestnut at 18 inches returns `115000` and `images/wave-chestnut.webp`. The `false` asks for the front view. Chestnut at 20 inches returns `undefined` for Body Wave. The message for two 18-inch chestnut wigs includes the photo link and ₦230,000.
+
+In [details.js](../public/js/details.js), changing colour clears the old length and resets quantity to one. `updateDetails()` changes the price, stock and buttons together. Try selecting Natural black and 20 inches. There is a matching object, but `stock` is zero. That is why you can still see the price.
+
+In [order.js](../public/js/order.js), `buildOrder()` checks each row again. It puts the local filenames in `pictures` for display and full public links in `message` so another phone can open them. `previewOrder()` uses the result to fill the drawer. Composing a message sends nothing.
+
+</details>
+
+**Browser features to study separately** · The lookup and totals use arrays, conditions, functions and loops. The optional sharing code adds these browser features.
+
+| Expression | What it does here |
+| --- | --- |
+| `encodeURIComponent(order.message)` | Preserves spaces, line breaks and other characters inside a WhatsApp link. The link stays hidden until the number is configured. |
+| `await fetch(picture.image)` | Lets an `async` function wait for the local image response while the page remains interactive. |
+| `response.blob()` and `new File(...)` | Read the image bytes and give them a filename for sharing. |
+| `navigator.canShare(content)` | Checks whether the browser accepts the files and message. The shopper can still save a photo and copy text manually. |
+| `navigator.share(content)` | Opens the device share menu when requested. The shopper picks the destination. |
+
+**Find a real bug** · Suppose both the sort menu and the button in a drawer use `id="order"`. Which one would `byId("order")` disable? On the catalogue the menu comes first. The button now has its own ID, `orderPreview`. Try sorting after viewing a sold-out wig.
+
+## Explain it without your editor
 
 Score one point per answer you can explain aloud and demonstrate. Revisit any lesson where you need the answer panel.
 
@@ -189,7 +234,7 @@ Score one point per answer you can explain aloud and demonstrate. Revisit any le
 3. Explain why a menu showing 20 inches can fail a comparison with the number 20.
 4. Explain why selecting a colour and length must narrow the results.
 5. Describe how Play, Pause and a scroll entrance are triggered.
-6. Calculate the new practice total if one Body Wave is removed.
+6. Calculate the new practice total if one black 18-inch unit is removed.
 
 <details>
 <summary>Mark your answers</summary>
@@ -197,10 +242,10 @@ Score one point per answer you can explain aloud and demonstrate. Revisit any le
 1. The link loads another page. The lookup finds an element in the current document.
 2. Use `find()`, then `filter()`, then `map()` respectively.
 3. The select value is text. Convert the chosen value to a number before strict comparison.
-4. The same product must satisfy both conditions. Use `&&` between their tests.
+4. The same variant must satisfy both conditions. Use `&&` between their tests.
 5. A click starts an interval, Pause clears it and a visibility observer triggers the entrance.
-6. One Body Wave and one Sleek Bob cost **₦210,000**.
+6. One black and one chestnut Body Wave cost **₦220,000**.
 
 </details>
 
-**Bring to our next session** · Look at the [three Body Wave choices](HANDOFF.md#resume-here). Sketch one product with several options. Which details stay the same across lengths? Which must change together? Write pseudocode for choosing a length and handling zero stock. Leave the existing website unchanged while you practise.
+**Bring to our next session** · Write three lines of pseudocode to choose a colour and length, reject unavailable stock and show the right photo. Compare your version with [the handoff exercise](HANDOFF.md#resume-here).

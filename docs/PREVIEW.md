@@ -6,9 +6,9 @@ Open [the homepage](../public/index.html) in a local browser from the checkout. 
 
 ## How the readable project fits together
 
-The supplied ZIP included a full copy of the product data, menus, shopping tools and scroll effects in each page script. In the branch those shared sections live once in `products.js`, `navigation.js`, `shop.js` and `reveal.js`. The last deferred script is specific to the page. The homepage draws five cards. The catalogue draws the filtered list. Both use the same `productCard()` function.
+The supplied ZIP included a full copy of the product data, menus, shopping tools and scroll effects in each page script. In the branch those shared sections live once in `products.js`, `navigation.js`, `shop.js`, `bag.js`, `details.js`, `order.js` and `reveal.js`. The last deferred script is specific to the page. The homepage draws five cards. The catalogue draws the filtered list. Both use the same `productCard()` function.
 
-All 14 supplied WebP files matched the existing images byte for byte. The branch keeps readable filenames such as `wave.webp` and `wave-back.webp`, plus the local Playfair font files and licence. HTML and JavaScript point to these files directly. No image data or font licence text is embedded in the page code.
+The preview keeps the 14 original WebP files and adds [a chestnut portrait](../public/images/wave-chestnut.webp). The branch keeps readable filenames such as `wave.webp` and `wave-back.webp`, plus the local Playfair font files and licence. HTML and JavaScript point to these files directly. No image data or font licence text is embedded in the page code.
 
 ## Try it first
 
@@ -37,7 +37,7 @@ The gallery uses exactly five featured IDs. The full inventory can grow independ
 ## How the catalogue grows
 
 1. [products.js](../public/js/products.js) supplies two lists. The `wigs` array contains every style. The five entries in `featuredIds` choose the landing page portraits and featured cards.
-2. To add a product, give it a unique ID, name, texture, colour, inches, numeric price and description. Save its picture as `public/images/ID.webp`, replacing ID with the product ID. If a matching rear photo exists, add `ID-back.webp` and set `hasBack: true`. Only feature a style with both views and a wall colour. Keep five valid IDs on the rail.
+2. To add a product, give it a unique ID, name, texture, lace type, description and a nonempty `variants` array. Each valid colour and length pair needs a unique variant ID, numeric length and price, and a whole stock count. Follow the [Body Wave example](WORKFLOW.md#products-and-variants). Save its picture as `public/images/ID.webp`, replacing ID with the product ID. If a matching rear photo exists, add `ID-back.webp` and set `hasBack: true`. Only feature a style with both views and a wall colour. Keep five valid IDs on the rail.
 3. **Explore all wigs** is a normal link. The browser loads [catalogue.html](../public/catalogue.html). Its [catalogue.js](../public/js/catalogue.js) filters the complete array by search term, texture, colour and length. Both dropdowns use the unique values in the product list. Follow the [filter exercise](LEARNING.md) to see how a dropdown value becomes a number. It sorts that filtered copy by price or featured status. Subtracting two prices puts the smaller one first. Reversing the subtraction puts the higher one first.
 4. `slice(start, start + 8)` selects the next eight matches. `insertAdjacentHTML` adds them after the existing cards. Every displayed card still opens the product from the original list. At eight items or fewer the extra button stays hidden.
 5. [reveal.js](../public/js/reveal.js) uses IntersectionObserver to apply a CSS entrance once when a card becomes visible. New batches register with the same observer. Reduced motion and unsupported browsers get visible content without the effect.
@@ -46,7 +46,7 @@ For cross-page shopping tests use a single local server origin, such as Live Ser
 
 ## Checks to repeat
 
-- Verify five featured portraits and eight catalogue items. Select Natural black, then 20 inches. Expect Body Wave. Choose Curly to test the empty state. Clear filters.
+- Verify five featured portraits and eight catalogue items. Select Natural black, then 20 inches. Expect Body Wave marked Sold out. Choose Curly to test the empty state. Clear filters.
 - Sort by lowest price. Open the first style and compare its name and price with the card. Save it, add it to the bag and return home to check the counts.
 - Temporarily add more products and verify that Show more appends results while the portrait count stays at five. Check a phone-width layout and a desktop layout.
 
@@ -57,7 +57,9 @@ For cross-page shopping tests use a single local server origin, such as Live Ser
 - `classList.toggle('turned', back)` adds or removes one class. Two images sit back-to-back. CSS hides the reverse face and rotates the paper to reveal it.
 - `setInterval` and `clearInterval` start and stop the optional slideshow, much like a stopwatch. Swipes use the start and end touch coordinates. The page keeps normal vertical scrolling.
 - [navigation.js](../public/js/navigation.js) measures the menu button with `getBoundingClientRect()` and changes one panel's width, height and position. Narrow screens use a full-width menu.
-- [shop.js](../public/js/shop.js) uses the browser's `dialog` element for product views and shopping tools. `showModal()` opens it and `close()` dismisses it. Search filters local data. The bag stores a product ID per unit. Browser storage may be unavailable or isolated for local files.
+- [shop.js](../public/js/shop.js) uses the browser's `dialog` element for product views and shopping tools. `showModal()` opens it and `close()` dismisses it. Search filters local data. The bag stores one row per variant ID with a quantity. Browser storage may be unavailable or isolated for local files.
+
+- [order.js](../public/js/order.js) checks `navigator.canShare` before offering file sharing. An HTTPS or localhost preview is best for testing optional browser features. External photo links need a network connection.
 
 ## Design references and limits
 
