@@ -50,8 +50,9 @@ function showCaption(wig) {
   const accent = document.createElement("em");
   accent.textContent = lastWord;
   byId("name").appendChild(accent);
-  byId("spec").textContent = description(wig);
-  byId("price").textContent = money(wig.price);
+  const offer = offerFor(wig);
+  byId("spec").textContent = offer.label;
+  byId("price").textContent = offer.priceText;
   // Alternate two identical CSS animations to replay the entrance on each selection.
   byId("caption").classList.toggle("replay");
 }
@@ -129,6 +130,6 @@ document.addEventListener("visibilitychange", stopShow);
 buildGallery();
 choose(current);
 byId("products").innerHTML = featured
-  .map((wig) => productCard(wig, false))
+  .map((wig) => productCard(offerFor(wig), false))
   .join("");
 watchReveals();

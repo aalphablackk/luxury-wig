@@ -17,8 +17,10 @@ function buildFilterMenus() {
   const colours = [];
   const lengths = [];
   wigs.forEach((wig) => {
-    if (!colours.includes(wig.colour)) colours.push(wig.colour);
-    if (!lengths.includes(wig.inches)) lengths.push(wig.inches);
+    wig.variants.forEach((option) => {
+      if (!colours.includes(option.colour)) colours.push(option.colour);
+      if (!lengths.includes(option.length)) lengths.push(option.length);
+    });
   });
 
   colours.sort();
@@ -36,19 +38,14 @@ function addOption(menu, value, label) {
 
 function applyFilters() {
   const term = search.value.trim().toLowerCase();
-  matches = wigs.filter((wig) => {
-    const words = wig.name + " " + wig.texture + " " + description(wig);
-    const textureMatches = texture === "All" || wig.texture === texture;
-    const colourMatches = colour.value === "" || wig.colour === colour.value;
-    // A select returns text, while the product stores inches as a number.
-    const lengthMatches =
-      lengthFilter.value === "" || wig.inches === Number(lengthFilter.value);
-    return (
-      textureMatches &&
-      colourMatches &&
-      lengthMatches &&
-      words.toLowerCase().includes(term)
-    );
+  matches = [];
+
+  wigs.forEach((wig) => {
+    if (texture !== "All" && texture !== wig.texture) return;
+    const options = matchingOptions(wig, colour.value, lengthFilter.value, term);
+    if (options.length > 0) {
+      matches.push(offerFor(wig, options));
+    }
   });
 
   sortMatches();
@@ -77,8 +74,8 @@ function sortMatches() {
 
 // Equal groups keep their original order. A negative result puts a first.
 function featuredFirst(a, b) {
-  const aIsFeatured = featuredIds.includes(a.id);
-  const bIsFeatured = featuredIds.includes(b.id);
+  const aIsFeatured = featuredIds.includes(a.wig.id);
+  const bIsFeatured = featuredIds.includes(b.wig.id);
 
   if (aIsFeatured === bIsFeatured) return 0;
   if (aIsFeatured) return -1;
@@ -88,7 +85,7 @@ function featuredFirst(a, b) {
 function showNextBatch() {
   const start = grid.children.length;
   const batch = matches.slice(start, start + pageSize);
-  const html = batch.map((wig) => productCard(wig, true)).join("");
+  const html = batch.map((offer) => productCard(offer, true)).join("");
   grid.insertAdjacentHTML("beforeend", html);
   updateResultCount();
   watchReveals();
