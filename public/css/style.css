@@ -137,8 +137,8 @@ header {
   border-bottom: 1px solid #6c364112;
 }
 .logo {
-  font-size: clamp(1.65rem, 2.45vw, 2.9rem);
-  letter-spacing: 0.18em;
+  font-size: clamp(1.45rem, 2.35vw, 2.65rem);
+  white-space: nowrap;
   justify-self: start;
 }
 nav,
@@ -914,9 +914,8 @@ input {
   .actions svg {
     width: 20px;
   }
-  .logo {
-    font-size: 1.36rem;
-    letter-spacing: 0.13em;
+  header .logo {
+    font-size: clamp(1.1rem, 5.1vw, 1.45rem);
   }
   .studio {
     padding: 34px 0 32px;
@@ -970,9 +969,6 @@ input {
 @media (max-width: 365px) {
   .actions .icon {
     min-width: 31px;
-  }
-  .logo {
-    font-size: 1.1rem;
   }
   #shop h2 {
     font-size: 1.55rem;

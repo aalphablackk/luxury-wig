@@ -1,10 +1,10 @@
-# Luxury
+# bcee_hairluxe
 
-**A mobile-first wig boutique for shoppers in Nigeria.** Luxury lets shoppers compare textures, see a style from different angles and choose a colour and length at a price in naira. The first release will take orders through WhatsApp.
+**A mobile-first wig boutique for shoppers in Nigeria.** bcee_hairluxe lets shoppers compare textures, see a style from different angles and choose a colour and length at a price in naira. The first release will take orders through WhatsApp.
 
-![The Luxury wig collection, with long black waves against a blush background](public/images/guide.webp)
+![The bcee_hairluxe wig collection, with long black waves against a blush background](public/images/guide.webp)
 
-**Current availability** · Luxury is the working name. The preview uses eight sample styles, twelve colour and length combinations, illustrative prices and stock counts, and AI-generated photos. Shoppers can review an enquiry locally. The shop’s WhatsApp number is still unconnected.
+**Current availability** · The preview uses eight sample styles, twelve colour and length combinations, illustrative prices and stock counts, and AI-generated photos. Shoppers can review an enquiry locally. The shop’s WhatsApp number is still unconnected.
 
 ## The shopping experience
 

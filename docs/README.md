@@ -1,4 +1,4 @@
-# Luxury technical README
+# bcee_hairluxe technical README
 
 [Product overview](../README.md) · [Current handoff](HANDOFF.md) · [Workflow](WORKFLOW.md) · [Roadmap](ROADMAP.md)
 
@@ -21,7 +21,7 @@ git switch preview/luxury-portrait-rail
 git pull --ff-only origin preview/luxury-portrait-rail
 ```
 
-Open `public/index.html` with Live Server. Keep both pages on the same address and port for shared wishlist and bag tests. No package installation is required. Older downloadable previews are snapshots. Use the files in this branch for current study and edits.
+Open `public/index.html` with Live Server. The tab should read **bcee_hairluxe — The Wig Edit**. Older root-level copies can show a different storefront. Keep both pages on the same address and port for shared wishlist and bag tests. No package installation is required. Older downloadable previews are snapshots. Use the files in this branch for current study and edits.
 
 ## Confirm the starting point
 
@@ -41,6 +41,8 @@ Open `public/index.html` with Live Server. Keep both pages on the same address a
 | Saved selections | [bag.js](../public/js/bag.js) saves variant IDs in `luxury-saved` and rows of `{ id, quantity }` in `luxury-bag`. |
 | Order draft | [order.js](../public/js/order.js) validates rows, totals prices, displays the photos and prepares copying, saving and optional sharing. |
 | Shared presentation | [navigation.js](../public/js/navigation.js), [reveal.js](../public/js/reveal.js) and [style.css](../public/css/style.css) handle menus, entrance effects and responsive styling. |
+
+The GitHub repository and branch keep their original names. The storage keys stay the same so returning shoppers can retrieve earlier selections on the same origin.
 
 ## How a page starts
 

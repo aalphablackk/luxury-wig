@@ -5,7 +5,7 @@ const pictureBase = "https://raw.githubusercontent.com/aalphablackk/luxury-wig/9
 
 function buildOrder(rows) {
   if (!rows.length) return;
-  const lines = ["Hello Luxury, please confirm availability for these items."];
+  const lines = ["Hello bcee_hairluxe, please confirm availability for these items."];
   const pictures = [];
   let subtotal = 0;
 

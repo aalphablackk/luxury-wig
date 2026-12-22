@@ -1,6 +1,6 @@
-# Luxury — storefront design brief
+# bcee_hairluxe — storefront design brief
 
-**Agreed direction** · Feminine, high-end and designed first for Nigerian shoppers on phones. The name and the choices below can change as the catalogue develops.
+**Agreed direction** · Feminine, high-end and designed first for Nigerian shoppers on phones. Use bcee_hairluxe in lowercase with the underscore. The logo uses italic lettering for the second half of the name.
 
 ## Selected direction · 21 December 2026
 

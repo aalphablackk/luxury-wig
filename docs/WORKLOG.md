@@ -1,5 +1,11 @@
 # Worklog
 
+## 22 December 2026 · bcee_hairluxe
+
+- Replaced the working name Luxury with bcee_hairluxe on both pages and in the order greeting. Kept the repository, branch, image paths and storage keys intact.
+- Recorded the learner’s explanation of `find()`, `&&`, `Number()` and strict equality. Next, compare a missing colour and length combination with a sold-out one.
+- Reran the local variant tests, 32 shopping checks and 22 layout checks. See [QA](QA.md) and [the handoff](HANDOFF.md#resume-here). Firebase and the live WhatsApp number remain unconfigured.
+
 ## 22 December 2026 · Phase 4 selections and photo enquiries
 
 [Photo 94f4f62](https://github.com/aalphablackk/luxury-wig/commit/94f4f62fbe751c8eba11f8a248cab54c9364fd77) · [Storefront 835f792](https://github.com/aalphablackk/luxury-wig/commit/835f7927ceee2a22964628a3e85b58f74ccc426e)

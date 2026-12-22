@@ -1,4 +1,4 @@
-# Luxury development plan
+# bcee_hairluxe development plan
 
 [Resume here](HANDOFF.md) · [Agreed workflow](WORKFLOW.md) · [Study workbook](STUDY.md) · [Test record](QA.md)
 
@@ -8,7 +8,7 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 
 | Phase | Current state | How to demonstrate the next step |
 | --- | --- | --- |
-| 1 · Foundation | Working name, Nigerian market, design direction and workflow documented | Confirm the permanent brand and real inventory before publication. |
+| 1 · Foundation | bcee_hairluxe name, Nigerian market, design direction and workflow documented | Confirm the real inventory before publication. |
 | 2 · Homepage | Local preview with five featured portraits, two views, navigation, slideshow and scroll effects | Check the menu and All wigs link by keyboard and touch. Review a hosted preview at 360px and 1280px with no horizontal scroll. |
 | 3 · Catalogue | Eight sample styles share the same product data as the homepage | Add a ninth sample product with multiple variants. Show more must reveal just one extra card with a photo, name and naira price. Keep five featured looks. |
 | 4 · Options and WhatsApp | Five Body Wave variants, stock checks and illustrated local drafts work on both pages | Explain the photo lookup. Confirm the business number and test the recipient, message and files on a real phone before launch. |
@@ -19,7 +19,7 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 
 ## Decisions required before launch
 
-- **Catalogue** · Confirm the brand, photos, measurements, prices and which combinations carry stock. Set image width and file size limits. Decide how each colour links to its photo.
+- **Catalogue** · Confirm photos, measurements, prices and which combinations carry stock. Set image width and file size limits. Decide how each colour links to its photo.
 - **Orders** · Confirm the WhatsApp number, supported areas, fees, dispatch estimates, payment methods, return policy and final-unit allocation. Define who checks stock and payment before dispatch.
 - **Data** · Test access rules, account linking and variant validation. Agree on a privacy notice and how long to keep customer details.
 - **Release** · Confirm the Firebase project, domain, budget, catalogue backup and recovery plan. Obtain owner approval after reviewing the [launch checks](QA.md#planned-release-checks).

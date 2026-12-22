@@ -1,5 +1,11 @@
 # Preview verification record
 
+## 22 December 2026 · bcee_hairluxe
+
+The local Node test passed with a new check for the greeting. All 32 browser checks passed, including colour photos, saved choices across pages, price and stock changes on selection, and the draft greeting. Both pages passed at 320, 360, 390, 430, 570, 768, 800, 801, 900, 1024 and 1440 CSS pixels. These 22 checks covered the tab title, header, home link label, footer, navigation spacing and horizontal overflow with a product open. These were simulated widths.
+
+For a manual review, open `public/index.html` in Live Server. Check the name in both tabs and at the top and bottom of each page. [Repeat the shopping checks](#repeat-the-important-checks) with an empty bag. The draft should start with “Hello bcee_hairluxe,”. The shop number is blank and no live order has been sent.
+
 ## 22 December 2026 · Phase 4 illustrated preview
 
 [Commit 835f792](https://github.com/aalphablackk/luxury-wig/commit/835f7927ceee2a22964628a3e85b58f74ccc426e) · [Local setup and test command](README.md#run-the-local-checks)

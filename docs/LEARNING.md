@@ -1,4 +1,4 @@
-# Build Luxury from the class exercises
+# Build bcee_hairluxe from the class exercises
 
 For practice, open the [study workbook](STUDY.md). This page maps the class exercises to the project.
 
@@ -38,7 +38,7 @@ The final `&&` joins the separate tests. Changing it to `||` would let a product
 
 ## What the preview already uses
 
-| Starting exercise | Where to look in Luxury | Explain it in your own words |
+| Starting exercise | Where to look in bcee_hairluxe | Explain it in your own words |
 | --- | --- | --- |
 | Variables, objects, arrays and student lists | [products.js](../public/js/products.js) uses an array of objects. `featuredIds.map()` and `find()` select five portraits. | Why does changing a price here update both pages? |
 | Calculator and grading conditions | [bag.js](../public/js/bag.js) multiplies quantity by price and adds each line to a running total. Filters compare values and combine conditions. | Why do we calculate with 125000 and format it as ₦125,000 only for display? |

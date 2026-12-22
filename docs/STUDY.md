@@ -1,4 +1,4 @@
-# Study Luxury with your JavaScript exercises
+# Study bcee_hairluxe with your JavaScript exercises
 
 **Goal** · Explain how a shopper gets from the homepage to one matching wig and why the bag shows the right total. Start with lesson 1. Each lesson takes about ten minutes.
 

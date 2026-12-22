@@ -1,4 +1,4 @@
-# Luxury · Version 1 workflow
+# bcee_hairluxe · Version 1 workflow
 
 [Product overview](../README.md) · [Roadmap](ROADMAP.md) · [Technical README](README.md) · [Launch checks](QA.md#planned-release-checks)
 

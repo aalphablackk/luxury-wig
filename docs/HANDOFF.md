@@ -1,4 +1,4 @@
-# Luxury project handoff
+# bcee_hairluxe project handoff
 
 **22 December 2026 · Phase 4 preview ready for review**
 
@@ -8,7 +8,9 @@ Work on `preview/luxury-portrait-rail`. [Commit 835f792](https://github.com/aalp
 
 ## Resume here
 
-The learner has explained `href`, `src`, `id` and file separation. Start with the two photos in [lesson 6](STUDY.md#6-which-photo-belongs-in-the-order). Ask the learner to predict what the program should do before opening the answer. Their explanation of the new code is still pending.
+The storefront now uses bcee_hairluxe. Open `public/index.html` with Live Server. If an older copy exists at the repository root, leave it untouched. The new name in the tab confirms the right version is open.
+
+The learner explained how `find()` returns the first match, chose `&&` to require both colour and length, and explained why a dropdown string needs `Number()` before strict comparison with a numeric length. Continue with [the two photos](STUDY.md#6-which-photo-belongs-in-the-order). Predict the result of an unavailable pair and compare it with a sold-out option.
 
 | Body Wave colour | Inches | Sample price | Stock | Expected behaviour |
 | --- | ---: | ---: | ---: | --- |
@@ -24,7 +26,7 @@ The learner has explained `href`, `src`, `id` and file separation. Start with th
 
 ## Before live use
 
-- **Owner** · Confirm the brand, actual photos for each option, lace types, available combinations, prices and stock. Current photos illustrate colours. Different lengths can use the same portrait.
+- **Owner** · Confirm actual photos for each option, lace types, available combinations, prices and stock. Current photos illustrate colours. Different lengths can use the same portrait.
 - **Orders** · Confirm the public WhatsApp number, delivery areas, fees, dispatch estimates, payment and return policies, and the last-unit policy. Try both the text links and file sharing on a physical phone. Confirm the recipient before any test send.
 - **Technical review** · Replace the sample photo URLs. Confirm the Firebase project, account linking, inventory rules, image selection, admin removal and backups. Keep phases 7 and 9 deferred.
 

@@ -63,6 +63,7 @@ function runChecks() {
   assert.equal(bag.length, 2);
   assert.equal(bagQuantity(black.id), 2);
   const draft = buildOrder(bag);
+  assert.ok(draft.message.startsWith("Hello bcee_hairluxe,"));
   assert.ok(draft.message.includes("₦325,000"));
   assert.ok(draft.message.includes("/images/wave.webp"));
   assert.ok(draft.message.includes("/images/wave-chestnut.webp"));

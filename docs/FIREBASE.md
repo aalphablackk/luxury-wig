@@ -6,7 +6,7 @@
 
 Checked against the provider pages on 22 December 2026. Recheck the project region, service plans and actual usage before launch. Actual costs depend on traffic and usage.
 
-| Service | Published allowance or requirement | Relevance to Luxury |
+| Service | Published allowance or requirement | Relevance to bcee_hairluxe |
 | --- | --- | --- |
 | [Firebase Spark](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) | No payment information needed to start | Intended starting plan for the storefront |
 | [Cloud Firestore](https://firebase.google.com/docs/firestore/quotas) | One eligible free database per project, 1 GiB of stored data, 50,000 document reads and 20,000 document writes per day | Estimate catalogue reads and saved-item updates. Eight cards on screen do not guarantee only eight reads. |
@@ -15,7 +15,7 @@ Checked against the provider pages on 22 December 2026. Recheck the project regi
 
 ## First preview
 
-1. Confirm the intended Firebase project for Luxury. Use a separate test project for accounts and inventory. Keep unrelated projects separate.
+1. Confirm the intended Firebase project for bcee_hairluxe. Use a separate test project for accounts and inventory. Keep unrelated projects separate.
 2. From the repository root, check the Firebase CLI with `firebase --version`. Sign in with `firebase login` and confirm the project using `firebase projects:list`.
 3. From the reviewed checkout, run `firebase init hosting`. Choose the confirmed project and set the public directory to `public`. Keep both HTML pages by declining the single-page app rewrite. Keep the existing `index.html` if prompted. Skip automatic GitHub deployment for now.
 4. Review `firebase.json` and `.firebaserc` before committing. Only customer-facing files belong in `public/`. Keep documentation, private keys, service account files and customer data outside it.
