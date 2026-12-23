@@ -15,8 +15,8 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 | 5 · Discovery | Colour, length and search match the same variant. Sorting uses the price on the card. | Predict the results for chestnut at 20 and 22 inches. Retest pagination with a larger collection. |
 | 6 · Bag and wishlist | One-tap bookmarks, exact choices, individual removal and quantity limits work locally. | Review a restored sold-out selection together. Test restricted storage, price updates and changes across tabs. |
 | 8.1 · Hosting | [Public sample storefront](https://bceehairluxe.web.app/) verified in Chrome | Repeat the catalogue and image checks on a physical phone. See [QA](QA.md). |
-| 8.2 · Product data | Next | [Sketch Body Wave](HANDOFF.md#resume-here) as one product with five variants. Explain how a saved variant ID finds the right price and stock. |
-| 8.3–8.9 · Accounts and inventory | Planned | Link an anonymous shopper to email or Google while preserving their cart and wishlist. Test the existing-account merge and block shopper writes to products. Use the Cloudinary picker and Firestore to publish a sample product, update stock and change a photo. |
+| 8.2 · Product data | [Body Wave saved and verified](QA.md) with five variants | Review access rules and test that shoppers cannot change products. Compare one Firestore read with the existing JavaScript object. |
+| 8.3–8.9 · Accounts and inventory | Planned | Link an anonymous shopper to email or Google while preserving their cart and wishlist. Test the existing-account merge and block shopper writes to products. Use the [admin form](WORKFLOW.md#admin-and-photography) to add a sample wig, choose Cloudinary photos and set prices and stock per variant. Verify the new product appears in the catalogue without a code edit or redeployment. |
 | 10 · Launch | Planned for Firebase Hosting | Review a hosted test version. Rehearse a WhatsApp enquiry, manual payment confirmation, dispatch and stock update. Confirm owner sign-off, backup and recovery steps before publication. |
 
 ## Decisions required before launch

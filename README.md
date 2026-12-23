@@ -39,7 +39,7 @@
 | Order enquiries | WhatsApp | Local draft with photos, shop connection pending |
 | Hosting | Firebase Hosting | Public sample collection available |
 | Guest, shopper and admin accounts | Firebase Authentication | Planned |
-| Shared catalogue, stock, bags and wishlists | Cloud Firestore | Planned |
+| Shared catalogue, stock, bags and wishlists | Cloud Firestore | One sample product saved. Storefront connection planned. |
 | Product photography | Cloudinary Media Library | Planned |
 
 [Product workflow](docs/WORKFLOW.md) · [Design brief](docs/DESIGN.md) · [Roadmap](docs/ROADMAP.md) · [Technical README](docs/README.md)

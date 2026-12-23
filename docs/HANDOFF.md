@@ -1,6 +1,10 @@
 # bcee_hairluxe project handoff
 
-**23 December 2026 · Phase 8.1 Hosting**
+**23 December 2026 · Phase 8.2 product data**
+
+Saved and verified one sample product at `products/wave` in the default Firestore database. The public shop still uses [products.js](../public/js/products.js). The owner will eventually add products from the [admin page](WORKFLOW.md#admin-and-photography). The manual console entry demonstrates the data that form will save.
+
+**Phase 8.1 Hosting**
 
 The owner deployed the [storefront](https://bceehairluxe.web.app/) to Firebase Hosting. The [catalogue](https://bceehairluxe.web.app/catalogue.html), saved variant, stock limits and optional photo link passed the [hosted checks](QA.md) in Chrome. The public site still uses sample data. Check the catalogue and [Honey Straight photo](https://bceehairluxe.web.app/images/honey.webp) on a physical phone before launch.
 
@@ -16,7 +20,7 @@ Work on `feature/firebase-integration`, based on `preview/luxury-portrait-rail` 
 
 ## Resume here
 
-**Phase 8.2 · Plan the product data.** Use the table below to sketch one Body Wave document in Firestore. Which fields belong to the style, and which change with each colour and length? Compare the prices and quantities for the two 18-inch choices. Keep the current JavaScript data while we review the sketch together. [Lesson 9](STUDY.md#9-which-files-go-online) explains what Hosting already does.
+Review [lesson 10](STUDY.md#10-one-product-five-variants) and the [saved values](QA.md). Next, review the current Firestore rules and test product access in the emulator, including rejected shopper writes. Then read the sample document from JavaScript and compare it with the Body Wave object below. Keep the other seven sample styles available during integration. No admin page or access changes were made in this session.
 
 The storefront now uses bcee_hairluxe. Open `public/index.html` with Live Server. If an older copy exists at the repository root, leave it untouched. The new name in the tab confirms the right version is open.
 

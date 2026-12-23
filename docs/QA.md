@@ -1,5 +1,19 @@
 # Preview verification record
 
+## 23 December 2026 · Firestore sample product
+
+Verified the saved document in the Firebase console for `bceehairluxe`, database `(default)`, location `africa-south1`. The document ID is `wave`. The style fields match [products.js](../public/js/products.js), including the boolean `hasBack` and the wall colour `#f4d4cb`. The `variants` array holds five maps with integer lengths, prices and stock counts.
+
+| Variant ID | Colour | Inches | Price in naira | Stock | Image field |
+| --- | --- | ---: | ---: | ---: | --- |
+| wave-black-16 | Natural black | 16 | 85000 | 5 | Omitted |
+| wave-black-18 | Natural black | 18 | 105000 | 3 | Omitted |
+| wave-black-20 | Natural black | 20 | 125000 | 0 | Omitted |
+| wave-chestnut-18 | Chestnut brown | 18 | 115000 | 2 | wave-chestnut |
+| wave-chestnut-22 | Chestnut brown | 22 | 145000 | 1 | wave-chestnut |
+
+The console readback verifies the stored record only. Website access, owner permissions and the admin form still need testing. All quantities are samples.
+
 ## 23 December 2026 · Public Firebase storefront
 
 The owner deployed [bcee_hairluxe](https://bceehairluxe.web.app/). The homepage and all 30 files under `public/` returned HTTP 200 and matched [28290db](https://github.com/aalphablackk/luxury-wig/commit/28290db72e76edda484b4b4fb0e08eb87186eb27) after allowing for Windows line endings in text files. The local variant suite also passed.

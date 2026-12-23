@@ -1,5 +1,9 @@
 # Worklog
 
+## 23 December 2026 · Phase 8.2 first Firestore document
+
+The owner entered the product details and first variant. Added the remaining four maps, saved `products/wave` and [verified all five options](QA.md). Recorded the [study exercise](STUDY.md#10-one-product-five-variants) and the planned admin product form. The website, rules and hosting deployment remain unchanged.
+
 ## 23 December 2026 · Phase 8.1 Firebase Hosting
 
 - Started `feature/firebase-integration` from `98a14be` on the verified storefront branch. [Commit 72f7741](https://github.com/aalphablackk/luxury-wig/commit/72f7741617e99ec8512b6d2657dfd383fda76b48) configures the project `bceehairluxe` and the `public/` folder. Both HTML pages retain their own addresses.

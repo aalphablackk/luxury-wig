@@ -286,6 +286,33 @@ The emulator serves those files locally. A preview channel gives them a temporar
 
 </details>
 
+## 10. One product, five variants
+
+Open [products.js](../public/js/products.js) and compare Body Wave with the [saved Firestore values](QA.md). The collection is `products`. Its first document has the ID `wave`. When we connect the website, we will read the document ID separately and use it as `wig.id`. The five maps in `variants` each have their own `id` field.
+
+Try this on the catalogue page. It reads the current JavaScript sample without changing Firestore.
+
+```js
+const bodyWave = wigs.find(function (wig) {
+  return wig.id === "wave";
+});
+
+const choice = findVariant(bodyWave, "Chestnut brown", "18");
+console.log(choice.id, choice.price, choice.stock);
+console.log(choice.image || bodyWave.id);
+```
+
+<details>
+<summary>Why does the colour matter?</summary>
+
+The result is `wave-chestnut-18`, 115000, 2 and the photo name `wave-chestnut`. The dropdown gives us text, so `findVariant()` converts the length to a number before comparing. With `&&`, both colour and length must match. Using `||` there would stop at Natural black 18 because it appears earlier and matches the length.
+
+For the photo, `||` is useful. Natural black has no image override, so the expression falls back to `wave`. Chestnut brown supplies its own name.
+
+</details>
+
+**Admin exercise** · Imagine the owner changes the price of the 18-inch Chestnut brown option. Which ID should the form use to select the right option? Which stock values should stay unchanged? Compare your answer with the [admin workflow](WORKFLOW.md#admin-and-photography).
+
 ## Explain it without your editor
 
 Score one point per answer you can explain aloud and demonstrate. Revisit any lesson where you need the answer panel.
