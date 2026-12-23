@@ -17,8 +17,16 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 | 8.1 · Hosting | [Public sample storefront](https://bceehairluxe.web.app/) verified in Chrome | Repeat the catalogue and image checks on a physical phone. See [QA](QA.md). |
 | 8.2 · Product data | [Body Wave saved and verified](QA.md) with five variants | Compare the document ID and five options with the local data. |
 | 8.3 · Firestore access | [Rules tested locally](FIREBASE.md#firestore-access-exercise). Live client access remains closed. | Next, practise one read in the page against the emulator and handle a denied request. |
-| 8.4–8.9 · Accounts and inventory | Planned | Link an anonymous shopper to email or Google while preserving their cart and wishlist. Test the existing-account merge and block shopper writes to products. Use the [admin form](WORKFLOW.md#admin-and-photography) to add a sample wig, choose Cloudinary photos and set prices and stock per variant. Verify the new product appears in the catalogue without a code edit or redeployment. |
+| 8.4–8.9 · Accounts, inventory and store settings | Planned | Test [store settings](#phase-8-store-settings) on both pages. Link an anonymous shopper to email or Google while preserving their cart and wishlist. Test the existing-account merge and block shopper writes to products. Use the [admin form](WORKFLOW.md#admin-and-photography) to add a sample wig, choose Cloudinary photos and set prices and stock per variant. Verify the new product appears in the catalogue without a code edit or redeployment. |
 | 10 · Launch | Planned for Firebase Hosting | Review a hosted test version. Rehearse a WhatsApp enquiry, manual payment confirmation, dispatch and stock update. Confirm owner sign-off, backup and recovery steps before publication. |
+
+## Phase 8 store settings
+
+Under **Admin Dashboard → Store Settings**, let the owner edit the public business name, WhatsApp order number and optional Instagram, TikTok and Facebook profile links. Save these together in `settings/store` in Firestore. Keep private information out of this public document. Allow only authorised admins to write it.
+
+- Use the same name in the homepage and catalogue titles, header, accessible home link, footer and WhatsApp greeting. Preserve spaces and punctuation. Require a nonblank name and render it as text. A fresh installation should never display another shop’s name or contact details.
+- Show only configured social links in both footers. Validate HTTPS links against the corresponding platform domains. Validate the international WhatsApp number and show the destination to the admin before saving. Keep draft preview available if the number is missing or invalid, with direct ordering disabled.
+- Test by changing bcee_hairluxe to a second sample name, updating the number and removing one social link. Reload both pages and inspect a draft without sending. Confirm the previous details are gone, the bag is intact and shoppers cannot change settings. Repeat with missing settings and a denied read. No code changes or redeployment should be needed to rebrand a configured shop.
 
 ## Decisions required before launch
 
