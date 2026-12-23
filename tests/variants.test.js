@@ -14,12 +14,14 @@ const context = {
   assert,
   fs,
   stored,
+  URL,
   localStorage: {
     getItem: (key) => stored[key],
     setItem: (key, value) => { stored[key] = value; },
   },
   window: { addEventListener() {} },
   document: {
+    baseURI: "https://shop.example/index.html",
     getElementById: () => ({ addEventListener() {} }),
     querySelectorAll: () => [],
   },
@@ -67,6 +69,23 @@ function runChecks() {
   assert.equal(offerFromKey("missing"), undefined);
   assert.equal(offerFromKey("wave-black-18,bob-black-10"), undefined);
 
+  // Test the same Honey Straight photo under different storefront addresses.
+  const honey = [{ id: "honey-brown-22", quantity: 1 }];
+  document.baseURI = "http://127.0.0.1:5500/index.html#shop";
+  const local = buildOrder(honey);
+  assert.ok(local.withLinks.endsWith("http://127.0.0.1:5500/images/honey.webp"));
+  assert.ok(!local.message.includes("http://"));
+
+  document.baseURI = "https://shop.example/public/catalogue.html?sort=low#home";
+  assert.ok(buildOrder(honey).withLinks.endsWith("https://shop.example/public/images/honey.webp"));
+
+  document.baseURI = "file:///C:/private/shop/index.html";
+  const offline = buildOrder(honey);
+  assert.equal(offline.withLinks, offline.message);
+  assert.ok(!offline.message.includes("file:"));
+
+  document.baseURI = "https://shop.example/catalogue.html";
+  assert.ok(buildOrder(honey).withLinks.endsWith("https://shop.example/images/honey.webp"));
   const ids = [];
   wigs.forEach((wig) => {
     wig.variants.forEach((option) => {

@@ -1,7 +1,12 @@
 // Leave this blank until the owner confirms the public WhatsApp number.
 const businessNumber = "";
-// These sample files are public. A localhost or file URL would fail on another phone.
-const pictureBase = "https://raw.githubusercontent.com/aalphablackk/luxury-wig/94f4f62fbe751c8eba11f8a248cab54c9364fd77/public/";
+
+// Resolve the same path as the photo on the page, including any shop subfolder.
+function photoLink(image) {
+  const url = new URL(image, document.baseURI);
+  if (url.protocol === "http:" || url.protocol === "https:") return url.href;
+  return "";
+}
 
 function buildOrder(rows) {
   if (!rows.length) return;
@@ -22,15 +27,16 @@ function buildOrder(rows) {
     const label = wig.name + " · " + description(option);
     lines.push("", label, row.quantity + " × " + money(option.price) + " = " + money(amount));
     // Two lengths can share the same photo. List that link only once.
-    const url = pictureBase + image;
-    if (!links.includes(url)) links.push(url);
+    const url = photoLink(image);
+    if (url && !links.includes(url)) links.push(url);
     pictures.push({ label, image, id: option.id });
   }
   lines.push("", "Sample subtotal: " + money(subtotal));
   lines.push("Please confirm the final price and delivery fee before payment.");
   const message = lines.join("\n");
   const heading = links.length === 1 ? "Photo" : "Photos";
-  const withLinks = message + "\n\n" + heading + "\n" + links.join("\n");
+  let withLinks = message;
+  if (links.length) withLinks += "\n\n" + heading + "\n" + links.join("\n");
   return { message, withLinks, pictures };
 }
 
@@ -57,15 +63,29 @@ function previewOrder(rows) {
     <label class="photo-toggle">
       <input type="checkbox" id="includeLinks"> Include photo links in the message
     </label>
+    <p class="note" id="linkHint" role="status" hidden></p>
     <button class="primary" id="copy">Copy message</button>
     <button class="secondary" id="share" hidden>Share with photos</button>
     <a class="secondary" id="whatsapp" hidden>Open WhatsApp</a>
     <p class="note" role="status" id="orderNote"></p>
     <button class="link" id="returnToShop">Back to ${fromBag ? "bag" : "selection"}</button>`);
 
+  const toggle = byId("includeLinks");
+  const hint = byId("linkHint");
+  const host = window.location.hostname;
+  const local = host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+  toggle.disabled = order.withLinks === order.message;
+  if (toggle.disabled) {
+    hint.hidden = false;
+    hint.textContent = "Open the shop with Live Server to test photo links.";
+  } else if (local) {
+    hint.textContent = "These links only work on this device. Attach the photos to share them with someone else.";
+  }
+
   // The preview, copy button and WhatsApp link all use the same text.
   function updateMessage() {
-    const text = byId("includeLinks").checked ? order.withLinks : order.message;
+    const text = toggle.checked ? order.withLinks : order.message;
+    if (local) hint.hidden = !toggle.checked;
     byId("message").value = text;
     byId("copy").textContent = "Copy message";
     if (businessNumber) {
@@ -73,7 +93,7 @@ function previewOrder(rows) {
     }
   }
 
-  byId("includeLinks").onchange = updateMessage;
+  toggle.onchange = updateMessage;
   updateMessage();
   byId("copy").onclick = copyMessage;
   byId("returnToShop").onclick = function () {
