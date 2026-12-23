@@ -1,5 +1,11 @@
 # Preview verification record
 
+## 23 December 2026 · Storefront image addresses
+
+The Node suite passed for Honey Straight on a loopback server, a simulated HTTPS shop, a nested catalogue with a query string and a direct file preview. A separate in-memory test checked the link toggle, local warning, copied text and encoded draft against the same image address. No WhatsApp message was sent and no Firebase site was deployed.
+
+To repeat, open Honey Straight, preview the enquiry and tick **Include photo links in the message**. Compare the URL with **View photo**. Untick the option and verify that the URL disappears. After hosting, create a new draft from the hosted storefront and check its image on another device.
+
 ## 23 December 2026 · Body Wave and photo links
 
 [Commit c22a840](https://github.com/aalphablackk/luxury-wig/commit/c22a8403fee75e39538a311ddda4164bd2c3123b)

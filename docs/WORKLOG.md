@@ -1,5 +1,9 @@
 # Worklog
 
+## 23 December 2026 · Photo links follow the storefront
+
+[Commit 362e2fe](https://github.com/aalphablackk/luxury-wig/commit/362e2fe6165c5c044442b00ae7212f4f0f66a2f7) replaces the fixed GitHub image address with the browser’s current base address. Kept the optional checkbox and duplicate-photo check. Added a loopback reminder, protected file paths and recorded [lesson 8](STUDY.md#8-where-does-the-photo-link-come-from). Hosting remains pending.
+
 ## 23 December 2026 · One-tap favourites and shorter messages
 
 [Commit c22a840](https://github.com/aalphablackk/luxury-wig/commit/c22a8403fee75e39538a311ddda4164bd2c3123b)

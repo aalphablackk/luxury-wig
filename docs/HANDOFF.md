@@ -1,8 +1,10 @@
 # bcee_hairluxe project handoff
 
-**23 December 2026 · Wishlist and order preview review**
+**23 December 2026 · Storefront photo links**
 
-[Commit c22a840](https://github.com/aalphablackk/luxury-wig/commit/c22a8403fee75e39538a311ddda4164bd2c3123b) fixes the Body Wave heart on both pages and gives the shopper control over photo links. Start with [lesson 7](STUDY.md#7-why-did-only-body-wave-open-a-drawer) and the [latest checks](QA.md). Compare the count when a shopper saves a whole look, then one length, then another colour. The order preview still needs a complete option. Copying includes URLs only when the photo link box is checked.
+[Commit 362e2fe](https://github.com/aalphablackk/luxury-wig/commit/362e2fe6165c5c044442b00ae7212f4f0f66a2f7) makes optional photo links follow the page address. Start with [lesson 8](STUDY.md#8-where-does-the-photo-link-come-from). Test Honey Straight from Live Server, then repeat on a second device after deployment. A local link already copied into a message will stay local.
+
+[Commit c22a840](https://github.com/aalphablackk/luxury-wig/commit/c22a8403fee75e39538a311ddda4164bd2c3123b) fixes the Body Wave heart on both pages and gives the shopper control over photo links. Review [lesson 7](STUDY.md#7-why-did-only-body-wave-open-a-drawer) and the [latest checks](QA.md). Compare the count when a shopper saves a whole look, then one length, then another colour. The order preview still needs a complete option. Copying includes URLs only when the photo link box is checked.
 
 Work on `preview/luxury-portrait-rail`. [Commit 835f792](https://github.com/aalphablackk/luxury-wig/commit/835f7927ceee2a22964628a3e85b58f74ccc426e) adds product choices and illustrated drafts to both pages. See the [technical README](README.md#open-the-right-version) for local setup and [QA](QA.md) for results. No merge or Firebase deployment has taken place.
 
@@ -30,6 +32,6 @@ The learner explained how `find()` returns the first match, chose `&&` to requir
 
 - **Owner** · Confirm actual photos for each option, lace types, available combinations, prices and stock. Current photos illustrate colours. Different lengths can use the same portrait.
 - **Orders** · Confirm the public WhatsApp number, delivery areas, fees, dispatch estimates, payment and return policies, and the last-unit policy. Try both the text links and file sharing on a physical phone. Confirm the recipient before any test send.
-- **Technical review** · Replace the sample photo URLs. Confirm the Firebase project, account linking, inventory rules, image selection, admin removal and backups. Keep phases 7 and 9 deferred.
+- **Technical review** · Replace sample photos with approved inventory images. Confirm the Firebase project, account linking, inventory rules, image selection, admin removal and backups. Keep phases 7 and 9 deferred.
 
 At session end, record what the learner explained, what changed, the checks run and the next exercise in the [worklog](WORKLOG.md). Keep the [product overview](../README.md) and [technical guide](README.md) aligned with the working branch.

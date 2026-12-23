@@ -56,9 +56,11 @@ A card’s key contains the IDs of its matching options, separated by commas. ID
 
 ## Photos and WhatsApp
 
-The browser loads local WebP files for the preview. The optional links use the same filenames under `pictureBase` in [order.js](../public/js/order.js), pinned to [the public sample images](https://github.com/aalphablackk/luxury-wig/tree/94f4f62fbe751c8eba11f8a248cab54c9364fd77/public/images). A file changed only on your computer will still point to the older photo in the message. Update the public source when changing images and check each link from another device. Replace the sample URLs with approved hosted product photos before launch.
+In [order.js](../public/js/order.js), `photoLink(image)` uses `new URL(image, document.baseURI)` to resolve the same path as **View photo**. The current host, port and storefront folder follow the page automatically. Serve `public/` as the root to get `/images/honey.webp`. Serving the entire project keeps `/public/images/honey.webp` instead.
 
-Leave `businessNumber` empty for local tests. A confirmed public number in international digits enables **Open WhatsApp**. The link uses the text in the preview. Photo URLs are off by default. Checking **Include photo links in the message** appends each distinct URL once and updates what gets copied or opened in WhatsApp. The public URLs are still full length. **Share with photos** separately requests the device share menu when it accepts the files. It sends each distinct photo to the share menu with a link-free caption. The shopper must choose the app and recipient. Check that both text and photos survive on the receiving device. **Save photo** and **Copy message** are the manual alternatives.
+A loopback address such as `127.0.0.1` works only on the device running the preview server. Opening HTML directly from disk disables the link option to keep private file paths out of messages. Generate a fresh draft on the deployed site and verify its links on another device. Previously copied drafts keep their original URLs.
+
+Leave `businessNumber` empty for local tests. A confirmed public number in international digits enables **Open WhatsApp**. The link uses the text in the preview. Photo URLs are off by default. Checking **Include photo links in the message** appends each distinct URL once and updates what gets copied or opened in WhatsApp. **Share with photos** separately requests the device share menu when it accepts the files. It sends each distinct photo to the share menu with a link-free caption. The shopper must choose the app and recipient. Check that both text and photos survive on the receiving device. **Save photo** and **Copy message** are the manual alternatives.
 
 ## Run the local checks
 

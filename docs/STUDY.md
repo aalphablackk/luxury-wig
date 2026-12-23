@@ -209,7 +209,7 @@ A length-only `find()` would stop at the first 18-inch entry, Natural black. [pr
 
 In [details.js](../public/js/details.js), changing colour clears the old length and resets quantity to one. `updateDetails()` changes the price, stock and buttons together. Try selecting Natural black and 20 inches. There is a matching object, but `stock` is zero. That is why you can still see the price.
 
-In [order.js](../public/js/order.js), `buildOrder()` checks each row again. It puts the local filenames in `pictures` for display. The checkbox selects between `message` and `withLinks`. The second version adds the public URLs once per distinct photo. `previewOrder()` uses the result to fill the drawer. Composing a message sends nothing.
+In [order.js](../public/js/order.js), `buildOrder()` checks each row again. It puts the local filenames in `pictures` for display. The checkbox selects between `message` and `withLinks`. The second version adds the storefront URLs once per distinct photo. `previewOrder()` uses the result to fill the drawer. Composing a message sends nothing.
 
 </details>
 
@@ -248,7 +248,28 @@ Tap the unfiltered Body Wave heart. Your wishlist gets one entry. Open that entr
 
 </details>
 
-**Message exercise** · In [order.js](../public/js/order.js), find `if (!links.includes(url))`. Two black Body Wave lengths share one portrait. Explain why the order still has two lines but needs only one photo link.
+**Message exercise** · In [order.js](../public/js/order.js), find `if (url && !links.includes(url))`. Two black Body Wave lengths share one portrait. Explain why the order still has two lines but needs only one photo link.
+
+## 8. Where does the photo link come from?
+
+Open Honey Straight from Live Server. Remember how an image uses `src` to find its picture? The message needs the complete address for that same picture. Try these lines in the browser console.
+
+```js
+document.baseURI
+new URL("images/honey.webp", document.baseURI).href
+photoLink("images/honey.webp")
+```
+
+The first line shows the address the browser uses to resolve paths. The second line combines a relative image path with that address. The `href` property gives you the resulting address as text. The third calls our helper in [order.js](../public/js/order.js), which accepts HTTP and HTTPS links and skips private file paths.
+
+**Predict first** · If the page is `http://127.0.0.1:5500/catalogue.html`, what changes when you open the shop on a hosted domain?
+
+<details>
+<summary>Check your answer</summary>
+
+On Live Server the link is `http://127.0.0.1:5500/images/honey.webp`. With the same files at the root of a hosted shop, a new message uses that shop’s domain and the same image path. Previously copied text stays unchanged. Tick the photo link box and compare the URL with **View photo**.
+
+</details>
 
 ## Explain it without your editor
 
