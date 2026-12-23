@@ -1,4 +1,4 @@
-// Homepage only. The selected position belongs to the five featured wigs.
+// Homepage only. The selected position belongs to the five featured products.
 let current = 2; // Start with Body Wave. Counting starts at zero.
 let showingBack = false;
 const rail = byId("rail");
@@ -7,16 +7,16 @@ const rail = byId("rail");
 function buildGallery() {
   let portraits = "";
   let dots = "";
-  featured.forEach((wig, index) => {
+  featured.forEach((product, index) => {
     portraits += `
-      <button class="print" id="print${index}" aria-label="${wig.name}" onclick="choose(${index})">
+      <button class="print" id="print${index}" aria-label="${product.name}" onclick="choose(${index})">
         <span class="hook"></span>
         <span class="paper">
-          <img src="${photo(wig, false)}" alt="">
-          <img class="reverse" src="${photo(wig, true)}" alt="">
+          <img src="${photo(product, false)}" alt="">
+          <img class="reverse" src="${photo(product, true)}" alt="">
         </span>
       </button>`;
-    dots += `<button id="dot${index}" aria-label="Show ${wig.name}" onclick="choose(${index})"></button>`;
+    dots += `<button id="dot${index}" aria-label="Show ${product.name}" onclick="choose(${index})"></button>`;
   });
   rail.innerHTML += portraits;
   byId("dots").innerHTML = dots;
@@ -31,7 +31,7 @@ function choose(index) {
 }
 
 function arrangePortraits() {
-  featured.forEach((wig, index) => {
+  featured.forEach((product, index) => {
     let place = index - current;
     if (place > 2) place -= featured.length;
     if (place < -2) place += featured.length;
@@ -42,15 +42,15 @@ function arrangePortraits() {
 }
 
 // Give the last word of the style name the italic treatment.
-function showCaption(wig) {
-  byId("hero").style.backgroundColor = wig.wall;
-  const words = wig.name.split(" ");
+function showCaption(product) {
+  byId("hero").style.backgroundColor = product.wall;
+  const words = product.name.split(" ");
   const lastWord = words.pop();
   byId("name").textContent = words.join(" ") + " ";
   const accent = document.createElement("em");
   accent.textContent = lastWord;
   byId("name").appendChild(accent);
-  const offer = offerFor(wig);
+  const offer = offerFor(product);
   byId("spec").textContent = offer.label;
   byId("price").textContent = offer.priceText;
   // Alternate two identical CSS animations to replay the entrance on each selection.
@@ -130,6 +130,6 @@ document.addEventListener("visibilitychange", stopShow);
 buildGallery();
 choose(current);
 byId("products").innerHTML = featured
-  .map((wig) => productCard(offerFor(wig)))
+  .map((product) => productCard(offerFor(product)))
   .join("");
 watchReveals();

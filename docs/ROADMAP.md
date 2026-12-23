@@ -22,6 +22,8 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 
 ## Phase 8 store settings
 
+The [local template](REUSE.md) now reads shared settings from `store.js`. The authenticated dashboard and Firestore connection below remain planned.
+
 Under **Admin Dashboard → Store Settings**, let the owner edit the public business name, WhatsApp order number and optional Instagram, TikTok and Facebook profile links. Save these together in `settings/store` in Firestore. Keep private information out of this public document. Allow only authorised admins to write it.
 
 - Use the same name in the homepage and catalogue titles, header, accessible home link, footer and WhatsApp greeting. Preserve spaces and punctuation. Require a nonblank name and render it as text. A fresh installation should never display another shop’s name or contact details.

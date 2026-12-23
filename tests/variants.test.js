@@ -4,7 +4,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
-const files = ["products", "shop", "bag", "details", "order"];
+const files = ["store", "branding", "products", "options", "shop", "bag", "details", "order"];
 const scripts = files.map((name) => fs.readFileSync("public/js/" + name + ".js", "utf8"));
 const stored = {
   "luxury-bag": '["wave","bob","bob","removed",null]',
@@ -22,13 +22,13 @@ const context = {
   window: { addEventListener() {} },
   document: {
     baseURI: "https://shop.example/index.html",
-    getElementById: () => ({ addEventListener() {} }),
+    getElementById: () => ({ addEventListener() {}, replaceChildren() {} }),
     querySelectorAll: () => [],
   },
 };
 
 function runChecks() {
-  const wave = wigs.find((wig) => wig.id === "wave");
+  const wave = products.find((product) => product.id === "wave");
   const black = findVariant(wave, "Natural black", "18");
   const brown = findVariant(wave, "Chestnut brown", 18);
   const sold = findVariant(wave, "Natural black", 20);
@@ -87,11 +87,11 @@ function runChecks() {
   document.baseURI = "https://shop.example/catalogue.html";
   assert.ok(buildOrder(honey).withLinks.endsWith("https://shop.example/images/honey.webp"));
   const ids = [];
-  wigs.forEach((wig) => {
-    wig.variants.forEach((option) => {
+  products.forEach((product) => {
+    product.variants.forEach((option) => {
       assert.ok(!ids.includes(option.id));
       ids.push(option.id);
-      assert.ok(fs.existsSync("public/" + photo(wig, false, option)));
+      assert.ok(fs.existsSync("public/" + photo(product, false, option)));
       assert.ok(Number.isInteger(option.stock) && option.stock >= 0);
       assert.ok(Number.isFinite(option.price) && option.price > 0);
     });

@@ -1,5 +1,9 @@
 # bcee_hairluxe project handoff
 
+**23 December 2026 · Reusable storefront**
+
+Read [the reuse guide](REUSE.md) before changing branding or inventory. Both pages now share local settings and two configurable product choices. The admin form and remote settings are pending. Keep the existing Firestore exercise below as the next integration step. Browser checks for this revision remain open.
+
 **23 December 2026 · Phase 8.3 Firestore access**
 
 The live Rules tab denied client reads and writes. [Emulator checks](QA.md) passed for a separate [candidate policy](../firestore.rules). The live policy and product are unchanged. No admin permissions were granted.

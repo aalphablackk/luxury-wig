@@ -1,15 +1,5 @@
-// The earlier preview sold exactly one option per style. Keep that exact choice.
-// In particular, an old Body Wave is the 20-inch black one, even if sold out.
-const previousOptions = {
-  bob: "bob-black-10",
-  copper: "copper-caramel-14",
-  wave: "wave-black-20",
-  honey: "honey-brown-22",
-  deep: "deep-black-18",
-  silk: "silk-black-24",
-  berry: "berry-burgundy-12",
-  mocha: "mocha-chestnut-20",
-};
+const bagKey = shopId + "-bag";
+const savedKey = shopId + "-saved";
 
 function readList(key) {
   try {
@@ -23,7 +13,7 @@ function readList(key) {
 
 function restoreBag() {
   const rows = [];
-  readList("luxury-bag").forEach((entry) => {
+  readList(bagKey).forEach((entry) => {
     const oldFormat = typeof entry === "string";
     const id = oldFormat ? previousOptions[entry] : entry && entry.id;
     const quantity = oldFormat ? 1 : entry && entry.quantity;
@@ -38,7 +28,7 @@ function restoreBag() {
 
 function restoreWishlist() {
   const keys = [];
-  readList("luxury-saved").forEach((key) => {
+  readList(savedKey).forEach((key) => {
     const offer = offerFromKey(previousOptions[key] || key);
     if (offer && !keys.includes(offer.key)) keys.push(offer.key);
   });
@@ -48,7 +38,7 @@ function restoreWishlist() {
 let bag = restoreBag();
 let saved = restoreWishlist();
 
-// A saved black wig should not fill the heart on a chestnut-only card.
+// A saved black product should not fill the heart on a chestnut-only card.
 function includesLook(cardKey, savedKey) {
   const choices = cardKey.split(",");
   return savedKey.split(",").every((id) => choices.includes(id));
@@ -70,8 +60,8 @@ function refreshCounts() {
 function saveShop() {
   refreshCounts();
   try {
-    localStorage.setItem("luxury-saved", JSON.stringify(saved));
-    localStorage.setItem("luxury-bag", JSON.stringify(bag));
+    localStorage.setItem(savedKey, JSON.stringify(saved));
+    localStorage.setItem(bagKey, JSON.stringify(bag));
   } catch {
     // Keep the selections for this page visit.
   }
@@ -135,20 +125,20 @@ function showBag() {
   let available = true;
 
   bag.forEach((row) => {
-    const { wig, option } = findItem(row.id);
+    const { product, option } = findItem(row.id);
     const inStock = row.quantity <= option.stock;
     const lineTotal = row.quantity * option.price;
     if (inStock) total += lineTotal;
     else available = false;
 
     const limit = row.quantity >= option.stock;
-    const label = wig.name + ", " + description(option);
+    const label = product.name + ", " + description(option);
     const warning = option.stock === 0 ? "Sold out" : "Only " + option.stock + " left";
     rows += `
       <div class="result bag-row">
-        <img src="${photo(wig, false, option)}" alt="">
+        <img src="${photo(product, false, option)}" alt="">
         <div>
-          ${wig.name}<small>${description(option)}</small>
+          ${product.name}<small>${description(option)}</small>
           <div class="stepper">
             <button aria-label="Remove one ${label}" onclick="removeOne('${row.id}')">−</button>
             ${row.quantity}
@@ -184,6 +174,6 @@ window.addEventListener("pageshow", (event) => {
   if (event.persisted) syncShop();
 });
 window.addEventListener("storage", (event) => {
-  if (!event.key || event.key === "luxury-bag" || event.key === "luxury-saved") syncShop();
+  if (!event.key || event.key === bagKey || event.key === savedKey) syncShop();
 });
 refreshCounts();

@@ -6,27 +6,37 @@ const colour = byId("colour");
 const lengthFilter = byId("lengthFilter");
 const reset = byId("reset");
 const more = byId("more");
+// Build the category buttons from the current collection.
+const groups = byId("textures");
+groups.setAttribute("aria-label", "Filter by " + catalogue.group);
+const groupNames = [];
+for (const product of products) {
+  const name = product[catalogue.group];
+  if (!name || groupNames.includes(name)) continue;
+  groupNames.push(name);
+  const button = document.createElement("button");
+  button.textContent = name;
+  button.setAttribute("aria-pressed", "false");
+  groups.appendChild(button);
+}
 const textures = document.querySelectorAll("#textures button");
 const pageSize = 8;
 let texture = "All";
 let matches = [];
 
-// Read each option from the same products used to make the cards.
-// Like a course code, a colour or length should appear only once.
-function buildFilterMenus() {
-  const colours = [];
-  const lengths = [];
-  wigs.forEach((wig) => {
-    wig.variants.forEach((option) => {
-      if (!colours.includes(option.colour)) colours.push(option.colour);
-      if (!lengths.includes(option.length)) lengths.push(option.length);
-    });
-  });
-
-  colours.sort();
-  lengths.sort((a, b) => a - b);
-  colours.forEach((name) => addOption(colour, name, name));
-  lengths.forEach((inches) => addOption(lengthFilter, inches, inches + " inches"));
+function buildFilter(menu, field) {
+  menu.setAttribute("aria-label", "Filter by " + field.label.toLowerCase());
+  menu.options[0].textContent = "All " + field.plural;
+  const values = [];
+  for (const product of products) {
+    for (const option of product.variants) {
+      const value = option[field.key];
+      if (!values.includes(value)) values.push(value);
+    }
+  }
+  if (values.every(Number.isFinite)) values.sort((a, b) => a - b);
+  else if (field === catalogue.first) values.sort();
+  values.forEach((value) => addOption(menu, value, value + (field.unit || "")));
 }
 
 function addOption(menu, value, label) {
@@ -40,11 +50,11 @@ function applyFilters() {
   const term = search.value.trim().toLowerCase();
   matches = [];
 
-  wigs.forEach((wig) => {
-    if (texture !== "All" && texture !== wig.texture) return;
-    const options = matchingOptions(wig, colour.value, lengthFilter.value, term);
+  products.forEach((product) => {
+    if (texture !== "All" && texture !== product[catalogue.group]) return;
+    const options = matchingOptions(product, colour.value, lengthFilter.value, term);
     if (options.length > 0) {
-      matches.push(offerFor(wig, options));
+      matches.push(offerFor(product, options));
     }
   });
 
@@ -74,8 +84,8 @@ function sortMatches() {
 
 // Equal groups keep their original order. A negative result puts a first.
 function featuredFirst(a, b) {
-  const aIsFeatured = featuredIds.includes(a.wig.id);
-  const bIsFeatured = featuredIds.includes(b.wig.id);
+  const aIsFeatured = featuredIds.includes(a.product.id);
+  const bIsFeatured = featuredIds.includes(b.product.id);
 
   if (aIsFeatured === bIsFeatured) return 0;
   if (aIsFeatured) return -1;
@@ -99,11 +109,11 @@ function showNextBatch() {
 function updateResultCount() {
   const shown = grid.children.length;
   more.hidden = shown >= matches.length;
-  const label = matches.length === 1 ? "wig" : "wigs";
+  const label = matches.length === 1 ? catalogue.item : catalogue.items;
   if (more.hidden) {
     byId("count").textContent = matches.length + " " + label;
   } else {
-    byId("count").textContent = shown + " of " + matches.length + " wigs";
+    byId("count").textContent = shown + " of " + matches.length + " " + catalogue.items;
   }
 }
 
@@ -133,5 +143,6 @@ reset.onclick = function () {
   search.focus();
 };
 
-buildFilterMenus();
+buildFilter(colour, catalogue.first);
+buildFilter(lengthFilter, catalogue.second);
 applyFilters();

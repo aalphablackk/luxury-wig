@@ -1,6 +1,3 @@
-// Leave this blank until the owner confirms the public WhatsApp number.
-const businessNumber = "";
-
 // Resolve the same path as the photo on the page, including any shop subfolder.
 function photoLink(image) {
   const url = new URL(image, document.baseURI);
@@ -10,7 +7,7 @@ function photoLink(image) {
 
 function buildOrder(rows) {
   if (!rows.length) return;
-  const lines = ["Hello bcee_hairluxe, please confirm availability for these items."];
+  const lines = ["Hello " + shopName(store) + ", please confirm availability for these items."];
   const pictures = [];
   const links = [];
   let subtotal = 0;
@@ -18,13 +15,13 @@ function buildOrder(rows) {
   for (const row of rows) {
     const item = findItem(row.id);
     if (!item || !Number.isInteger(row.quantity) || row.quantity < 1) return;
-    const { wig, option } = item;
+    const { product, option } = item;
     if (row.quantity > option.stock) return;
 
-    const image = photo(wig, false, option);
+    const image = photo(product, false, option);
     const amount = option.price * row.quantity;
     subtotal += amount;
-    const label = wig.name + " · " + description(option);
+    const label = product.name + " · " + description(option);
     lines.push("", label, row.quantity + " × " + money(option.price) + " = " + money(amount));
     // Two lengths can share the same photo. List that link only once.
     const url = photoLink(image);
@@ -70,6 +67,7 @@ function previewOrder(rows) {
     <p class="note" role="status" id="orderNote"></p>
     <button class="link" id="returnToShop">Back to ${fromBag ? "bag" : "selection"}</button>`);
 
+  const businessNumber = orderNumber(store.whatsapp);
   const toggle = byId("includeLinks");
   const hint = byId("linkHint");
   const host = window.location.hostname;
@@ -99,7 +97,7 @@ function previewOrder(rows) {
   byId("returnToShop").onclick = function () {
     if (fromBag) return showBag();
     const quantity = selectedQuantity;
-    showProduct(selectedWig, false, rows[0].id, true);
+    showProduct(selectedProduct, false, rows[0].id, true);
     selectedQuantity = quantity;
     updateDetails();
   };

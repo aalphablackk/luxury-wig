@@ -21,16 +21,16 @@ Open [All wigs](../public/catalogue.html) in a browser. Predict the number of ma
 ### Trace the dropdowns
 
 1. Read two objects in [products.js](../public/js/products.js). Body Wave and Mocha Wave both have a variant with `length: 20`. Their colours differ.
-2. Find `wigs.forEach` in [catalogue.js](../public/js/catalogue.js). The loop checks `includes()` before `push()`, so 20 appears once in the menu. The course registration exercise checked for an existing course object using `find()`. Here the list contains simple numbers.
+2. Find `buildFilter()` in [catalogue.js](../public/js/catalogue.js). The loop checks `includes()` before `push()`, so 20 appears once in the menu. The course registration exercise checked for an existing course object using `find()`. Here the list contains simple numbers.
 3. Follow `addOption()`. It creates an option, assigns a value and visible text, then adds it to the menu. This is the country dropdown idea using local product data. No network request is needed.
 4. Follow `lengthFilter.onchange` to `applyFilters()`. This is where the course search idea returns. `matchingOptions()` filters each style’s variants. A style with a match gets one offer in `matches`. The original array stays available for the next search.
 5. Find `showNextBatch()`. It takes up to eight matches with `slice()`, makes the cards with `map()` and updates the count. Filtering happens first so an item in position nine can appear as the first match.
 
 ```js
-const lengthMatches = length === "" || option.length === Number(length);
+const lengthMatches = length === "" || secondValue(option) === String(length);
 ```
 
-Here `length` is the menu value passed into `matchingOptions()`. Read that as “accept any length if the menu is empty, or check that the lengths agree.” A dropdown gives us the string `"20"`. The wig stores the number `20`. Strict equality checks the type too. Try `"20" === 20` and `Number("20") === 20` in the console.
+Here `length` is the menu value passed into `matchingOptions()`. Read that as “accept any length if the menu is empty, or check that the lengths agree.” A dropdown gives us the string `"20"`. The wig stores the number `20`. Strict equality checks the type too. Try `"20" === 20` and `"20" === String(20)` in the console. Converting both to text also works for shoe sizes.
 
 The final `&&` joins the separate tests. Changing it to `||` would let a product pass on a single match. An empty search string matches every name, so this mistake could let the entire catalogue through.
 

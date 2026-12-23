@@ -1,5 +1,5 @@
 // A style has one card. Every combination sold separately has its own ID.
-const wigs = [
+const products = [
   {
     id: "bob",
     name: "Sleek Bob",
@@ -99,89 +99,18 @@ const wigs = [
 // Only these five styles appear on the home rail, in this exact order.
 const featuredIds = ["bob", "copper", "wave", "honey", "deep"];
 const featured = featuredIds.map((id) => {
-  return wigs.find((wig) => wig.id === id);
+  return products.find((product) => product.id === id);
 });
 
-function byId(id) {
-  return document.getElementById(id);
-}
-
-function money(amount) {
-  return "₦" + amount.toLocaleString("en-NG");
-}
-
-function photo(wig, back = false, option = wig.variants[0]) {
-  const name = option.image || wig.id;
-  const suffix = back ? "-back" : "";
-  return "images/" + name + suffix + ".webp";
-}
-
-function description(option) {
-  return option.colour + " · " + option.length + " inches";
-}
-
-// A colour and a length must belong to the same option.
-function findVariant(wig, colour, length) {
-  return wig.variants.find((option) => {
-    return option.colour === colour && option.length === Number(length);
-  });
-}
-
-function findItem(id) {
-  for (const wig of wigs) {
-    const option = wig.variants.find((variant) => variant.id === id);
-    if (option) return { wig, option };
-  }
-}
-
-function matchingOptions(wig, colour = "", length = "", term = "") {
-  return wig.variants.filter((option) => {
-    const words = wig.name + " " + wig.texture + " " + description(option);
-    const colourMatches = colour === "" || option.colour === colour;
-    const lengthMatches = length === "" || option.length === Number(length);
-    return colourMatches && lengthMatches && words.toLowerCase().includes(term);
-  });
-}
-
-// Use the lowest available price. Keep sold-out matches visible for comparison.
-function offerFor(wig, options = wig.variants) {
-  const available = options.filter((option) => option.stock > 0);
-  const choices = available.length ? available : options;
-  const first = choices.slice().sort((a, b) => a.price - b.price)[0];
-  const differentPrices = choices.find((option) => option.price !== first.price);
-  const prefix = differentPrices ? "From " : "";
-  let label = description(first);
-  if (options.length > 1) {
-    const severalColours = options.find((option) => option.colour !== first.colour);
-    const colourLabel = severalColours ? "Multiple colours" : first.colour;
-    const lengths = options.map((option) => option.length).sort((a, b) => a - b);
-    const min = lengths[0];
-    const max = lengths[lengths.length - 1];
-    const range = min === max ? min : min + "–" + max;
-    label = colourLabel + " · " + range + " inches";
-  }
-
-  return {
-    wig,
-    first,
-    label,
-    // A card can represent several choices until the shopper picks a length.
-    key: options.map((option) => option.id).join(","),
-    exact: options.length === 1,
-    price: first.price,
-    priceText: prefix + money(first.price),
-    soldOut: available.length === 0,
-  };
-}
-
-// A single ID saves an exact option. A list of IDs saves a look to choose from later.
-function offerFromKey(key) {
-  if (typeof key !== "string") return;
-  const ids = key.split(",");
-  const item = findItem(ids[0]);
-  if (!item) return;
-
-  const options = item.wig.variants.filter((option) => ids.includes(option.id));
-  if (options.length !== ids.length) return;
-  return offerFor(item.wig, options);
-}
+// The earlier preview sold exactly one option per style. Keep that exact choice.
+// In particular, an old Body Wave is the 20-inch black one, even if sold out.
+const previousOptions = {
+  bob: "bob-black-10",
+  copper: "copper-caramel-14",
+  wave: "wave-black-20",
+  honey: "honey-brown-22",
+  deep: "deep-black-18",
+  silk: "silk-black-24",
+  berry: "berry-burgundy-12",
+  mocha: "mocha-chestnut-20",
+};

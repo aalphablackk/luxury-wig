@@ -95,19 +95,19 @@ document.addEventListener("keydown", (event) => {
 window.addEventListener("resize", closeMenus);
 
 // Preview a hairstyle by hovering over or tabbing to its name.
-featured.forEach((wig, index) => {
+featured.forEach((product, index) => {
   const button = document.createElement("button");
-  button.textContent = wig.name;
+  button.textContent = product.name;
 
   function previewPhoto() {
-    byId("navPhoto").src = photo(wig, false);
+    byId("navPhoto").src = photo(product, false);
   }
 
   button.onfocus = previewPhoto;
   button.onpointerenter = previewPhoto;
   button.onclick = function () {
     if (!byId("rail")) {
-      showProduct(wig);
+      showProduct(product);
       return;
     }
     choose(index);
@@ -120,6 +120,23 @@ featured.forEach((wig, index) => {
 
 const shopLink = document.createElement("a");
 shopLink.href = "catalogue.html";
-shopLink.textContent = "All wigs";
+shopLink.textContent = "All " + catalogue.items;
 shopLink.onclick = closeMenus;
 byId("styleLinks").appendChild(shopLink);
+
+for (const collection of collections) {
+  const button = document.createElement("button");
+  const image = document.createElement("img");
+  image.src = "images/" + collection.photo + ".webp";
+  image.alt = "";
+  button.append(image, collection.title);
+  button.onclick = () => showList(collection.title);
+  byId("edits").appendChild(button);
+}
+
+for (const topic of Object.keys(guides)) {
+  const button = document.createElement("button");
+  button.textContent = guides[topic][0];
+  button.onclick = () => openGuide(topic);
+  byId("guide").appendChild(button);
+}

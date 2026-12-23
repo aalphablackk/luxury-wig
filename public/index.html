@@ -3,11 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>bcee_hairluxe — The Wig Edit</title>
+    <title>Shop</title>
     <link rel="stylesheet" href="css/style.css" />
 
     <!-- Read shared code first, then run the setup for this page. -->
+    <script src="js/store.js" defer></script>
+    <script src="js/branding.js" defer></script>
     <script src="js/products.js" defer></script>
+    <script src="js/options.js" defer></script>
     <script src="js/navigation.js" defer></script>
     <script src="js/shop.js" defer></script>
     <script src="js/bag.js" defer></script>
@@ -46,44 +49,31 @@
       >
         <svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h14" /></svg>
       </button>
-      <a class="logo" href="#home" aria-label="bcee_hairluxe home">bcee_<em>hairluxe</em></a>
+      <a class="logo" href="#home">Shop</a>
       <nav id="nav" aria-label="Main">
         <a href="#home">Home</a>
         <button data-menu="styles" aria-expanded="false" aria-controls="drop">
-          Shop wigs <svg><use href="#chevron" /></svg>
+          Shop <span data-copy="items">products</span> <svg><use href="#chevron" /></svg>
         </button>
         <button data-menu="edits" aria-expanded="false" aria-controls="drop">
           Collections <svg><use href="#chevron" /></svg>
         </button>
         <button data-menu="guide" aria-expanded="false" aria-controls="drop">
-          Wig guide <svg><use href="#chevron" /></svg>
+          Shopping guide <svg><use href="#chevron" /></svg>
         </button>
         <div id="drop" hidden>
           <div id="styles" class="panel" hidden>
             <div id="styleLinks"></div>
             <img id="navPhoto" src="images/wave.webp" alt="" />
           </div>
-          <div id="edits" class="panel" hidden>
-            <button onclick="showList('Natural black')">
-              <img src="images/bob.webp" alt="" />Natural black
-            </button>
-            <button onclick="showList('Warm tones')">
-              <img src="images/copper.webp" alt="" />Warm tones
-            </button>
-          </div>
-          <div id="guide" class="panel" hidden>
-            <button onclick="openGuide('length')">Choosing a length</button>
-            <button onclick="openGuide('texture')">
-              Understanding textures
-            </button>
-            <button onclick="openGuide('care')">Caring for your wig</button>
-          </div>
+          <div id="edits" class="panel" hidden></div>
+          <div id="guide" class="panel" hidden></div>
         </div>
       </nav>
       <div class="actions">
         <button
           class="icon"
-          aria-label="Search wigs"
+          aria-label="Search products"
           onclick="showList('Search')"
         >
           <svg viewBox="0 0 24 24">
@@ -105,10 +95,10 @@
     </header>
 
     <main>
-      <section class="hero" id="hero" aria-label="The Wig Edit">
+      <section class="hero" id="hero" aria-label="Featured collection">
         <div class="studio">
           <div class="gallery">
-            <div id="rail" aria-label="Choose a hairstyle" role="group">
+            <div id="rail" aria-label="Choose a product" role="group">
               <div class="rod"></div>
               <!-- Five buttons are created from the featured list in index.js. -->
             </div>
@@ -142,7 +132,7 @@
             </div>
           </div>
           <div class="copy">
-            <div class="eyebrow">The Wig Edit</div>
+            <div class="eyebrow" data-copy="collection">Collection</div>
             <div id="caption" aria-live="polite" aria-atomic="true">
               <h1 id="name"></h1>
               <p id="spec"></p>
@@ -169,24 +159,25 @@
       <!-- Only the five featured products belong on the homepage. -->
       <section id="shop">
         <div class="row reveal">
-          <h2>Featured wigs</h2>
-          <a class="link" href="catalogue.html">Explore all wigs</a>
+          <h2>Featured <span data-copy="items">products</span></h2>
+          <a class="link" href="catalogue.html">Explore all <span data-copy="items">products</span></a>
         </div>
         <div id="products"></div>
       </section>
       <section class="feature-banner reveal" aria-labelledby="guide-heading">
         <img src="images/guide.webp" alt="" loading="lazy" />
         <div>
-          <p class="eyebrow">Wig guide</p>
-          <h2 id="guide-heading">Find your <em>length.</em></h2>
+          <p class="eyebrow">Shopping guide</p>
+          <h2 id="guide-heading">Find your <em><span data-copy="choice">option</span>.</em></h2>
           <button class="primary" onclick="openGuide('length')">
-            View length guide
+            View <span data-copy="choice">option</span> guide
           </button>
         </div>
       </section>
     </main>
     <footer>
-      <a class="logo" href="#home">bcee_<em>hairluxe</em></a>
+      <a class="logo" href="#home">Shop</a>
+      <div id="socials" hidden></div>
       <small>Preview collection · Sample imagery and prices</small>
     </footer>
 

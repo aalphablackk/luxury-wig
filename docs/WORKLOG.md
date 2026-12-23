@@ -1,5 +1,9 @@
 # Worklog
 
+## 23 December 2026 · Reusable shop settings
+
+Separated public contacts and catalogue choices from the shopping logic. Preserved existing storage keys. Both Node suites passed with the current sample catalogue and a text-size fixture. The second suite uses simulated page elements. The browser could not connect to the local preview. Check long names, social links, menu layout, ordering and saved items on both pages at mobile and desktop widths. No deployment or live database changes.
+
 ## 23 December 2026 · Phase 8.3 protect product access
 
 Reviewed the live deny-all rules. Replaced the permissive documentation example with a tested read-only [candidate](../firestore.rules). Added a local emulator suite with isolated test dependencies, a Hosting check for non-public files, [lesson 11](STUDY.md#11-who-can-change-the-price) and [QA results](QA.md). The publication flag exists only in tests. No live deployment, product edits or account changes.

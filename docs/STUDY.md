@@ -18,10 +18,10 @@ Read each HTML page from its main heading to the controls. Then find the script 
 
 ## 1 · How does the browser know what to open?
 
-**Class revision** · HTML attributes and `document.getElementById()` in the course registration exercise. Open [index.html](../public/index.html) and search for “Explore all wigs”.
+**Class revision** · HTML attributes and `document.getElementById()` in the course registration exercise. Open [index.html](../public/index.html) and search for “Explore all”. The item label comes from the settings.
 
 ```html
-<a class="link" href="catalogue.html">Explore all wigs</a>
+<a class="link" href="catalogue.html">Explore all <span data-copy="items">products</span></a>
 ```
 
 The text between the tags is what the shopper reads. The browser follows the address in `href`. An image uses `src` to load its picture. The page uses an `id` to identify a particular element.
@@ -36,7 +36,7 @@ byId('price').textContent
 <details>
 <summary>Check your explanation</summary>
 
-Both return “From ₦85,000” on the opening Body Wave screen and ₦145,000 on Honey Straight. The helper `byId()` in [products.js](../public/js/products.js) calls `document.getElementById()`. Both expressions read the same element. Its content changes when the selected wig changes.
+Both return “From ₦85,000” on the opening Body Wave screen and ₦145,000 on Honey Straight. The helper `byId()` in [options.js](../public/js/options.js) calls `document.getElementById()`. Both expressions read the same element. Its content changes when the selected wig changes.
 
 A link to `#shop` points to an element on the current page. The catalogue link loads a separate HTML document. A missing ID makes the lookup return `null`, so trying to read its text would fail.
 
@@ -44,17 +44,17 @@ A link to `#shop` points to an element on the current page. The catalogue link l
 
 ## 2 · Why are there five portraits and eight products?
 
-**Class revision** · Arrays, objects and callbacks in `index.js`, then the duplicate lookup in `course registration/index.js`. Find `wigs`, `featuredIds` and `featured` in [products.js](../public/js/products.js).
+**Class revision** · Arrays, objects and callbacks in `index.js`, then the duplicate lookup in `course registration/index.js`. Find `products`, `featuredIds` and `featured` in [products.js](../public/js/products.js).
 
 A wig object keeps related properties together. An array keeps several wig objects in order. An index identifies a position. An ID such as `'wave'` identifies a particular product even after sorting.
 
 **Try on either page.** Predict whether each result is a number, a string, an object or an array.
 
 ```js
-wigs.length
+products.length
 featured[2].name
-wigs.find(wig => wig.id === 'wave')
-wigs.filter(wig => matchingOptions(wig, "", "20").length > 0).map(wig => wig.name)
+products.find(wig => wig.id === 'wave')
+products.filter(wig => matchingOptions(wig, "", "20").length > 0).map(wig => wig.name)
 ```
 
 <details>
@@ -84,7 +84,7 @@ lengthFilter.value
 typeof lengthFilter.value
 20 === lengthFilter.value
 20 === Number(lengthFilter.value)
-matches.map(offer => offer.wig.name)
+matches.map(offer => offer.product.name)
 ```
 
 Now choose Natural black as well. Run the last expression again. Try Curly and repeat it once more.
@@ -92,7 +92,7 @@ Now choose Natural black as well. Run the last expression again. Try Curly and r
 <details>
 <summary>Check the results and trace the conditions</summary>
 
-The menu returns `"20"` as a string. Strict equality gives `false` until `Number()` converts it. Each result is an offer containing a wig and the matching price. The final expression lists both waves, then just Body Wave, then an empty array. The black 20-inch Body Wave is visible even though its stock is zero.
+The menu returns `"20"` as a string. The numeric exercise uses `Number()`. The shared filter now compares both values as strings so it also accepts sizes like `"EU 40"`. Each result is an offer containing a wig and the matching price. The final expression lists both waves, then just Body Wave, then an empty array. The black 20-inch Body Wave is visible even though its stock is zero.
 
 | Wig | Is it 20 inches? | Is it Natural black? | Does it pass both? |
 | --- | --- | --- | --- |
@@ -170,7 +170,7 @@ How many units, rows and styles are in this bag? Why multiply before formatting 
 
 Three units, two rows, one style and **₦325,000**. The variant ID tells `findItem()` which price to use. `+=` adds each line total. `money()` turns the final number into display text. The real bag uses `reduce()` to add up quantities for the badge.
 
-In [bag.js](../public/js/bag.js), `const { wig, option } = findItem(row.id)` is called destructuring. It gives names to two properties of the returned object. The longer version is `const item = findItem(row.id)` followed by `const wig = item.wig` and `const option = item.option`.
+In [bag.js](../public/js/bag.js), `const { product, option } = findItem(row.id)` is called destructuring. It gives names to two properties of the returned object. The longer version is `const item = findItem(row.id)` followed by `const product = item.product` and `const option = item.option`.
 
 </details>
 
@@ -194,7 +194,7 @@ The first gives text suitable for browser storage. The second reads that text ba
 On either page, run these lines once. The last expression creates a local message for practice.
 
 ```js
-const style = wigs.find(wig => wig.id === "wave");
+const style = products.find(wig => wig.id === "wave");
 const choice = findVariant(style, "Chestnut brown", 18);
 choice.price
 photo(style, false, choice)
@@ -205,7 +205,7 @@ buildOrder([{ id: choice.id, quantity: 2 }]).message
 <details>
 <summary>Check the result and defend the logic</summary>
 
-A length-only `find()` would stop at the first 18-inch entry, Natural black. [products.js](../public/js/products.js) checks both properties on one object. Chestnut at 18 inches returns `115000` and `images/wave-chestnut.webp`. The `false` asks for the front view. Chestnut at 20 inches returns `undefined` for Body Wave. The short message totals ₦230,000. Try replacing `.message` with `.withLinks` to see the photo URL at the end.
+A length-only `find()` would stop at the first 18-inch entry, Natural black. [options.js](../public/js/options.js) checks both properties on one object. Chestnut at 18 inches returns `115000` and `images/wave-chestnut.webp`. The `false` asks for the front view. Chestnut at 20 inches returns `undefined` for Body Wave. The short message totals ₦230,000. Try replacing `.message` with `.withLinks` to see the photo URL at the end.
 
 In [details.js](../public/js/details.js), changing colour clears the old length and resets quantity to one. `updateDetails()` changes the price, stock and buttons together. Try selecting Natural black and 20 inches. There is a matching object, but `stock` is zero. That is why you can still see the price.
 
@@ -293,7 +293,7 @@ Open [products.js](../public/js/products.js) and compare Body Wave with the [sav
 Try this on the catalogue page. It reads the current JavaScript sample without changing Firestore.
 
 ```js
-const bodyWave = wigs.find(function (wig) {
+const bodyWave = products.find(function (wig) {
   return wig.id === "wave";
 });
 

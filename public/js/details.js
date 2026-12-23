@@ -1,24 +1,24 @@
 // Product choices live in the drawer until the shopper saves or adds one.
-let selectedWig;
-let selectedColour;
-let selectedLength;
+let selectedProduct;
+let firstChoice;
+let secondChoice;
 let selectedQuantity;
 let currentLook;
 
-function showProduct(wig, back = false, optionId = "", exact = false, lookKey = "") {
-  selectedWig = wig;
-  currentLook = lookKey || offerFor(wig).key;
-  const startingOption = wig.variants.find((option) => option.id === optionId) || wig.variants[0];
-  selectedColour = startingOption.colour;
-  selectedLength = exact || wig.variants.length === 1 ? startingOption.length : "";
+function showProduct(product, back = false, optionId = "", exact = false, lookKey = "") {
+  selectedProduct = product;
+  currentLook = lookKey || offerFor(product).key;
+  const startingOption = product.variants.find((option) => option.id === optionId) || product.variants[0];
+  firstChoice = firstValue(startingOption);
+  secondChoice = exact || product.variants.length === 1 ? secondValue(startingOption) : "";
   selectedQuantity = 1;
 
-  openDrawer(wig.name, `
+  openDrawer(product.name, `
     <div class="detail-head">
       <img class="detailPhoto" id="detailPhoto" alt="">
       <div>
-        <span class="eyebrow">${wig.texture}</span>
-        <p>${wig.lace}</p>
+        <span class="eyebrow">${product[catalogue.group] || ""}</span>
+        <p>${product[catalogue.specification] || ""}</p>
         <strong id="optionPrice"></strong>
         <div class="angles" id="views">
           <button onclick="detailView(false)">Front</button>
@@ -26,13 +26,13 @@ function showProduct(wig, back = false, optionId = "", exact = false, lookKey = 
         </div>
       </div>
     </div>
-    <p class="note">${wig.detail}</p>
+    <p class="note">${product.detail}</p>
     <fieldset>
-      <legend>Colour</legend>
+      <legend>${catalogue.first.label}</legend>
       <div class="choices" id="colourChoices"></div>
     </fieldset>
     <fieldset>
-      <legend>Length in inches</legend>
+      <legend>${catalogue.second.label}${catalogue.second.unit ? " in" + catalogue.second.unit : ""}</legend>
       <div class="choices" id="lengthChoices"></div>
     </fieldset>
     <div class="row">
@@ -49,44 +49,44 @@ function showProduct(wig, back = false, optionId = "", exact = false, lookKey = 
     <button class="link" id="save">Save to wishlist</button>
     <p class="note">Preview only · Sample photos, specifications and stock</p>`);
 
-  buildColourButtons();
-  buildLengthButtons();
+  buildFirstButtons();
+  buildSecondButtons();
   detailView(back);
   updateDetails();
 }
 
-function optionsForColour() {
-  return selectedWig.variants.filter((option) => option.colour === selectedColour);
+function matchingFirstChoice() {
+  return selectedProduct.variants.filter((option) => firstValue(option) === firstChoice);
 }
 
 function detailView(back) {
-  const option = optionsForColour()[0];
-  const hasBack = selectedWig.hasBack && !option.image;
+  const option = findVariant(selectedProduct, firstChoice, secondChoice) || matchingFirstChoice()[0];
+  const hasBack = selectedProduct.hasBack && !option.image;
   const useBack = Boolean(back && hasBack);
   const image = byId("detailPhoto");
-  image.src = photo(selectedWig, useBack, option);
-  image.alt = selectedWig.name + ", " + selectedColour + (useBack ? ", back" : ", front");
+  image.src = photo(selectedProduct, useBack, option);
+  image.alt = selectedProduct.name + ", " + firstChoice + (useBack ? ", back" : ", front");
   byId("views").hidden = !hasBack;
   const buttons = byId("views").children;
   buttons[0].setAttribute("aria-pressed", !useBack);
   buttons[1].setAttribute("aria-pressed", useBack);
 }
 
-function buildColourButtons() {
+function buildFirstButtons() {
   const colours = [];
-  selectedWig.variants.forEach((option) => {
-    if (!colours.includes(option.colour)) colours.push(option.colour);
+  selectedProduct.variants.forEach((option) => {
+    if (!colours.includes(firstValue(option))) colours.push(firstValue(option));
   });
   colours.forEach((colour) => {
     const button = document.createElement("button");
     button.textContent = colour;
     button.onclick = function () {
-      if (selectedColour === colour) return;
-      selectedColour = colour;
-      currentLook = offerFor(selectedWig, optionsForColour()).key;
-      selectedLength = "";
+      if (firstChoice === colour) return;
+      firstChoice = colour;
+      currentLook = offerFor(selectedProduct, matchingFirstChoice()).key;
+      secondChoice = "";
       selectedQuantity = 1;
-      buildLengthButtons();
+      buildSecondButtons();
       detailView(false);
       updateDetails();
     };
@@ -94,19 +94,20 @@ function buildColourButtons() {
   });
 }
 
-function buildLengthButtons() {
+function buildSecondButtons() {
   byId("lengthChoices").innerHTML = "";
-  optionsForColour().forEach((option) => {
+  matchingFirstChoice().forEach((option) => {
     const button = document.createElement("button");
-    button.value = option.length;
-    button.textContent = option.length + "″";
+    button.value = secondValue(option);
+    button.textContent = secondValue(option) + catalogue.second.symbol;
     // A sold-out length remains selectable so the shopper can see its price.
     if (option.stock === 0) {
       button.textContent += " · Sold out";
       button.className = "sold";
     }
     button.onclick = function () {
-      selectedLength = Number(button.value);
+      secondChoice = button.value;
+      detailView(false);
       selectedQuantity = 1;
       updateDetails();
     };
@@ -115,7 +116,7 @@ function buildLengthButtons() {
 }
 
 function changeQuantity(step) {
-  const option = findVariant(selectedWig, selectedColour, selectedLength);
+  const option = findVariant(selectedProduct, firstChoice, secondChoice);
   const next = selectedQuantity + step;
   if (!option || next < 1 || next > option.stock) return;
   selectedQuantity = next;
@@ -123,26 +124,26 @@ function changeQuantity(step) {
 }
 
 function updateDetails() {
-  const option = findVariant(selectedWig, selectedColour, selectedLength);
+  const option = findVariant(selectedProduct, firstChoice, secondChoice);
   const available = option && option.stock >= selectedQuantity;
   const alreadyInBag = option ? bagQuantity(option.id) : 0;
 
   document.querySelectorAll("#colourChoices button").forEach((button) => {
-    button.setAttribute("aria-pressed", button.textContent === selectedColour);
+    button.setAttribute("aria-pressed", button.textContent === firstChoice);
   });
   document.querySelectorAll("#lengthChoices button").forEach((button) => {
-    button.setAttribute("aria-pressed", Number(button.value) === selectedLength);
+    button.setAttribute("aria-pressed", button.value === secondChoice);
   });
 
   byId("optionPrice").textContent = option
     ? money(option.price)
-    : offerFor(selectedWig, optionsForColour()).priceText;
+    : offerFor(selectedProduct, matchingFirstChoice()).priceText;
   byId("quantity").textContent = selectedQuantity;
   byId("less").disabled = selectedQuantity === 1;
   byId("moreUnits").disabled = !available || selectedQuantity >= option.stock;
 
-  let status = "Choose a length to see availability.";
-  if (option && option.stock === 0) status = "Sold out · Choose another length or colour.";
+  let status = "Choose a " + catalogue.second.label.toLowerCase() + " to see availability.";
+  if (option && option.stock === 0) status = "Sold out · Choose another option.";
   if (available) {
     status = option.stock + " in stock · " + money(option.price * selectedQuantity) + " total";
     if (alreadyInBag) status += " · " + alreadyInBag + " in bag";

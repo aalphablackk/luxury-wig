@@ -1658,3 +1658,23 @@ input {
     font-size: 1.22rem;
   }
 }
+
+/* Long names stay inside the header. The footer can show the full name. */
+header .logo {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+footer {
+  flex-wrap: wrap;
+}
+footer .logo {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#socials:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
