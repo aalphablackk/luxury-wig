@@ -11,7 +11,7 @@
 - **The Wig Edit** features five portraits with front and back views. Body Wave starts at ₦85,000.
 - **All wigs** opens the complete collection. Shoppers can search by name, combine texture, colour and length filters, and sort by price.
 - **Product details** show the selected colour, available lengths, lace type, price and stock. Sold-out lengths stay visible for comparison.
-- **Wishlist and bag** remember the exact selection in the same browser. Two colours of the same style appear separately, each with its photo and price.
+- **Wishlist and bag** remember your choices in the same browser. Tap a heart to save a look now and choose a length later. Save two colours separately to compare their photos and prices.
 - **The wig guide** explains how to measure length, compare textures and care for a wig.
 
 ## One style, two colours
@@ -24,7 +24,7 @@
 ## From browsing to an order
 
 1. The shopper chooses an available option and quantity or prepares an enquiry for the whole bag. No account is required.
-2. **Preview WhatsApp order** shows each photo alongside the selection. The message includes photo links, quantities, prices and a subtotal before delivery. Shoppers can save the pictures or share the files on supported devices.
+2. **Preview WhatsApp order** shows each photo alongside the selection. The message lists quantities, prices and a subtotal before delivery. Shoppers can add photo links, save the pictures or share the files on supported devices.
 3. Once the shop number is connected, the shopper can review the draft in WhatsApp and decide whether to send it. The business confirms stock, price and delivery costs before payment.
 4. The business verifies payment, dispatches the wig and updates the remaining stock. The owner will manage products through a planned admin page.
 

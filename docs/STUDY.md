@@ -205,11 +205,11 @@ buildOrder([{ id: choice.id, quantity: 2 }]).message
 <details>
 <summary>Check the result and defend the logic</summary>
 
-A length-only `find()` would stop at the first 18-inch entry, Natural black. [products.js](../public/js/products.js) checks both properties on one object. Chestnut at 18 inches returns `115000` and `images/wave-chestnut.webp`. The `false` asks for the front view. Chestnut at 20 inches returns `undefined` for Body Wave. The message for two 18-inch chestnut wigs includes the photo link and ₦230,000.
+A length-only `find()` would stop at the first 18-inch entry, Natural black. [products.js](../public/js/products.js) checks both properties on one object. Chestnut at 18 inches returns `115000` and `images/wave-chestnut.webp`. The `false` asks for the front view. Chestnut at 20 inches returns `undefined` for Body Wave. The short message totals ₦230,000. Try replacing `.message` with `.withLinks` to see the photo URL at the end.
 
 In [details.js](../public/js/details.js), changing colour clears the old length and resets quantity to one. `updateDetails()` changes the price, stock and buttons together. Try selecting Natural black and 20 inches. There is a matching object, but `stock` is zero. That is why you can still see the price.
 
-In [order.js](../public/js/order.js), `buildOrder()` checks each row again. It puts the local filenames in `pictures` for display and full public links in `message` so another phone can open them. `previewOrder()` uses the result to fill the drawer. Composing a message sends nothing.
+In [order.js](../public/js/order.js), `buildOrder()` checks each row again. It puts the local filenames in `pictures` for display. The checkbox selects between `message` and `withLinks`. The second version adds the public URLs once per distinct photo. `previewOrder()` uses the result to fill the drawer. Composing a message sends nothing.
 
 </details>
 
@@ -217,13 +217,38 @@ In [order.js](../public/js/order.js), `buildOrder()` checks each row again. It p
 
 | Expression | What it does here |
 | --- | --- |
-| `encodeURIComponent(order.message)` | Preserves spaces, line breaks and other characters inside a WhatsApp link. The link stays hidden until the number is configured. |
+| `encodeURIComponent(text)` | Preserves spaces, line breaks and other characters inside a WhatsApp link. The link stays hidden until the number is configured. |
 | `await fetch(picture.image)` | Lets an `async` function wait for the local image response while the page remains interactive. |
 | `response.blob()` and `new File(...)` | Read the image bytes and give them a filename for sharing. |
 | `navigator.canShare(content)` | Checks whether the browser accepts the files and message. The shopper can still save a photo and copy text manually. |
 | `navigator.share(content)` | Opens the device share menu when requested. The shopper picks the destination. |
 
 **Find a real bug** · Suppose both the sort menu and the button in a drawer use `id="order"`. Which one would `byId("order")` disable? On the catalogue the menu comes first. The button now has its own ID, `orderPreview`. Try sorting after viewing a sold-out wig.
+
+## 7. Why did only Body Wave open a drawer?
+
+The old heart checked whether the card had just one option. Every style except Body Wave had exactly one. The Body Wave heart opened the details panel and waited for a length. Now one tap saves the options shown on that card together. The bag still needs an exact choice.
+
+**Predict the result** · On either page, try these expressions one at a time.
+
+```js
+const chestnutIDs = ["wave-chestnut-18", "wave-chestnut-22"];
+const chestnutCard = chestnutIDs.join(",");
+chestnutCard.split(",")
+includesLook(chestnutCard, "wave-chestnut-18")
+includesLook(chestnutCard, "wave-black-18")
+```
+
+<details>
+<summary>Explain the two heart states</summary>
+
+`join(",")` combines the IDs into one string. `split(",")` turns it back into an array. In [bag.js](../public/js/bag.js), `includesLook()` uses `every()` to check that each saved ID belongs to the card. The first check is true. The second is false because black and chestnut have different IDs even at the same length.
+
+Tap the unfiltered Body Wave heart. Your wishlist gets one entry. Open that entry, choose chestnut at 18 inches and save. The count stays at one because you made your bookmark more specific. Save black at 18 inches too. The count becomes two. Try removing just one colour.
+
+</details>
+
+**Message exercise** · In [order.js](../public/js/order.js), find `if (!links.includes(url))`. Two black Body Wave lengths share one portrait. Explain why the order still has two lines but needs only one photo link.
 
 ## Explain it without your editor
 

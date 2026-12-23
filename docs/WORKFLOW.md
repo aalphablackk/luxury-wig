@@ -43,7 +43,7 @@ Browsing requires no registration. In the planned release, Firebase gives a gues
 | Credentials belong to an existing account | Retain the guest selections before changing accounts. Authenticate the shopper into the existing account, then merge by variant ID. Recheck quantities against stock. Keep the guest copy until saving succeeds. |
 | Sign-in is cancelled or a merge fails | Preserve the guest selections for retry. A retry must avoid adding the same quantities twice. |
 
-The bag stores a variant ID and quantity per row. A wishlist needs one copy of each selected variant ID. On reload, retrieve current prices and stock. Show changes or unavailable items before the shopper proceeds. The preview maps earlier style IDs to their original choices. An old `wave` becomes `wave-black-20` and stays visible as sold out. Reduce or remove unavailable rows before previewing a bag. Unknown IDs are skipped.
+The bag stores a variant ID and quantity per row. A wishlist can save a look before the shopper chooses a length. Each card saves its matching option IDs together. Saving an exact option replaces a broader bookmark containing it. Other saved colours and lengths remain separate. On reload, retrieve current prices and stock. Show changes or unavailable items before the shopper proceeds. The preview maps earlier style IDs to their original choices. An old `wave` becomes `wave-black-20` and stays visible as sold out. Reduce or remove unavailable rows before previewing a bag. Unknown IDs are skipped.
 
 See [Firebase account linking](https://firebase.google.com/docs/auth/web/account-linking). The project still needs a tested merge and recovery strategy.
 
@@ -82,12 +82,12 @@ After a successful save, a second device should see the product from Firestore a
 ## WhatsApp ordering
 
 1. The shopper chooses an available variant and a valid quantity. Both **Add to bag** and **Preview WhatsApp order** stay disabled for unavailable or incomplete choices. The bag also checks units already added.
-2. The shopper previews one selection or the whole bag. Each line has the style, colour, length, quantity, unit price, line total and a public photo link. The preview shows a thumbnail per row and a subtotal before delivery. Opening it sends nothing and reserves no stock.
+2. The shopper previews one selection or the whole bag. Each line has the style, colour, length, quantity, unit price and line total. Photo links are optional and appear once per distinct photo at the end. The preview shows a thumbnail per row and a subtotal before delivery. Opening it sends nothing and reserves no stock.
 3. The business checks the current price and stock independently of the editable message. It confirms the delivery area, fee and total before requesting payment. An unsupported destination needs a separate response.
 4. The shopper pays by an agreed method. The business checks its account for receipt of funds before dispatch. A screenshot alone is insufficient.
 5. The business dispatches the order and the admin updates the stock. Returns and refunds follow the written policy in chat.
 
-**Sharing photos** · The WhatsApp link can prefill text containing image URLs. File sharing is a separate action. On supported devices, the user chooses the destination through the share menu. Otherwise save each photo and attach it manually with the copied message. The direct link stays hidden while the business number is blank. See [configuration and limitations](README.md#photos-and-whatsapp).
+**Sharing photos** · The preview has **View photo** and **Save photo** for each selection. The default caption is link-free. Select **Include photo links in the message** for public URLs in copied text or the WhatsApp draft. File sharing is a separate action. On supported devices, the user chooses the destination through the share menu. The share menu receives the photos and a short caption without URLs. Otherwise save each photo and attach it manually with the copied message. The direct link stays hidden while the business number is blank. See [configuration and limitations](README.md#photos-and-whatsapp).
 
 **Link format** · Use `https://wa.me/<number>?text=<encoded-message>`. For a Nigerian mobile number, replace the initial local zero with `234`. Use digits only and URL-encode the message. See [WhatsApp click to chat](https://faq.whatsapp.com/5913398998672934). Use only the owner-confirmed number for live orders.
 

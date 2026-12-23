@@ -1,6 +1,8 @@
 # bcee_hairluxe project handoff
 
-**22 December 2026 · Phase 4 preview ready for review**
+**23 December 2026 · Wishlist and order preview review**
+
+[Commit c22a840](https://github.com/aalphablackk/luxury-wig/commit/c22a8403fee75e39538a311ddda4164bd2c3123b) fixes the Body Wave heart on both pages and gives the shopper control over photo links. Start with [lesson 7](STUDY.md#7-why-did-only-body-wave-open-a-drawer) and the [latest checks](QA.md). Compare the count when a shopper saves a whole look, then one length, then another colour. The order preview still needs a complete option. Copying includes URLs only when the photo link box is checked.
 
 Work on `preview/luxury-portrait-rail`. [Commit 835f792](https://github.com/aalphablackk/luxury-wig/commit/835f7927ceee2a22964628a3e85b58f74ccc426e) adds product choices and illustrated drafts to both pages. See the [technical README](README.md#open-the-right-version) for local setup and [QA](QA.md) for results. No merge or Firebase deployment has taken place.
 

@@ -1,5 +1,15 @@
 # Preview verification record
 
+## 23 December 2026 · Body Wave and photo links
+
+[Commit c22a840](https://github.com/aalphablackk/luxury-wig/commit/c22a8403fee75e39538a311ddda4164bd2c3123b)
+
+- Local Chromium passed 48 shopping checks and 4 additional reload and narrow-screen checks. Both pages passed 22 width checks in total. Two simulated file-sharing checks passed. Physical WhatsApp delivery remains untested.
+- Syntax checks and `node tests/variants.test.js` passed, including the new bookmark, colour separation and duplicate photo cases.
+- On the homepage or All wigs, tap the unfiltered Body Wave heart. The count should change immediately. Refresh and reopen it. No length should be selected.
+- Save Natural black at 18 inches, then save Chestnut brown at 18 inches. Tap the unfiltered heart and remove one choice. The other should stay. Removing the final item clears the heart.
+- Preview a selection. The picture stays above the short message. Check and uncheck the photo link box. With two lengths using the same picture, expect a single URL when checked.
+
 ## 22 December 2026 · bcee_hairluxe
 
 The local Node test passed with a new check for the greeting. All 32 browser checks passed, including colour photos, saved choices across pages, price and stock changes on selection, and the draft greeting. Both pages passed at 320, 360, 390, 430, 570, 768, 800, 801, 900, 1024 and 1440 CSS pixels. These 22 checks covered the tab title, header, home link label, footer, navigation spacing and horizontal overflow with a product open. These were simulated widths.
@@ -23,7 +33,7 @@ The browser fixtures were temporary and used separate test storage for the bag. 
 
 1. Open Body Wave. Natural black at 20 inches is sold out. Choose 18 inches and add two. The bag shows ₦210,000.
 2. Open Body Wave again. Switch to Chestnut brown. The image changes, the rear view disappears and the length clears. Choose 22 inches. Quantity cannot exceed one.
-3. Preview that selection. Check the brown photo, photo link and ₦145,000. Go back and add it. Preview the bag. Expect two images, three units and ₦355,000.
+3. Preview that selection. Check the brown photo and ₦145,000. Tick the photo links box to see the URL. Go back and add it. Preview the bag. Expect two images, three units and ₦355,000.
 4. Open All wigs. Chestnut brown at 20 inches shows Mocha Wave alone. At 22 inches Body Wave opens with the brown picture. Natural black at 20 inches blocks the order button. Close it and check sorting still works.
 5. Clear filters. The current length menu includes 16 inches and the 18-inch results include both Body Wave and Deep Curl. Earlier records below describe older data.
 

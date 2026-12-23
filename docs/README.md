@@ -38,7 +38,7 @@ Open `public/index.html` with Live Server. The tab should read **bcee_hairluxe �
 | Product data | [products.js](../public/js/products.js) supplies both pages. It holds the sample products, five featured IDs and helpers for photos and naira prices. |
 | Shared interface | [shop.js](../public/js/shop.js) draws cards, opens the drawer and displays guide, search and wishlist results. |
 | Options | [details.js](../public/js/details.js) handles colour, length, photo, quantity and availability. |
-| Saved selections | [bag.js](../public/js/bag.js) saves variant IDs in `luxury-saved` and rows of `{ id, quantity }` in `luxury-bag`. |
+| Saved selections | [bag.js](../public/js/bag.js) saves individual or grouped variant IDs in `luxury-saved` and rows of `{ id, quantity }` in `luxury-bag`. |
 | Order draft | [order.js](../public/js/order.js) validates rows, totals prices, displays the photos and prepares copying, saving and optional sharing. |
 | Shared presentation | [navigation.js](../public/js/navigation.js), [reveal.js](../public/js/reveal.js) and [style.css](../public/css/style.css) handle menus, entrance effects and responsive styling. |
 
@@ -50,11 +50,15 @@ Both pages use deferred scripts. The browser finishes parsing the HTML, then run
 
 Load `products.js`, `navigation.js`, `shop.js`, `bag.js`, `order.js`, `details.js` and `reveal.js` before `index.js` or `catalogue.js`. Event handlers run after setup. Both pages use the same [variants](WORKFLOW.md#products-and-variants). A saved ID is looked up again for its current price and stock.
 
+## Wishlist and exact choices
+
+A card’s key contains the IDs of its matching options, separated by commas. IDs cannot contain commas. `offerFromKey()` checks the IDs against one style before rendering a saved entry. A general bookmark does not select a length or enable an order. A saved choice fills a card’s heart only when all its IDs belong to the card. Saving a specific choice replaces the broader bookmark that contained it. When multiple entries match, the heart opens the wishlist for individual removal. The bag still accepts only one exact option per row.
+
 ## Photos and WhatsApp
 
-The browser loads local WebP files for the preview. The draft links to the same filenames under `pictureBase` in [order.js](../public/js/order.js), pinned to [the public sample images](https://github.com/aalphablackk/luxury-wig/tree/94f4f62fbe751c8eba11f8a248cab54c9364fd77/public/images). A file changed only on your computer will still point to the older photo in the message. Update the public source when changing images and check each link from another device. Replace the sample URLs with approved hosted product photos before launch.
+The browser loads local WebP files for the preview. The optional links use the same filenames under `pictureBase` in [order.js](../public/js/order.js), pinned to [the public sample images](https://github.com/aalphablackk/luxury-wig/tree/94f4f62fbe751c8eba11f8a248cab54c9364fd77/public/images). A file changed only on your computer will still point to the older photo in the message. Update the public source when changing images and check each link from another device. Replace the sample URLs with approved hosted product photos before launch.
 
-Leave `businessNumber` empty for local tests. A confirmed public number in international digits enables **Open WhatsApp**. This link carries encoded text with photo URLs. **Share with photos** separately requests the device share menu when it accepts the files. The shopper must choose the app and recipient. Check that both text and photos survive on the receiving device. **Save photo** and **Copy message** are the manual alternatives.
+Leave `businessNumber` empty for local tests. A confirmed public number in international digits enables **Open WhatsApp**. The link uses the text in the preview. Photo URLs are off by default. Checking **Include photo links in the message** appends each distinct URL once and updates what gets copied or opened in WhatsApp. The public URLs are still full length. **Share with photos** separately requests the device share menu when it accepts the files. It sends each distinct photo to the share menu with a link-free caption. The shopper must choose the app and recipient. Check that both text and photos survive on the receiving device. **Save photo** and **Copy message** are the manual alternatives.
 
 ## Run the local checks
 

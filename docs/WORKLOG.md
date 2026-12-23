@@ -1,5 +1,13 @@
 # Worklog
 
+## 23 December 2026 · One-tap favourites and shorter messages
+
+[Commit c22a840](https://github.com/aalphablackk/luxury-wig/commit/c22a8403fee75e39538a311ddda4164bd2c3123b)
+
+- Fixed the heart action that opened product details for Body Wave. Shared the same heart across homepage and catalogue cards. A shopper can save a look, narrow it to a single option and remove saved choices individually.
+- Kept photo thumbnails and added View photo. Full URLs are now optional in copied and WhatsApp text. Device sharing uses a short caption and one copy of each distinct picture.
+- Updated the [verification record](QA.md) and [lesson 7](STUDY.md#7-why-did-only-body-wave-open-a-drawer). Live messaging and hosting remain pending.
+
 ## 22 December 2026 · bcee_hairluxe
 
 - Replaced the working name Luxury with bcee_hairluxe on both pages and in the order greeting. Kept the repository, branch, image paths and storage keys intact.
