@@ -130,6 +130,6 @@ document.addEventListener("visibilitychange", stopShow);
 buildGallery();
 choose(current);
 byId("products").innerHTML = featured
-  .map((wig) => productCard(offerFor(wig), false))
+  .map((wig) => productCard(offerFor(wig)))
   .join("");
 watchReveals();

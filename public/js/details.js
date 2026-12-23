@@ -3,9 +3,11 @@ let selectedWig;
 let selectedColour;
 let selectedLength;
 let selectedQuantity;
+let currentLook;
 
-function showProduct(wig, back = false, optionId = "", exact = false) {
+function showProduct(wig, back = false, optionId = "", exact = false, lookKey = "") {
   selectedWig = wig;
+  currentLook = lookKey || offerFor(wig).key;
   const startingOption = wig.variants.find((option) => option.id === optionId) || wig.variants[0];
   selectedColour = startingOption.colour;
   selectedLength = exact || wig.variants.length === 1 ? startingOption.length : "";
@@ -81,6 +83,7 @@ function buildColourButtons() {
     button.onclick = function () {
       if (selectedColour === colour) return;
       selectedColour = colour;
+      currentLook = offerFor(selectedWig, optionsForColour()).key;
       selectedLength = "";
       selectedQuantity = 1;
       buildLengthButtons();
@@ -148,11 +151,20 @@ function updateDetails() {
   byId("add").disabled = !available || alreadyInBag + selectedQuantity > option.stock;
   byId("add").textContent = available && byId("add").disabled ? "Bag limit reached" : "Add to bag";
   byId("orderPreview").disabled = !available;
-  byId("save").disabled = !option;
-  byId("save").textContent = option && saved.includes(option.id)
-    ? "Remove from wishlist" : "Save to wishlist";
+
+  // A shopper can bookmark a look before choosing a length.
+  const key = option ? option.id : currentLook;
+  const matches = savedForCard(key);
+  let label = option ? "Save to wishlist" : "Save this look to wishlist";
+  if (matches.length === 1) label = "Remove from wishlist";
+  const review = matches.length > 0 && !saved.includes(key);
+  if (review) label = "View saved choices";
+  byId("save").textContent = label;
+  byId("save").onclick = function () {
+    if (review) showList("Wishlist");
+    else saveLook(key);
+  };
 
   byId("add").onclick = () => addToBag(option.id, selectedQuantity);
-  byId("save").onclick = () => saveLook(option.id);
   byId("orderPreview").onclick = () => previewOrder([{ id: option.id, quantity: selectedQuantity }]);
 }

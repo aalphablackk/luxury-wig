@@ -7,6 +7,7 @@ function buildOrder(rows) {
   if (!rows.length) return;
   const lines = ["Hello bcee_hairluxe, please confirm availability for these items."];
   const pictures = [];
+  const links = [];
   let subtotal = 0;
 
   for (const row of rows) {
@@ -20,12 +21,17 @@ function buildOrder(rows) {
     subtotal += amount;
     const label = wig.name + " · " + description(option);
     lines.push("", label, row.quantity + " × " + money(option.price) + " = " + money(amount));
-    lines.push("Photo: " + pictureBase + image);
+    // Two lengths can share the same photo. List that link only once.
+    const url = pictureBase + image;
+    if (!links.includes(url)) links.push(url);
     pictures.push({ label, image, id: option.id });
   }
   lines.push("", "Sample subtotal: " + money(subtotal));
   lines.push("Please confirm the final price and delivery fee before payment.");
-  return { message: lines.join("\n"), pictures };
+  const message = lines.join("\n");
+  const heading = links.length === 1 ? "Photo" : "Photos";
+  const withLinks = message + "\n\n" + heading + "\n" + links.join("\n");
+  return { message, withLinks, pictures };
 }
 
 function previewOrder(rows) {
@@ -36,7 +42,10 @@ function previewOrder(rows) {
     <div class="result">
       <img src="${picture.image}" alt="${picture.label}">
       <div>${picture.label}
-        <a class="link" href="${picture.image}" download="${picture.id}.webp">Save photo</a>
+        <div class="photo-actions">
+          <a class="link" href="${picture.image}" target="_blank" rel="noopener">View photo</a>
+          <a class="link" href="${picture.image}" download="${picture.id}.webp">Save photo</a>
+        </div>
       </div>
     </div>`).join("");
 
@@ -45,13 +54,27 @@ function previewOrder(rows) {
     ${pictures}
     <label class="message-label" for="message">Order message</label>
     <textarea id="message" readonly rows="7"></textarea>
+    <label class="photo-toggle">
+      <input type="checkbox" id="includeLinks"> Include photo links in the message
+    </label>
     <button class="primary" id="copy">Copy message</button>
     <button class="secondary" id="share" hidden>Share with photos</button>
     <a class="secondary" id="whatsapp" hidden>Open WhatsApp</a>
     <p class="note" role="status" id="orderNote"></p>
     <button class="link" id="returnToShop">Back to ${fromBag ? "bag" : "selection"}</button>`);
 
-  byId("message").value = order.message;
+  // The preview, copy button and WhatsApp link all use the same text.
+  function updateMessage() {
+    const text = byId("includeLinks").checked ? order.withLinks : order.message;
+    byId("message").value = text;
+    byId("copy").textContent = "Copy message";
+    if (businessNumber) {
+      byId("whatsapp").href = "https://wa.me/" + businessNumber + "?text=" + encodeURIComponent(text);
+    }
+  }
+
+  byId("includeLinks").onchange = updateMessage;
+  updateMessage();
   byId("copy").onclick = copyMessage;
   byId("returnToShop").onclick = function () {
     if (fromBag) return showBag();
@@ -61,14 +84,9 @@ function previewOrder(rows) {
     updateDetails();
   };
 
-  if (businessNumber) {
-    const link = byId("whatsapp");
-    link.href = "https://wa.me/" + businessNumber + "?text=" + encodeURIComponent(order.message);
-    link.hidden = false;
-    byId("orderNote").textContent = "WhatsApp opens a draft with photo links. Review it before sending.";
-  } else {
-    byId("orderNote").textContent = "Preview only. No shop number is connected. The message includes photo links.";
-  }
+  byId("whatsapp").hidden = !businessNumber;
+  const status = businessNumber ? "" : "Preview only. No shop number is connected. ";
+  byId("orderNote").textContent = status + "Copy message copies text only. You can attach saved photos in chat.";
   preparePhotoShare(order);
 }
 
@@ -90,8 +108,11 @@ async function preparePhotoShare(order) {
   const share = byId("share");
   const note = byId("orderNote");
   const files = [];
+  const added = [];
   try {
     for (const picture of order.pictures) {
+      if (added.includes(picture.image)) continue;
+      added.push(picture.image);
       const response = await fetch(picture.image);
       if (!response.ok) return;
       const image = await response.blob();
@@ -99,6 +120,7 @@ async function preparePhotoShare(order) {
     }
     const content = { files, text: order.message };
     if (!navigator.canShare(content)) return;
+    // Sharing files already includes the photos, so use the short caption.
     share.hidden = false;
     share.onclick = async function () {
       try {

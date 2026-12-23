@@ -1571,12 +1571,48 @@ input {
   background: #634b50;
   transform: none;
 }
-.result small, .result a {
+.result small {
   display: block;
   margin: 5px 0;
 }
-.result a {
-  width: fit-content;
+.saved-row {
+  border-bottom: 1px solid #dbc8c7;
+}
+.saved-row .result {
+  border: 0;
+  padding-bottom: 0;
+}
+.saved-row .link {
+  display: block;
+  margin: 0 0 6px auto;
+  min-height: 40px;
+  color: var(--wine);
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.photo-actions, .photo-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--wine);
+}
+.photo-actions {
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.photo-toggle {
+  cursor: pointer;
+  margin-top: 8px;
+  min-height: 44px;
+  font-size: 0.93rem;
+}
+.photo-toggle input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--wine);
 }
 .result img {
   flex-shrink: 0;

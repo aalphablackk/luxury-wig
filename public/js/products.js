@@ -165,9 +165,23 @@ function offerFor(wig, options = wig.variants) {
     wig,
     first,
     label,
+    // A card can represent several choices until the shopper picks a length.
+    key: options.map((option) => option.id).join(","),
     exact: options.length === 1,
     price: first.price,
     priceText: prefix + money(first.price),
     soldOut: available.length === 0,
   };
+}
+
+// A single ID saves an exact option. A list of IDs saves a look to choose from later.
+function offerFromKey(key) {
+  if (typeof key !== "string") return;
+  const ids = key.split(",");
+  const item = findItem(ids[0]);
+  if (!item) return;
+
+  const options = item.wig.variants.filter((option) => ids.includes(option.id));
+  if (options.length !== ids.length) return;
+  return offerFor(item.wig, options);
 }

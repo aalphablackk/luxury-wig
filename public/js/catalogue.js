@@ -85,7 +85,7 @@ function featuredFirst(a, b) {
 function showNextBatch() {
   const start = grid.children.length;
   const batch = matches.slice(start, start + pageSize);
-  const html = batch.map((offer) => productCard(offer, true)).join("");
+  const html = batch.map(productCard).join("");
   grid.insertAdjacentHTML("beforeend", html);
   updateResultCount();
   watchReveals();

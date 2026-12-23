@@ -38,35 +38,31 @@ function openGuide(topic) {
 }
 
 // Only catalogue data goes into the card template. Search text stays in the input.
-function productCard(offer, showHeart) {
+function openOffer(key) {
+  const offer = offerFromKey(key);
+  if (offer) showProduct(offer.wig, false, offer.first.id, offer.exact, offer.key);
+}
+
+function productCard(offer) {
   const wig = offer.wig;
   const option = offer.first;
-  const open = "showProduct(wigs[" + wigs.indexOf(wig) + "], false, '" +
-    option.id + "', " + offer.exact + ")";
   const stock = offer.soldOut ? '<small class="sold">Sold out</small>' : "";
-  let heart = "";
-
-  if (showHeart) {
-    const action = offer.exact ? "saveLook('" + option.id + "')" : open;
-    const label = offer.exact ? "Save " + wig.name : "Choose an option to save " + wig.name;
-    const key = offer.exact ? option.id : wig.id;
-    heart = `
-      <button class="icon favourite" data-id="${key}" aria-label="${label}"
-              aria-pressed="${isSaved(key)}" onclick="${action}">
-        <svg><use href="#heart"/></svg>
-      </button>`;
-  }
+  const isSaved = savedForCard(offer.key).length > 0;
 
   return `
     <article class="product reveal">
-      <button class="view" onclick="${open}">
+      <button class="view" onclick="openOffer('${offer.key}')">
         <span class="crop"><img loading="lazy" src="${photo(wig, false, option)}" alt=""></span>
         <span>${wig.name}</span>
         <small>${offer.label}</small>
         <strong>${offer.priceText}</strong>
         ${stock}
       </button>
-      ${heart}
+      <button class="icon favourite" data-id="${offer.key}"
+              aria-label="${wig.name} wishlist" aria-pressed="${isSaved}"
+              onclick="saveLook('${offer.key}')">
+        <svg><use href="#heart"/></svg>
+      </button>
     </article>`;
 }
 
@@ -88,15 +84,23 @@ function showList(group) {
 }
 
 function displayList(group, term) {
+  if (group === "Wishlist") {
+    let rows = "";
+    saved.forEach((key) => {
+      const offer = offerFromKey(key);
+      rows += `
+        <div class="saved-row">
+          ${resultRow(offer)}
+          <button class="link" aria-label="Remove ${offer.wig.name}, ${offer.label}"
+                  onclick="removeSaved('${offer.key}')">Remove</button>
+        </div>`;
+    });
+    byId("results").innerHTML = rows || "<p>Tap a heart to save a wig here.</p>";
+    return;
+  }
+
   let html = "";
   wigs.forEach((wig) => {
-    if (group === "Wishlist") {
-      wig.variants.forEach((option) => {
-        if (saved.includes(option.id)) html += resultRow(offerFor(wig, [option]));
-      });
-      return;
-    }
-
     let options = matchingOptions(wig, "", "", term);
     if (group === "Natural black") {
       options = options.filter((option) => option.colour === "Natural black");
@@ -107,9 +111,6 @@ function displayList(group, term) {
     if (options.length) html += resultRow(offerFor(wig, options));
   });
 
-  if (!html && group === "Wishlist") {
-    html = "<p>Choose a wig and save your preferred colour and length here.</p>";
-  }
   byId("results").innerHTML = html || "<p>No matches. Try “wave” or “black”.</p>";
 }
 
@@ -117,7 +118,7 @@ function resultRow(offer) {
   const wig = offer.wig;
   const option = offer.first;
   return `
-    <button class="result" onclick="showProduct(wigs[${wigs.indexOf(wig)}], false, '${option.id}', ${offer.exact})">
+    <button class="result" onclick="openOffer('${offer.key}')">
       <img src="${photo(wig, false, option)}" alt="">
       <span>${wig.name}<small>${offer.label}</small></span>
       <strong>${offer.soldOut ? "Sold out" : offer.priceText}</strong>

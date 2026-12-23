@@ -37,22 +37,25 @@ function restoreBag() {
 }
 
 function restoreWishlist() {
-  const ids = [];
+  const keys = [];
   readList("luxury-saved").forEach((key) => {
-    const id = previousOptions[key] || key;
-    if (findItem(id) && !ids.includes(id)) ids.push(id);
+    const offer = offerFromKey(previousOptions[key] || key);
+    if (offer && !keys.includes(offer.key)) keys.push(offer.key);
   });
-  return ids;
+  return keys;
 }
 
 let bag = restoreBag();
 let saved = restoreWishlist();
 
-function isSaved(key) {
-  if (saved.includes(key)) return true;
-  const wig = wigs.find((item) => item.id === key);
-  if (!wig) return false;
-  return Boolean(wig.variants.find((option) => saved.includes(option.id)));
+// A saved black wig should not fill the heart on a chestnut-only card.
+function includesLook(cardKey, savedKey) {
+  const choices = cardKey.split(",");
+  return savedKey.split(",").every((id) => choices.includes(id));
+}
+
+function savedForCard(key) {
+  return saved.filter((savedKey) => includesLook(key, savedKey));
 }
 
 function refreshCounts() {
@@ -60,7 +63,7 @@ function refreshCounts() {
   byId("savedCount").textContent = saved.length || "";
   byId("bagCount").textContent = units || "";
   document.querySelectorAll(".favourite").forEach((button) => {
-    button.setAttribute("aria-pressed", isSaved(button.dataset.id));
+    button.setAttribute("aria-pressed", savedForCard(button.dataset.id).length > 0);
   });
 }
 
@@ -74,12 +77,30 @@ function saveShop() {
   }
 }
 
-function saveLook(id) {
-  if (!findItem(id)) return;
-  if (saved.includes(id)) saved = saved.filter((key) => key !== id);
-  else saved.push(id);
+function saveLook(key) {
+  if (!offerFromKey(key)) return;
+  const matches = savedForCard(key);
+
+  // If several choices are saved, let the shopper decide which one to remove.
+  if (matches.length > 1) return showList("Wishlist");
+  if (matches.length === 1) {
+    saved = saved.filter((entry) => entry !== matches[0]);
+  } else {
+    // Replace a general bookmark when the shopper saves a more specific choice.
+    saved = saved.filter((entry) => !includesLook(entry, key));
+    saved.push(key);
+  }
   saveShop();
   if (drawer.open && byId("save")) updateDetails();
+}
+
+function removeSaved(key) {
+  saved = saved.filter((entry) => entry !== key);
+  saveShop();
+  displayList("Wishlist", "");
+  const next = byId("results").querySelector("button");
+  if (next) next.focus();
+  else byId("drawerTitle").focus();
 }
 
 function bagQuantity(id) {

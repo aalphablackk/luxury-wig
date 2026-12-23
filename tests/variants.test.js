@@ -42,6 +42,31 @@ function runChecks() {
   assert.equal(saved.length, 1);
   assert.equal(buildOrder(bag), undefined);
 
+  // Start with a clean wishlist. Save Body Wave before choosing its length.
+  saved = [];
+  const style = offerFor(wave).key;
+  const chestnut = offerFor(wave, matchingOptions(wave, "Chestnut brown")).key;
+  saveLook(style);
+  assert.equal(restoreWishlist()[0], style);
+  assert.equal(offerFromKey(style).exact, false);
+  saveLook(style);
+  assert.equal(saved.length, 0);
+
+  saveLook(style);
+  saveLook(black.id);
+  assert.equal(saved.length, 1);
+  assert.equal(saved[0], black.id);
+  assert.equal(savedForCard(chestnut).length, 0);
+  saveLook(brown.id);
+  assert.equal(savedForCard(style).length, 2);
+  assert.equal(savedForCard(chestnut).length, 1);
+  assert.equal(restoreWishlist().length, 2);
+  saveLook(chestnut);
+  assert.equal(saved[0], black.id);
+  assert.equal(saved.length, 1);
+  assert.equal(offerFromKey("missing"), undefined);
+  assert.equal(offerFromKey("wave-black-18,bob-black-10"), undefined);
+
   const ids = [];
   wigs.forEach((wig) => {
     wig.variants.forEach((option) => {
@@ -65,9 +90,13 @@ function runChecks() {
   const draft = buildOrder(bag);
   assert.ok(draft.message.startsWith("Hello bcee_hairluxe,"));
   assert.ok(draft.message.includes("₦325,000"));
-  assert.ok(draft.message.includes("/images/wave.webp"));
-  assert.ok(draft.message.includes("/images/wave-chestnut.webp"));
+  assert.ok(draft.withLinks.includes("/images/wave.webp"));
+  assert.ok(draft.withLinks.includes("/images/wave-chestnut.webp"));
+  assert.ok(!draft.message.includes("https://"));
+  assert.ok(draft.withLinks.startsWith(draft.message));
   assert.equal(draft.pictures.length, 2);
+  const twoLengths = buildOrder([{ id: black.id, quantity: 1 }, { id: "wave-black-16", quantity: 1 }]);
+  assert.equal(twoLengths.withLinks.split("wave.webp").length - 1, 1);
   assert.ok(!draft.message.includes("localhost"));
   assert.equal(buildOrder([{ id: brown.id, quantity: -1 }]), undefined);
   assert.equal(buildOrder([{ id: brown.id, quantity: 3 }]), undefined);
