@@ -1,5 +1,21 @@
 # Preview verification record
 
+## 23 December 2026 · Firestore access
+
+Observed the live console rule `allow read, write: if false;` for all document paths. No live rules, Firestore data or website files changed. Ran the [local test](../tests/firestore/rules.test.js) on the demo project using the [repeatable commands](FIREBASE.md#firestore-access-exercise). Both unauthenticated and simulated signed-in shoppers passed these checks.
+
+| Request | Emulator result |
+| --- | --- |
+| Read Body Wave with missing, false or text `"true"` publication flag | Denied |
+| Get Body Wave with boolean true | All five variants matched the sample data |
+| Browse the collection or get a second published product by ID | Denied |
+| Read a nested cost record, admin record or user data | Denied |
+| Create a product, change prices and stock, toggle publication or delete Body Wave | Denied. Original variants unchanged |
+| Write user data, private costs or an admin grant | Denied |
+
+A separate check rejected a shopper publishing a private draft. Unpublishing a sample blocked the next guest server read. Running the suite without emulator settings stopped before making any connection. The local variant suite and Hosting checks also passed, including 404 responses for the rules and test files. Privileged admin actions and the storefront connection remain untested.
+
+
 ## 23 December 2026 · Firestore sample product
 
 Verified the saved document in the Firebase console for `bceehairluxe`, database `(default)`, location `africa-south1`. The document ID is `wave`. The style fields match [products.js](../public/js/products.js), including the boolean `hasBack` and the wall colour `#f4d4cb`. The `variants` array holds five maps with integer lengths, prices and stock counts.
@@ -142,7 +158,7 @@ These are acceptance criteria from the [version 1 workflow](WORKFLOW.md). These 
 - [ ] Inspect a WhatsApp draft without sending it. Confirm the recipient, variant and quantity. Check spaces and special characters. Practise a manual price, delivery and payment check with fictitious data.
 - [ ] Link a guest to a new account. Check saved items remain available. Repeat with an existing login, a cancelled login and a failed merge. Retry without duplicating quantities.
 - [ ] Reject a shopper's product writes, cross-account access and attempts to grant admin privileges. Remove a test admin and confirm subsequent writes are denied.
-- [ ] Reject blank product names, invalid or negative prices, and negative or fractional stock. Check both the form and direct database writes. The current draft rules have validation gaps.
+- [ ] Reject blank product names, invalid or negative prices, and negative or fractional stock. Check both the form and direct database writes. The candidate currently denies all client writes. Test validation when admin writes are introduced.
 - [ ] On the owner's phone, pick an existing Cloudinary image. Save a sample wig and confirm a second device displays the correct image. Verify the agreed photo size limits.
 - [ ] Restore a catalogue backup in a test environment and rehearse restoring a prior Hosting release.
 

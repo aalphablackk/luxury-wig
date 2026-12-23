@@ -49,7 +49,7 @@ See [Firebase account linking](https://firebase.google.com/docs/auth/web/account
 
 ## Admin and photography
 
-An administrator signs in through Firebase. The owner grants access by creating `admins/{uid}` in the Firebase console using the account's Firebase user ID. An email address cannot serve as that document ID. Removing the record revokes future admin writes under the draft rules.
+**Planned owner workflow** · An administrator signs in through Firebase. The owner grants access through a protected `admins/{uid}` record using the account's Firebase user ID. Test that removing this record revokes future admin writes. The current candidate grants no website admin access.
 
 The admin uploads photos in the Cloudinary dashboard first. The website's **Choose photo** control opens the [Media Library widget](https://cloudinary.com/documentation/media_library_widget) to select an existing asset. Cloudinary may require its own sign-in. The storefront needs no public upload preset for this flow.
 
@@ -97,36 +97,11 @@ Version 1 has no website checkout or order database. Keep customer chats and any
 
 ## Firestore rules for review
 
-**Untested draft.** These rules appear here for review only. The website cannot assign admins or delete products under this draft. An admin can create products and update only the top-level `variants` and `image` fields. Hiding an admin button alone would leave the data unprotected.
+The [tested candidate](../firestore.rules) enables one direct read of `products/wave` when the stored `published` field is boolean true. There are no client writes, queries or account permissions. A private product stays private by default. This is a limited integration exercise. The public store still reads local sample data.
 
-```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
+Before the full catalogue, replace the fixed path with a publication policy for multiple products and test a query constrained to published products. Keep all private fields in separate documents. For the admin form, require a verified owner grant and validate the allowed fields, variant IDs, images, prices and stock. Test account revocation. Customers must never be able to assign roles. Grant access to specific shopper data paths only when the bag and wishlist schemas are ready.
 
-    function isAdmin() {
-      return request.auth != null
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
-    }
-
-    match /admins/{uid} {
-      allow get: if request.auth != null && request.auth.uid == uid;
-    }
-    match /products/{id} {
-      allow read: if true;
-      allow create: if isAdmin();
-      allow update: if isAdmin()
-        && request.resource.data.diff(resource.data)
-             .affectedKeys().hasOnly(['variants', 'image']);
-    }
-    match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
-    }
-  }
-}
-```
-
-The draft does not validate new product fields, individual variants, prices, stock or image URLs. Its user path permits broad access to a user's own subtree. Review that scope before deciding the final document paths. Test invalid writes directly against the rules as well as through the form. Revisit the field list if colour photos require a new field. See [Firestore field controls](https://firebase.google.com/docs/firestore/security/rules-fields).
+See the [local checks](FIREBASE.md#firestore-access-exercise) and [Firestore field controls](https://firebase.google.com/docs/firestore/security/rules-fields).
 
 ## Account and data safeguards
 

@@ -1,0 +1,12 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // First storefront read. A missing publication flag keeps Body Wave private.
+    match /products/wave {
+      allow get: if resource.data.get('published', false) == true;
+    }
+
+    // No other access is granted. Website clients cannot list or write documents.
+  }
+}

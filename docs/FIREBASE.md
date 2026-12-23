@@ -1,4 +1,24 @@
-# Firebase Hosting and service limits
+# Firebase Hosting, Firestore and service limits
+
+## Firestore access exercise
+
+**Phase 8.3 · 23 December 2026** · The live Rules tab showed a deny-all policy for web and mobile clients. The [candidate policy](../firestore.rules) is local to this branch. The only read it allows is a direct request for `products/wave` when `published` is the boolean `true`. The live sample has no such field. The test adds it only to a copy in the emulator.
+
+Run these commands from the project root in Windows Command Prompt. The emulator worked with Firebase CLI 16.0.1, Node.js 24 and Java 25. That CLI rejected Java 21. The first run may download the emulator. Leave port 8080 free.
+
+```bat
+java -version
+npm ci --prefix tests/firestore --ignore-scripts
+firebase emulators:exec --only firestore --project demo-bceehairluxe "node tests/firestore/rules.test.js"
+```
+
+The [test](../tests/firestore/rules.test.js) requires the demo project ID and the local emulator address. It uses Firebase's test SDK to simulate visitors and signed-in shoppers. Its packages live under `tests/firestore` and add nothing to the browser page. Look for four PASS lines and exit code 0. See [lesson 11](STUDY.md#11-who-can-change-the-price) to interpret the results.
+
+**Before any release** · Review every field, including stock and nested variant data, because a permitted read returns the entire document. Keep supplier costs, private notes and customer data separate. Review the live rule version before replacing any policy. Use Hosting-only deployments for website changes. A bare `firebase deploy` now also targets rules. Publishing rules and marking sample data public are separate decisions.
+
+[Firestore access operations](https://firebase.google.com/docs/firestore/security/rules-structure) · [Document privacy](https://firebase.google.com/docs/firestore/security/rules-fields) · [Emulator tests](https://firebase.google.com/docs/firestore/security/test-rules-emulator)
+
+## Hosting status
 
 **Phase 8.1 · 23 December 2026** · The selected project is [bceehairluxe](https://console.firebase.google.com/project/bceehairluxe/overview). The shop name is bcee_hairluxe. [Hosting configuration](../firebase.json) and the [default project](../.firebaserc) are checked in on `feature/firebase-integration`. The owner deployed the [public sample storefront](https://bceehairluxe.web.app/). Both the emulator and the [hosted checks](QA.md) passed. Use a temporary preview channel for future reviews before updating the public site.
 

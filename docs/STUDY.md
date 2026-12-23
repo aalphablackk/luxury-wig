@@ -313,6 +313,53 @@ For the photo, `||` is useful. Natural black has no image override, so the expre
 
 **Admin exercise** · Imagine the owner changes the price of the 18-inch Chestnut brown option. Which ID should the form use to select the right option? Which stock values should stay unchanged? Compare your answer with the [admin workflow](WORKFLOW.md#admin-and-photography).
 
+## 11. Who can change the price?
+
+A shopper changes the displayed price of an 18-inch Body Wave from ₦105,000 to ₦1 in their browser. What could stop that shopper from saving the new price in Firestore?
+
+The page controls what the shopper sees. Firestore checks each database request separately. Removing an Edit button helps the interface, but a database permission is what protects the stored price. A WhatsApp draft can still be edited by the sender. Confirm prices and stock independently before accepting an order.
+
+### Read the rule
+
+This is Firebase's rules language. It is separate from the JavaScript in class. Open [firestore.rules](../firestore.rules) alongside it.
+
+```text
+match /products/wave {
+  allow get: if resource.data.get('published', false) == true;
+}
+```
+
+- `match` identifies the exact document path.
+- The first `get` means asking for one document by its ID. A catalogue query uses `list` instead.
+- `resource.data` means the data already stored in Firestore. The second `get` looks up one field and uses `false` if the field is missing.
+- The rule compares the stored value with boolean `true`. This rules language uses `==`. In our JavaScript practice, use `===`.
+- No rule grants a website client permission to create, update or delete records. Signing in alone grants no extra permissions here.
+
+### Predict the result
+
+Try these JavaScript examples locally. They do not contact Firebase.
+
+```js
+function canReadBodyWave(product) {
+  return product.published === true;
+}
+
+console.log(canReadBodyWave({}));
+console.log(canReadBodyWave({ published: "true" }));
+console.log(canReadBodyWave({ published: true }));
+```
+
+<details>
+<summary>Check your prediction</summary>
+
+The answers are false, false and true. Text is a different type from a boolean. This function illustrates only the flag check. The emulator tests also check the document path and operation. A visible product is still protected from shopper edits.
+
+</details>
+
+**Explain it aloud** · If an owner signs in to the future admin page, what must Firestore verify before allowing a price change? Why should a shopper never be allowed to create their own admin record?
+
+See the [local exercise](FIREBASE.md#firestore-access-exercise) and [test results](QA.md). The deployed shop still reads its sample array from JavaScript.
+
 ## Explain it without your editor
 
 Score one point per answer you can explain aloud and demonstrate. Revisit any lesson where you need the answer panel.

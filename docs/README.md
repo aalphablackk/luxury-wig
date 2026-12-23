@@ -72,6 +72,8 @@ node tests/variants.test.js
 
 The [test script](../tests/variants.test.js) uses temporary data in memory and checks each local product photo, filters, stock, saved selections and message totals. It leaves the browser bag untouched. See [QA](QA.md) for the separate browser checks.
 
+The separate [Firestore exercise](FIREBASE.md#firestore-access-exercise) uses test-only packages and a local database emulator. It requires no production login.
+
 ## How we work
 
 1. Pick one visible change and revisit the closest class exercise.

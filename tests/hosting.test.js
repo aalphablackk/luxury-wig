@@ -26,7 +26,7 @@ async function checkHosting() {
   console.log("PASS: homepage and " + count + " storefront files");
 
   // A missing path must not silently return the homepage.
-  for (const url of ["/docs/HANDOFF.md", "/tests/variants.test.js", "/firebase.json", "/missing.html"]) {
+  for (const url of ["/docs/HANDOFF.md", "/tests/variants.test.js", "/firebase.json", "/firestore.rules", "/tests/firestore/rules.test.js", "/missing.html"]) {
     const response = await fetch(address + url);
     assert.equal(response.status, 404, url);
   }

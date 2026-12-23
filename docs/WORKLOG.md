@@ -1,5 +1,9 @@
 # Worklog
 
+## 23 December 2026 · Phase 8.3 protect product access
+
+Reviewed the live deny-all rules. Replaced the permissive documentation example with a tested read-only [candidate](../firestore.rules). Added a local emulator suite with isolated test dependencies, a Hosting check for non-public files, [lesson 11](STUDY.md#11-who-can-change-the-price) and [QA results](QA.md). The publication flag exists only in tests. No live deployment, product edits or account changes.
+
 ## 23 December 2026 · Phase 8.2 first Firestore document
 
 The owner entered the product details and first variant. Added the remaining four maps, saved `products/wave` and [verified all five options](QA.md). Recorded the [study exercise](STUDY.md#10-one-product-five-variants) and the planned admin product form. The website, rules and hosting deployment remain unchanged.

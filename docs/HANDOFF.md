@@ -1,6 +1,10 @@
 # bcee_hairluxe project handoff
 
-**23 December 2026 · Phase 8.2 product data**
+**23 December 2026 · Phase 8.3 Firestore access**
+
+The live Rules tab denied client reads and writes. [Emulator checks](QA.md) passed for a separate [candidate policy](../firestore.rules). The live policy and product are unchanged. No admin permissions were granted.
+
+**Phase 8.2 product data**
 
 Saved and verified one sample product at `products/wave` in the default Firestore database. The public shop still uses [products.js](../public/js/products.js). The owner will eventually add products from the [admin page](WORKFLOW.md#admin-and-photography). The manual console entry demonstrates the data that form will save.
 
@@ -20,7 +24,7 @@ Work on `feature/firebase-integration`, based on `preview/luxury-portrait-rail` 
 
 ## Resume here
 
-Review [lesson 10](STUDY.md#10-one-product-five-variants) and the [saved values](QA.md). Next, review the current Firestore rules and test product access in the emulator, including rejected shopper writes. Then read the sample document from JavaScript and compare it with the Body Wave object below. Keep the other seven sample styles available during integration. No admin page or access changes were made in this session.
+Study [lesson 11](STUDY.md#11-who-can-change-the-price) together. Next, use the emulator to load one product into the page and handle permission errors. Compare the document ID and all five options with [products.js](../public/js/products.js). Preserve the other seven styles. Before a live read, review the exact fields to expose and agree on publication. See the [local exercise](FIREBASE.md#firestore-access-exercise).
 
 The storefront now uses bcee_hairluxe. Open `public/index.html` with Live Server. If an older copy exists at the repository root, leave it untouched. The new name in the tab confirms the right version is open.
 
