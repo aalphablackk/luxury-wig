@@ -1,6 +1,46 @@
 # Firebase Hosting and service limits
 
-**Planned target** · No Firebase project is linked to this repository yet. The current two-page preview runs locally. The steps below are for a future Hosting review after the project is confirmed.
+**Phase 8.1 · 23 December 2026** · The selected project is [bceehairluxe](https://console.firebase.google.com/project/bceehairluxe/overview). The shop name is bcee_hairluxe. [Hosting configuration](../firebase.json) and the [default project](../.firebaserc) are checked in on `feature/firebase-integration`. The local emulator passed. Hosted deployment is pending.
+
+## First preview
+
+Run the commands from the repository root in Windows Command Prompt. Keep your local edits. The [technical README](README.md#open-the-right-version) explains how to get this branch. You should see `firebase.json` and the `public` directory side by side. Skip `firebase init` because the configuration is already present.
+
+```bat
+git status --short -- public
+firebase --version
+firebase projects:list
+```
+
+Review any changes under `public` before uploading. The earlier untracked pages outside that folder stay local. If Windows cannot find the CLI, install it with `npm install -g firebase-tools` using a compatible Node.js version. This branch was tested with Node.js 24 and Firebase CLI 16.0.1. If the CLI needs authentication, run `firebase login` and repeat `firebase projects:list`. Confirm the account has access to `bceehairluxe`.
+
+### Local emulator
+
+This optional check serves the shop on your computer without uploading anything. Use the address printed in the terminal, then press Ctrl+C to stop it.
+
+```bat
+firebase emulators:start --only hosting --project demo-bceehairluxe
+```
+
+For the automated checks, leave port 5000 free. The demo ID explicitly selects the local test environment.
+
+```bat
+node tests/variants.test.js
+firebase emulators:exec --only hosting --project demo-bceehairluxe "node tests/hosting.test.js"
+```
+
+### Hosted preview
+
+```bat
+firebase hosting:channel:deploy storefront-review --project bceehairluxe --expires 7d --no-authorized-domains
+```
+
+Anyone with the link can view this seven-day preview. This command leaves the live channel unchanged and skips syncing the preview domain to Firebase Authentication. The app still uses sample inventory and local storage. Future previews connected to a backend can use real project resources.
+
+1. Open the printed preview URL on your phone. Check the name, the five homepage portraits and the eight catalogue styles.
+2. Open All wigs, then refresh `/catalogue.html`. Save Body Wave, switch pages and check the wishlist. A new hostname starts with separate browser storage.
+3. Preview Honey Straight and tick **Include photo links in the message**. The new link should use the preview hostname followed by `/images/honey.webp`. Open it on another device while the preview is active. Keep temporary links out of real enquiries.
+4. Record the tested commit, device and results in the [QA record](QA.md). A hosted preview does not activate orders, shared inventory or accounts.
 
 ## Service limits
 
@@ -13,22 +53,11 @@ Checked against the provider pages on 22 December 2026. Recheck the project regi
 | [Cloudinary Free](https://cloudinary.com/pricing) | 25 monthly credits, up to three users on one account, no card required to start | Track image storage, transformations and delivery. Confirm the owner can use the picker on their phone. |
 | [Cloud Storage for Firebase](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024) | Requires the Blaze billing plan even where usage qualifies for a no-cost allowance | The first release plans to store product photos in Cloudinary. |
 
-## First preview
-
-1. Confirm the intended Firebase project for bcee_hairluxe. Use a separate test project for accounts and inventory. Keep unrelated projects separate.
-2. From the repository root, check the Firebase CLI with `firebase --version`. Sign in with `firebase login` and confirm the project using `firebase projects:list`.
-3. From the reviewed checkout, run `firebase init hosting`. Choose the confirmed project and set the public directory to `public`. Keep both HTML pages by declining the single-page app rewrite. Keep the existing `index.html` if prompted. Skip automatic GitHub deployment for now.
-4. Review `firebase.json` and `.firebaserc` before committing. Only customer-facing files belong in `public/`. Keep documentation, private keys, service account files and customer data outside it.
-5. Run `firebase emulators:start --only hosting` and use the local address printed by the CLI. Open both /index.html and /catalogue.html directly. Refresh the catalogue, follow Home and Explore all wigs, and check images, filters and shared bag counts on a narrow screen.
-6. After review, run `firebase hosting:channel:deploy homepage-review` against the confirmed test project. Check the returned URL on a phone.
-
-**A preview URL is public to anyone who has it.** A Hosting preview can still connect to real backend services. Use sample records and avoid sending real WhatsApp orders. Never assume that a preview isolates customer data.
-
 ## Production release · Phase 10
 
 - Confirm the target project and reviewed Git commit. Keep the previous working release available for rollback.
 - Verify the WhatsApp draft, manual fulfilment steps and account permissions in the [workflow](WORKFLOW.md). Obtain the owner's go-ahead for live publication.
-- Run `firebase deploy --only hosting` for the reviewed Hosting content. Handle database rules and backend deployments separately.
+- Run `firebase deploy --only hosting --project bceehairluxe` for the reviewed Hosting content. Handle database rules and backend deployments separately.
 - Check the live homepage, product links, images and bag. Record the release, checks and any failures in the worklog. If a release breaks shopping, restore the previous working Hosting version and verify it.
 
 ## Firebase references

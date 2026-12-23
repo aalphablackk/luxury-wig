@@ -271,6 +271,21 @@ On Live Server the link is `http://127.0.0.1:5500/images/honey.webp`. With the s
 
 </details>
 
+## 9. Which files go online?
+
+Open [firebase.json](../firebase.json) and find `"public": "public"`. The first word names the Hosting setting. The second names the folder that Firebase serves. The project ID in [.firebaserc](../.firebaserc) tells the CLI which project to use by default.
+
+**Predict first** · You have an older `index.html` beside `firebase.json` and a newer `public/index.html`. Which one will shoppers see? Where will Honey Straight’s photo appear?
+
+<details>
+<summary>Check your explanation</summary>
+
+The newer homepage is served at `/`. The folder becomes the root of the site. That puts `public/images/honey.webp` at `/images/honey.webp`. The catalogue keeps its own `/catalogue.html` address. A document in `docs/` stays outside the published folder.
+
+The emulator serves those files locally. A preview channel gives them a temporary public address. A live deployment changes the main site. These steps do not move the wishlist into Firestore. Your current wishlist is stored in the browser for the address you opened.
+
+</details>
+
 ## Explain it without your editor
 
 Score one point per answer you can explain aloud and demonstrate. Revisit any lesson where you need the answer panel.

@@ -14,7 +14,8 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 | 4 · Options and WhatsApp | Five Body Wave variants, stock checks and local drafts with optional photo links work on both pages | Explain the photo lookup. Confirm the business number and test the recipient, message and files on a real phone before launch. |
 | 5 · Discovery | Colour, length and search match the same variant. Sorting uses the price on the card. | Predict the results for chestnut at 20 and 22 inches. Retest pagination with a larger collection. |
 | 6 · Bag and wishlist | One-tap bookmarks, exact choices, individual removal and quantity limits work locally. | Review a restored sold-out selection together. Test restricted storage, price updates and changes across tabs. |
-| 8 · Accounts and inventory | Planned | Link an anonymous shopper to email or Google while preserving their cart and wishlist. Test the existing-account merge and block shopper writes to products. Use the Cloudinary picker and Firestore to publish a sample product, update stock and change a photo. |
+| 8.1 · Hosting setup | Project `bceehairluxe` configured and tested in the Hosting emulator | [Deploy a temporary preview](FIREBASE.md#hosted-preview) and verify the catalogue and image links on a phone. |
+| 8.2–8.9 · Accounts and inventory | Planned | Link an anonymous shopper to email or Google while preserving their cart and wishlist. Test the existing-account merge and block shopper writes to products. Use the Cloudinary picker and Firestore to publish a sample product, update stock and change a photo. |
 | 10 · Launch | Planned for Firebase Hosting | Review a hosted test version. Rehearse a WhatsApp enquiry, manual payment confirmation, dispatch and stock update. Confirm owner sign-off, backup and recovery steps before publication. |
 
 ## Decisions required before launch
@@ -22,7 +23,7 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 - **Catalogue** · Confirm photos, measurements, prices and which combinations carry stock. Set image width and file size limits. Decide how each colour links to its photo.
 - **Orders** · Confirm the WhatsApp number, supported areas, fees, dispatch estimates, payment methods, return policy and final-unit allocation. Define who checks stock and payment before dispatch.
 - **Data** · Test access rules, account linking and variant validation. Agree on a privacy notice and how long to keep customer details.
-- **Release** · Confirm the Firebase project, domain, budget, catalogue backup and recovery plan. Obtain owner approval after reviewing the [launch checks](QA.md#planned-release-checks).
+- **Release** · Confirm the domain, budget, catalogue backup and recovery plan. Obtain owner approval after reviewing the [launch checks](QA.md#planned-release-checks).
 
 ## Later options
 

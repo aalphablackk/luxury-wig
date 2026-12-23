@@ -1,16 +1,22 @@
 # bcee_hairluxe project handoff
 
-**23 December 2026 · Storefront photo links**
+**23 December 2026 · Phase 8.1 Hosting**
+
+[Hosting setup 72f7741](https://github.com/aalphablackk/luxury-wig/commit/72f7741617e99ec8512b6d2657dfd383fda76b48) targets the owner-confirmed project `bceehairluxe`. The owner reported that the storefront was working before this change. The Hosting emulator passed on a demo project. The next step is a [seven-day preview from the signed-in computer](FIREBASE.md#hosted-preview). Access to the remote project and hosted URLs has not been verified. Keep the main branch and live channel unchanged during review.
+
+**Frontend history**
 
 [Commit 362e2fe](https://github.com/aalphablackk/luxury-wig/commit/362e2fe6165c5c044442b00ae7212f4f0f66a2f7) makes optional photo links follow the page address. Start with [lesson 8](STUDY.md#8-where-does-the-photo-link-come-from). Test Honey Straight from Live Server, then repeat on a second device after deployment. A local link already copied into a message will stay local.
 
 [Commit c22a840](https://github.com/aalphablackk/luxury-wig/commit/c22a8403fee75e39538a311ddda4164bd2c3123b) fixes the Body Wave heart on both pages and gives the shopper control over photo links. Review [lesson 7](STUDY.md#7-why-did-only-body-wave-open-a-drawer) and the [latest checks](QA.md). Compare the count when a shopper saves a whole look, then one length, then another colour. The order preview still needs a complete option. Copying includes URLs only when the photo link box is checked.
 
-Work on `preview/luxury-portrait-rail`. [Commit 835f792](https://github.com/aalphablackk/luxury-wig/commit/835f7927ceee2a22964628a3e85b58f74ccc426e) adds product choices and illustrated drafts to both pages. See the [technical README](README.md#open-the-right-version) for local setup and [QA](QA.md) for results. No merge or Firebase deployment has taken place.
+Work on `feature/firebase-integration`, based on `preview/luxury-portrait-rail` at `98a14be`. [Commit 835f792](https://github.com/aalphablackk/luxury-wig/commit/835f7927ceee2a22964628a3e85b58f74ccc426e) adds product choices and illustrated drafts to both pages. See the [technical README](README.md#open-the-right-version) for local setup and [QA](QA.md) for results. No merge or Firebase deployment has taken place.
 
 **Scope** · The preview includes local filtering and saved selections from phases 5 and 6. Eight sample styles have twelve variants. The WhatsApp recipient is blank. There is no live stock, reservation, account, admin page, payment or order database. See the [version 1 workflow](WORKFLOW.md) and [roadmap](ROADMAP.md).
 
 ## Resume here
+
+Review [lesson 9](STUDY.md#9-which-files-go-online). Check a photo link from the preview on another device. After the hosted review, start Phase 8.2 by sketching one Firestore record for Body Wave with its five variants. The Hosting configuration adds no database or authentication code.
 
 The storefront now uses bcee_hairluxe. Open `public/index.html` with Live Server. If an older copy exists at the repository root, leave it untouched. The new name in the tab confirms the right version is open.
 
@@ -32,6 +38,6 @@ The learner explained how `find()` returns the first match, chose `&&` to requir
 
 - **Owner** · Confirm actual photos for each option, lace types, available combinations, prices and stock. Current photos illustrate colours. Different lengths can use the same portrait.
 - **Orders** · Confirm the public WhatsApp number, delivery areas, fees, dispatch estimates, payment and return policies, and the last-unit policy. Try both the text links and file sharing on a physical phone. Confirm the recipient before any test send.
-- **Technical review** · Replace sample photos with approved inventory images. Confirm the Firebase project, account linking, inventory rules, image selection, admin removal and backups. Keep phases 7 and 9 deferred.
+- **Technical review** · Replace sample photos with approved inventory images. Test account linking, inventory rules, image selection, admin removal and backups. Keep phases 7 and 9 deferred.
 
 At session end, record what the learner explained, what changed, the checks run and the next exercise in the [worklog](WORKLOG.md). Keep the [product overview](../README.md) and [technical guide](README.md) aligned with the working branch.

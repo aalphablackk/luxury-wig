@@ -35,7 +35,7 @@
 | Storefront and interactions | HTML, CSS and plain JavaScript | Working preview |
 | Saved favourites and bag | Browser local storage | Working preview |
 | Order enquiries | WhatsApp | Local draft with photos, shop connection pending |
-| Hosting | Firebase Hosting | Planned |
+| Hosting | Firebase Hosting | Configured and tested locally. Hosted preview pending. |
 | Guest, shopper and admin accounts | Firebase Authentication | Planned |
 | Shared catalogue, stock, bags and wishlists | Cloud Firestore | Planned |
 | Product photography | Cloudinary Media Library | Planned |

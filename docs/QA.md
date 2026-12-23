@@ -1,5 +1,11 @@
 # Preview verification record
 
+## 23 December 2026 · Firebase Hosting emulator
+
+The [Hosting test](../tests/hosting.test.js) ran with Firebase CLI 16.0.1, Node.js 24 and the demo project `demo-bceehairluxe`. The root homepage and all 30 files in `public/` matched the checkout byte for byte. The handoff, variant tests, Firebase configuration and a missing HTML path returned HTTP 404. The variant suite passed separately. [Repeat the checks](FIREBASE.md#local-emulator).
+
+The project owner reported the earlier storefront working. The signed-in deployment, hosted phone checks and live WhatsApp delivery have no recorded results yet.
+
 ## 23 December 2026 · Storefront image addresses
 
 The Node suite passed for Honey Straight on a loopback server, a simulated HTTPS shop, a nested catalogue with a query string and a direct file preview. A separate in-memory test checked the link toggle, local warning, copied text and encoded draft against the same image address. No WhatsApp message was sent and no Firebase site was deployed.
