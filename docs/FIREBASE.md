@@ -1,6 +1,6 @@
 # Firebase Hosting and service limits
 
-**Phase 8.1 · 23 December 2026** · The selected project is [bceehairluxe](https://console.firebase.google.com/project/bceehairluxe/overview). The shop name is bcee_hairluxe. [Hosting configuration](../firebase.json) and the [default project](../.firebaserc) are checked in on `feature/firebase-integration`. The local emulator passed. Hosted deployment is pending.
+**Phase 8.1 · 23 December 2026** · The selected project is [bceehairluxe](https://console.firebase.google.com/project/bceehairluxe/overview). The shop name is bcee_hairluxe. [Hosting configuration](../firebase.json) and the [default project](../.firebaserc) are checked in on `feature/firebase-integration`. The owner deployed the [public sample storefront](https://bceehairluxe.web.app/). Both the emulator and the [hosted checks](QA.md) passed. Use a temporary preview channel for future reviews before updating the public site.
 
 ## First preview
 

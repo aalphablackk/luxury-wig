@@ -4,7 +4,8 @@
 
 - Started `feature/firebase-integration` from `98a14be` on the verified storefront branch. [Commit 72f7741](https://github.com/aalphablackk/luxury-wig/commit/72f7741617e99ec8512b6d2657dfd383fda76b48) configures the project `bceehairluxe` and the `public/` folder. Both HTML pages retain their own addresses.
 - Added a repeatable emulator test, local CLI exclusions, [deployment instructions](FIREBASE.md) and [lesson 9](STUDY.md#9-which-files-go-online). Recorded the [local results](QA.md).
-- Next, run the temporary preview command on the owner’s computer and check the photo links from a second device. No live deployment, merge, Firestore or account changes were made.
+- The owner deployed the [public sample collection](https://bceehairluxe.web.app/). Compared all public files with `28290db` and verified navigation, filters, the Body Wave wishlist, bag limits and the Honey Straight photo link. See [hosted results and limits](QA.md).
+- Next, sketch one product and its five variants in [Phase 8.2](HANDOFF.md#resume-here). The storefront still reads its products from JavaScript.
 
 ## 23 December 2026 · Photo links follow the storefront
 

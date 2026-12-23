@@ -2,6 +2,8 @@
 
 **A mobile-first wig boutique for shoppers in Nigeria.** bcee_hairluxe lets shoppers compare textures, see a style from different angles and choose a colour and length at a price in naira. The first release will take orders through WhatsApp.
 
+[Visit the storefront](https://bceehairluxe.web.app/) · [Explore all wigs](https://bceehairluxe.web.app/catalogue.html)
+
 ![The bcee_hairluxe wig collection, with long black waves against a blush background](public/images/guide.webp)
 
 **Current availability** · The preview uses eight sample styles, twelve colour and length combinations, illustrative prices and stock counts, and AI-generated photos. Shoppers can review an enquiry locally. The shop’s WhatsApp number is still unconnected.
@@ -35,7 +37,7 @@
 | Storefront and interactions | HTML, CSS and plain JavaScript | Working preview |
 | Saved favourites and bag | Browser local storage | Working preview |
 | Order enquiries | WhatsApp | Local draft with photos, shop connection pending |
-| Hosting | Firebase Hosting | Configured and tested locally. Hosted preview pending. |
+| Hosting | Firebase Hosting | Public sample collection available |
 | Guest, shopper and admin accounts | Firebase Authentication | Planned |
 | Shared catalogue, stock, bags and wishlists | Cloud Firestore | Planned |
 | Product photography | Cloudinary Media Library | Planned |

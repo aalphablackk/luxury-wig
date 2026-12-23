@@ -1,10 +1,23 @@
 # Preview verification record
 
+## 23 December 2026 · Public Firebase storefront
+
+The owner deployed [bcee_hairluxe](https://bceehairluxe.web.app/). The homepage and all 30 files under `public/` returned HTTP 200 and matched [28290db](https://github.com/aalphablackk/luxury-wig/commit/28290db72e76edda484b4b4fb0e08eb87186eb27) after allowing for Windows line endings in text files. The local variant suite also passed.
+
+| Check in a fresh Chrome session | Observed result |
+| --- | --- |
+| Open **Explore all wigs** | The [separate catalogue](https://bceehairluxe.web.app/catalogue.html) listed all eight styles. |
+| Filter by Chestnut brown | 20 inches returned only Mocha Wave at ₦135,000. Changing to 22 inches returned only Body Wave at ₦145,000. |
+| Save the filtered Body Wave and refresh | The wishlist kept Chestnut brown, 22 inches and ₦145,000. Removed the test selection afterwards. |
+| Choose Natural black, 20 inches | Sold out. Both Add to bag and Preview WhatsApp order were disabled. |
+| Switch to 18 inches and add three | The bag capped the quantity at three and showed ₦315,000. Removing all three restored the empty bag. |
+| Preview Honey Straight | Ticking **Include photo links in the message** inserted [the public photo URL](https://bceehairluxe.web.app/images/honey.webp). The draft showed ₦145,000 for one unit. |
+
+The Edge session timed out during navigation, so the interaction results above cover Chrome. A physical phone check remains open. The shop number is blank. No message or order was sent. Real inventory and WhatsApp delivery still need separate verification.
+
 ## 23 December 2026 · Firebase Hosting emulator
 
 The [Hosting test](../tests/hosting.test.js) ran with Firebase CLI 16.0.1, Node.js 24 and the demo project `demo-bceehairluxe`. The root homepage and all 30 files in `public/` matched the checkout byte for byte. The handoff, variant tests, Firebase configuration and a missing HTML path returned HTTP 404. The variant suite passed separately. [Repeat the checks](FIREBASE.md#local-emulator).
-
-The project owner reported the earlier storefront working. The signed-in deployment, hosted phone checks and live WhatsApp delivery have no recorded results yet.
 
 ## 23 December 2026 · Storefront image addresses
 
@@ -104,7 +117,7 @@ The following 12 checks passed in the filter session. Start each independent sce
 - Repeat the shopping journey on a real phone. Check swiping while scrolling, long colour labels, menu closing and the drawer.
 - Walk both pages using only the keyboard, enlarge the text and try reduced motion. Check slow image loading and storage restrictions.
 - Repeat the local stock checks against real inventory once configured. Confirm each photo URL opens on a separate phone. Check whether the receiving app keeps both the images and message.
-- Verify the hosted pages and actual inventory before release. The WhatsApp draft, authentication, shared inventory and manual fulfilment flow have no live test results.
+- Repeat the hosted checks with approved inventory before release. Verify WhatsApp delivery, authentication, shared stock and manual fulfilment separately.
 
 ## Planned release checks
 

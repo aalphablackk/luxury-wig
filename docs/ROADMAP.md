@@ -9,13 +9,14 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 | Phase | Current state | How to demonstrate the next step |
 | --- | --- | --- |
 | 1 · Foundation | bcee_hairluxe name, Nigerian market, design direction and workflow documented | Confirm the real inventory before publication. |
-| 2 · Homepage | Local preview with five featured portraits, two views, navigation, slideshow and scroll effects | Check the menu and All wigs link by keyboard and touch. Review a hosted preview at 360px and 1280px with no horizontal scroll. |
+| 2 · Homepage | Hosted preview with five featured portraits, two views, navigation, slideshow and scroll effects | Check the menu and All wigs link by keyboard and touch. Review a hosted preview at 360px and 1280px with no horizontal scroll. |
 | 3 · Catalogue | Eight sample styles share the same product data as the homepage | Add a ninth sample product with multiple variants. Show more must reveal just one extra card with a photo, name and naira price. Keep five featured looks. |
 | 4 · Options and WhatsApp | Five Body Wave variants, stock checks and local drafts with optional photo links work on both pages | Explain the photo lookup. Confirm the business number and test the recipient, message and files on a real phone before launch. |
 | 5 · Discovery | Colour, length and search match the same variant. Sorting uses the price on the card. | Predict the results for chestnut at 20 and 22 inches. Retest pagination with a larger collection. |
 | 6 · Bag and wishlist | One-tap bookmarks, exact choices, individual removal and quantity limits work locally. | Review a restored sold-out selection together. Test restricted storage, price updates and changes across tabs. |
-| 8.1 · Hosting setup | Project `bceehairluxe` configured and tested in the Hosting emulator | [Deploy a temporary preview](FIREBASE.md#hosted-preview) and verify the catalogue and image links on a phone. |
-| 8.2–8.9 · Accounts and inventory | Planned | Link an anonymous shopper to email or Google while preserving their cart and wishlist. Test the existing-account merge and block shopper writes to products. Use the Cloudinary picker and Firestore to publish a sample product, update stock and change a photo. |
+| 8.1 · Hosting | [Public sample storefront](https://bceehairluxe.web.app/) verified in Chrome | Repeat the catalogue and image checks on a physical phone. See [QA](QA.md). |
+| 8.2 · Product data | Next | [Sketch Body Wave](HANDOFF.md#resume-here) as one product with five variants. Explain how a saved variant ID finds the right price and stock. |
+| 8.3–8.9 · Accounts and inventory | Planned | Link an anonymous shopper to email or Google while preserving their cart and wishlist. Test the existing-account merge and block shopper writes to products. Use the Cloudinary picker and Firestore to publish a sample product, update stock and change a photo. |
 | 10 · Launch | Planned for Firebase Hosting | Review a hosted test version. Rehearse a WhatsApp enquiry, manual payment confirmation, dispatch and stock update. Confirm owner sign-off, backup and recovery steps before publication. |
 
 ## Decisions required before launch
