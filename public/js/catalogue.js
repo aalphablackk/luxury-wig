@@ -143,6 +143,8 @@ reset.onclick = function () {
   search.focus();
 };
 
-buildFilter(colour, catalogue.first);
-buildFilter(lengthFilter, catalogue.second);
-applyFilters();
+startShop(function () {
+  buildFilter(colour, catalogue.first);
+  buildFilter(lengthFilter, catalogue.second);
+  applyFilters();
+});

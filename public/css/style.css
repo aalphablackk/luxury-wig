@@ -1678,3 +1678,10 @@ footer .logo {
   flex-wrap: wrap;
   gap: 12px;
 }
+
+#previewStatus {
+  padding: 10px 4vw;
+  background: var(--wine);
+  color: white;
+  text-align: center;
+}

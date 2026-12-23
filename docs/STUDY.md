@@ -384,3 +384,13 @@ Score one point per answer you can explain aloud and demonstrate. Revisit any le
 </details>
 
 **Bring to our next session** · Write three lines of pseudocode to choose a colour and length, reject unavailable stock and show the right photo. Compare your version with [the handoff exercise](HANDOFF.md#resume-here).
+
+## 12 · Where does the price come from?
+
+Open [the exercise](FIREBASE.md#body-wave-preview) and [firestore-preview.js](../public/js/firestore-preview.js). The two pages call `startShop()` before drawing the cards. Without preview mode, the function draws them immediately.
+
+1. `await fetch(...)` waits for one response. A 403 means the request reached Firestore but the rules refused access. The page displays a notice and keeps its samples.
+2. `readWave()` checks the document path and publication flag. It finds each of the five choices by ID, so a different array order cannot assign the wrong price.
+3. `map()` builds a new list. Only a fully validated list replaces `product.variants`. The homepage and catalogue can then use the same price helpers as before.
+
+**Try it.** The first variant has a new price and the last one has negative stock. Predict which price appears for the first variant, then run the invalid example. Explain why replacing one item at a time would give an inconsistent result.

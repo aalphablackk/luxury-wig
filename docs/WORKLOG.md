@@ -1,5 +1,9 @@
 # Worklog
 
+## 23 December 2026 · Phase 8.3 local storefront read
+
+Added an optional, read-only emulator request on both pages. Repaired the old sample lookup after the products array rename. Shared the sample between rule checks and local seeding. Verified the updated price in the drawer and draft and the local fallback for denied, invalid and offline responses. See [QA](QA.md). No merge, live data change or deployment. Next is local anonymous shopper identity.
+
 ## 23 December 2026 · Reusable shop settings
 
 Separated public contacts and catalogue choices from the shopping logic. Preserved existing storage keys. Both Node suites passed with the current sample catalogue and a text-size fixture. The second suite uses simulated page elements. The browser could not connect to the local preview. Check long names, social links, menu layout, ordering and saved items on both pages at mobile and desktop widths. No deployment or live database changes.

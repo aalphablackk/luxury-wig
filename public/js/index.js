@@ -127,9 +127,11 @@ document.addEventListener("click", (event) => {
 document.addEventListener("visibilitychange", stopShow);
 
 // Render the homepage once. New selections only change the gallery and caption.
-buildGallery();
-choose(current);
-byId("products").innerHTML = featured
-  .map((product) => productCard(offerFor(product)))
-  .join("");
-watchReveals();
+startShop(function () {
+  buildGallery();
+  choose(current);
+  byId("products").innerHTML = featured
+    .map((product) => productCard(offerFor(product)))
+    .join("");
+  watchReveals();
+});

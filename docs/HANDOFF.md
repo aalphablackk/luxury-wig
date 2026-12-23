@@ -1,8 +1,12 @@
 # bcee_hairluxe project handoff
 
+**23 December 2026 · Phase 8.3 local read complete**
+
+Both pages read validated prices and stock from the demo document when requested. See the [exercise](FIREBASE.md#body-wave-preview) and [verification record](QA.md). The live shop, database and access rules are unchanged.
+
 **23 December 2026 · Reusable storefront**
 
-Read [the reuse guide](REUSE.md) before changing branding or inventory. Both pages now share local settings and two configurable product choices. The admin form and remote settings are pending. Keep the existing Firestore exercise below as the next integration step. Browser checks for this revision remain open.
+Read [the reuse guide](REUSE.md) before changing branding or inventory. Both pages now share local settings and two configurable product choices. The admin form and remote settings are pending. Local browser checks passed for the two shop configurations.
 
 **23 December 2026 · Phase 8.3 Firestore access**
 
@@ -28,7 +32,7 @@ Work on `feature/firebase-integration`, based on `preview/luxury-portrait-rail` 
 
 ## Resume here
 
-Study [lesson 11](STUDY.md#11-who-can-change-the-price) together. Next, use the emulator to load one product into the page and handle permission errors. Compare the document ID and all five options with [products.js](../public/js/products.js). Preserve the other seven styles. Before a live read, review the exact fields to expose and agree on publication. See the [local exercise](FIREBASE.md#firestore-access-exercise).
+Review lesson 12 in [the workbook](STUDY.md). Next is Phase 8.4, anonymous shopper accounts in the emulator. Preserve local bag and wishlist selections and test isolation between shoppers. Review public fields and agree on publication before enabling any live product reads.
 
 The storefront now uses bcee_hairluxe. Open `public/index.html` with Live Server. If an older copy exists at the repository root, leave it untouched. The new name in the tab confirms the right version is open.
 

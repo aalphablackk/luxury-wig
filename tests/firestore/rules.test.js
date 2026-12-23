@@ -1,21 +1,12 @@
 // Run from the project root using the emulator command in docs/FIREBASE.md.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const vm = require("node:vm");
+const bodyWaveSample = require("./sample");
 const { initializeTestEnvironment, assertFails } = require("@firebase/rules-unit-testing");
 const {
   collection, doc, getDocFromServer, getDocsFromServer,
   setDoc, updateDoc, deleteDoc, setLogLevel,
 } = require("firebase/firestore");
-
-// Reuse the five shop options. Firestore stores the style ID in the document path.
-function bodyWaveSample() {
-  const script = fs.readFileSync("public/js/products.js", "utf8");
-  const sample = vm.runInNewContext(script + "\nwigs.find(wig => wig.id === 'wave')", {});
-  const product = structuredClone(sample);
-  delete product.id;
-  return product;
-}
 
 const productPath = "products/wave";
 const sample = bodyWaveSample();

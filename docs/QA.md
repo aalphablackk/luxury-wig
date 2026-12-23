@@ -1,5 +1,11 @@
 # Preview verification record
 
+## 23 December 2026 · Phase 8.3 storefront
+
+- Chromium on the local Hosting and Firestore emulators passed published, permission-denied and invalid-document checks on the homepage and catalogue. Simulated an offline request by aborting the read. Checked the notice, five featured cards, eight catalogue cards, 16-inch price and availability, and the draft price. The ordinary homepage retained sample pricing.
+- In a separate local Chromium run, both pages passed horizontal overflow checks at 320, 360, 390, 768, 1024 and 1440 pixels for the original shop and a long-name configuration with text sizes. At mobile width, checked colour and size filtering, sold-out selection, draft, optional contact links and bag persistence between pages.
+- Both Node storefront suites passed. Hosting served the homepage and all 34 public files. Rules rejected unauthorised reads and writes. See [local reproduction](FIREBASE.md#body-wave-preview). Physical phone checks, actual WhatsApp delivery and live access remain outside this test.
+
 ## 23 December 2026 · Firestore access
 
 Observed the live console rule `allow read, write: if false;` for all document paths. No live rules, Firestore data or website files changed. Ran the [local test](../tests/firestore/rules.test.js) on the demo project using the [repeatable commands](FIREBASE.md#firestore-access-exercise). Both unauthenticated and simulated signed-in shoppers passed these checks.

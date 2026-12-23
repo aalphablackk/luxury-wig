@@ -1,5 +1,34 @@
 # Firebase Hosting, Firestore and service limits
 
+## Body Wave preview
+
+Phase 8.3 works locally. The normal storefront still reads the sample catalogue. No login, API key, live rule change or hosted deployment is needed. Use Node, Java and the Firebase CLI versions listed below.
+
+From the repository root in Windows Command Prompt, install the test packages once and start both emulators. Keep this terminal open.
+
+```bat
+npm ci --prefix tests/firestore --ignore-scripts
+firebase emulators:start --only firestore,hosting --project demo-bceehairluxe
+```
+
+In a second terminal at the repository root, run one command at a time. Each replaces only the local demo document. Refresh the [homepage](http://127.0.0.1:5000/?emulator=1) or [catalogue](http://127.0.0.1:5000/catalogue.html?emulator=1) after each change.
+
+| Command | What to check on Natural black Body Wave, 16 inches |
+| --- | --- |
+| `node tests/firestore/seed.js published` | The notice confirms the emulator read. Expect ₦91,000 and 2 in stock. Check the order draft. |
+| `node tests/firestore/seed.js private` | The read is denied. Expect local sample pricing of ₦85,000 and 5 in stock. |
+| `node tests/firestore/seed.js invalid` | A different variant has negative stock. All five stay local, including the 16-inch option. |
+
+Remove `?emulator=1` for normal browsing. Only HTTP on localhost or 127.0.0.1 with this flag reads the emulator. A reload requests one document. No background listener runs. The other seven products always stay local. The fallback is for practice only. A live shop must verify stock and prices before accepting orders.
+
+Stop the interactive emulators with Ctrl+C before running the repeatable checks.
+
+```bat
+node tests/variants.test.js
+node tests/store.test.js
+firebase emulators:exec --only firestore,hosting --project demo-bceehairluxe "node tests/firestore/rules.test.js && node tests/hosting.test.js && node tests/firestore/preview.test.js"
+```
+
 ## Firestore access exercise
 
 **Phase 8.3 · 23 December 2026** · The live Rules tab showed a deny-all policy for web and mobile clients. The [candidate policy](../firestore.rules) is local to this branch. The only read it allows is a direct request for `products/wave` when `published` is the boolean `true`. The live sample has no such field. The test adds it only to a copy in the emulator.
