@@ -75,7 +75,10 @@ async function startShop(render) {
   const product = products.find((item) => item.id === "wave");
   document.body.inert = true;
   try {
-    notice.textContent = product ? await loadWave(product) : "No Body Wave sample in this shop.";
+    const inventory = product ? loadWave(product) : "No Body Wave sample in this shop.";
+    const guest = typeof startGuest === "function" ? startGuest() : null;
+    const [message] = await Promise.all([inventory, guest]);
+    notice.textContent = message;
   } finally {
     document.body.inert = false;
     render();

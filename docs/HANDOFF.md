@@ -1,8 +1,12 @@
 # bcee_hairluxe project handoff
 
+**24 December 2026 · Phase 8.4 guest shopping**
+
+Follow the [guest setup](FIREBASE.md#guest-shopping) including the SDK preparation command. Automatic anonymous identity and private lists work in the local preview. No production access, deployment or change to WhatsApp checkout. See the [remaining phases](ROADMAP.md).
+
 **24 December 2026 · Guest checkout destination**
 
-[Local admin demo](FIREBASE.md#whatsapp-checkout-demo) now controls the WhatsApp destination. The bag and product drawer share the same final action. Copying a draft remains available without settings. No production changes. Other store settings and Phase 8.4 guest identity remain pending.
+[Local admin demo](FIREBASE.md#whatsapp-checkout-demo) now controls the WhatsApp destination. The bag and product drawer share the same final action. Copying a draft remains available without settings. No production changes. Other store settings remain pending.
 
 **23 December 2026 · Phase 8.3 local read complete**
 
@@ -36,7 +40,7 @@ Work on `feature/firebase-integration`, based on `preview/luxury-portrait-rail` 
 
 ## Resume here
 
-Review lesson 12 in [the workbook](STUDY.md). Next is Phase 8.4, anonymous shopper accounts in the emulator. Preserve local bag and wishlist selections and test isolation between shoppers. Review public fields and agree on publication before enabling any live product reads.
+Review lesson 13 in [the workbook](STUDY.md). Next is Phase 8.5. Keep registration optional and test new account linking separately from an existing-account merge. Review public fields and agree on publication before enabling any live product reads.
 
 The storefront now uses bcee_hairluxe. Open `public/index.html` with Live Server. If an older copy exists at the repository root, leave it untouched. The new name in the tab confirms the right version is open.
 

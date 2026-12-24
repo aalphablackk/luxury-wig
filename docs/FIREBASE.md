@@ -1,5 +1,30 @@
 # Firebase Hosting, Firestore and service limits
 
+## Guest shopping
+
+The guest feature runs only in the local emulator preview. Use a consistent hostname and port. Run these commands in the project root after installing the tools described below.
+
+```bat
+npm ci --prefix tests/firestore --ignore-scripts
+node tests/firestore/prepare.js
+firebase emulators:start --only auth,firestore,hosting --project demo-bceehairluxe
+```
+
+The preparation command copies three pinned Firebase browser libraries into the ignored local folder `public/demo-sdk`. Repeat after a clean checkout. The normal storefront skips those downloads. Do not include this generated folder in a live release.
+
+1. Visit [the local catalogue](http://127.0.0.1:5000/catalogue.html?emulator=1). Save a style and add a selection to the bag. Wait for the saved notice.
+2. Reload or open [the homepage](http://127.0.0.1:5000/index.html?emulator=1) in the same browser profile. Check both counts. The emulator UI shows the anonymous account and its `users/{uid}/shopping/current` record.
+3. Open a separate private browser session. The new customer should start with empty lists. Private tabs in the same session can share an identity.
+4. With the page open, simulate offline mode, change a selection, reconnect and reload after the saved notice. An offline page reload is outside this demo. Clearing browser data loses access to anonymous selections. Restarting the emulators without an export resets demo data. Use a fresh browser profile for a fresh demo.
+
+For automated checks, stop the interactive emulators first. The optional browser check requires Python Playwright and Chromium. Set `CHROMIUM_PATH` only for an existing custom browser executable.
+
+```bat
+firebase emulators:exec --only auth,firestore,hosting --project demo-bceehairluxe "node tests/firestore/rules.test.js && python tests/firestore/guest_browser.py"
+```
+
+The rules allow direct owner reads and writes to one document with two lists capped at 100 entries each. They do not validate every nested value. The storefront rebuilds rows using known variant IDs and current local prices. These preferences must never authorise payments, inventory changes or admin access. Separate tabs share browser storage. Simultaneous edits use the last saved list. Cross-device merging is a later exercise.
+
 ## WhatsApp checkout demo
 
 Use the [admin page](../public/admin.html) to set the order destination. No customer login is needed. These steps use the demo project only. From the project root, use the same Node, Java and Firebase CLI setup as the Body Wave preview below.
@@ -66,7 +91,7 @@ npm ci --prefix tests/firestore --ignore-scripts
 firebase emulators:exec --only firestore --project demo-bceehairluxe "node tests/firestore/rules.test.js"
 ```
 
-The [test](../tests/firestore/rules.test.js) requires the demo project ID and the local emulator address. It uses Firebase's test SDK to simulate visitors and signed-in shoppers. Its packages live under `tests/firestore` and add nothing to the browser page. Look for five PASS lines and exit code 0. See [lesson 11](STUDY.md#11-who-can-change-the-price) to interpret the results.
+The [test](../tests/firestore/rules.test.js) requires the demo project ID and the local emulator address. It uses Firebase's test SDK to simulate visitors and signed-in shoppers. Its packages live under `tests/firestore` and add nothing to the browser page. Look for six PASS lines and exit code 0. See [lesson 11](STUDY.md#11-who-can-change-the-price) to interpret the results.
 
 **Before any release** · Review every field, including stock and nested variant data, because a permitted read returns the entire document. Keep supplier costs, private notes and customer data separate. Review the live rule version before replacing any policy. Use Hosting-only deployments for website changes. A bare `firebase deploy` now also targets rules. Publishing rules and marking sample data public are separate decisions.
 

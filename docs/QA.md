@@ -1,5 +1,9 @@
 # Preview verification record
 
+## 24 December 2026 · Guest shopping
+
+The local Chromium run imported a cart and wishlist, removed their browser copies, then restored both from Firestore under the original guest UID. A separate profile had a distinct UID and empty lists. An offline wishlist change survived reconnect and reload. Rules checks denied unauthenticated and cross-user reads, updates and deletes, collection listing, extra fields, wrong list types and oversized lists. The guest checkout test intercepted the WhatsApp destination without sending a message. See [setup and limitations](FIREBASE.md#guest-shopping).
+
 ## 24 December 2026 · Admin destination
 
 Local Chromium at 360px used separate admin and guest contexts with the Auth, Firestore and Hosting emulators. The owner saved one test number, opened a guest cart draft and saved a second number. Intercepted the outgoing WhatsApp navigation before contact. Its path contained the second number and its decoded message matched the preview. Disabling checkout prevented navigation from a product draft and preserved copying. Live delivery and a physical phone remain untested.

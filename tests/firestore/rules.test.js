@@ -78,6 +78,26 @@ async function checkSettings(environment, guest, shopper) {
   console.log("PASS only an active admin can set or disable the public WhatsApp number.");
 }
 
+async function checkGuestPrivacy(environment, visitor, shopper) {
+  const path = "users/shopper/shopping/current";
+  const other = environment.authenticatedContext("other").firestore();
+  const record = doc(shopper, path);
+  const sample = { bag: [{ id: "wave-black-16", quantity: 2 }], saved: ["bob-black-10"] };
+  await setDoc(record, sample);
+  assert.deepEqual((await getDocFromServer(record)).data(), sample);
+  for (const stranger of [visitor, other]) {
+    await assertFails(getDocFromServer(doc(stranger, path)));
+    await assertFails(setDoc(doc(stranger, path), { bag: [], saved: [] }));
+    await assertFails(deleteDoc(doc(stranger, path)));
+  }
+  await assertFails(getDocsFromServer(collection(shopper, "users/shopper/shopping")));
+  await assertFails(setDoc(record, { ...sample, admin: true }));
+  await assertFails(setDoc(record, { ...sample, saved: "wrong type" }));
+  await assertFails(setDoc(record, { ...sample, bag: Array(101).fill(sample.bag[0]) }));
+  await setDoc(record, { bag: [], saved: [] });
+  console.log("PASS private shopping lists, owner updates, record limits and cross-user denials.");
+}
+
 async function run() {
   const projectId = "demo-bceehairluxe";
   assert.equal(process.env.FIRESTORE_EMULATOR_HOST, "127.0.0.1:8080", "Local emulator required");
@@ -108,6 +128,7 @@ async function run() {
 
     await seedOtherRecords(environment);
     await checkSettings(environment, guest, shopper);
+    await checkGuestPrivacy(environment, guest, shopper);
     await seedWave(environment, { published: true });
     await checkAccess(guest, "Guest");
     await checkAccess(shopper, "Signed-in shopper");

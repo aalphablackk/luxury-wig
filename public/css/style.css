@@ -1685,3 +1685,9 @@ footer .logo {
   color: white;
   text-align: center;
 }
+#guestStatus {
+  padding: 8px 4vw;
+  text-align: center;
+  background: #f8eee9;
+  font-size: 0.9rem;
+}

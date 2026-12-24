@@ -394,3 +394,14 @@ Open [the exercise](FIREBASE.md#body-wave-preview) and [firestore-preview.js](..
 3. `map()` builds a new list. Only a fully validated list replaces `product.variants`. The homepage and catalogue can then use the same price helpers as before.
 
 **Try it.** The first variant has a new price and the last one has negative stock. Predict which price appears for the first variant, then run the invalid example. Explain why replacing one item at a time would give an inconsistent result.
+
+## 13 · How does the shop recognise a returning guest?
+
+Open [guest.js](../public/js/guest.js) and [bag.js](../public/js/bag.js). Follow one click on a heart.
+
+1. `guestSession()` waits for Firebase to restore a previous visitor. Only a visitor without a session needs a new anonymous user ID.
+2. `selectGuest()` uses this ID in the local storage keys. The first guest can keep selections made before the feature was introduced.
+3. `saveShop()` updates the screen and browser cache. `queueGuestSave()` saves a pending copy until Firestore confirms the write.
+4. `startGuest()` restores pending changes before accepting a server copy. The server rules compare the authenticated UID with the document path.
+
+**Try it.** A guest saves two wigs, loses connectivity and removes one. Why must the new list survive until the server confirms it? Why would clearing every browser record also remove the ability to recover an anonymous account?

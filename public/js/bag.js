@@ -1,5 +1,5 @@
-const bagKey = shopId + "-bag";
-const savedKey = shopId + "-saved";
+let bagKey = shopId + "-bag";
+let savedKey = shopId + "-saved";
 
 function readList(key) {
   try {
@@ -11,9 +11,9 @@ function readList(key) {
   return [];
 }
 
-function restoreBag() {
+function restoreBag(entries = readList(bagKey)) {
   const rows = [];
-  readList(bagKey).forEach((entry) => {
+  entries.forEach((entry) => {
     const oldFormat = typeof entry === "string";
     const id = oldFormat ? previousOptions[entry] : entry && entry.id;
     const quantity = oldFormat ? 1 : entry && entry.quantity;
@@ -26,9 +26,10 @@ function restoreBag() {
   return rows;
 }
 
-function restoreWishlist() {
+function restoreWishlist(entries = readList(savedKey)) {
   const keys = [];
-  readList(savedKey).forEach((key) => {
+  entries.forEach((key) => {
+    if (typeof key !== "string") return;
     const offer = offerFromKey(previousOptions[key] || key);
     if (offer && !keys.includes(offer.key)) keys.push(offer.key);
   });
@@ -57,14 +58,19 @@ function refreshCounts() {
   });
 }
 
-function saveShop() {
-  refreshCounts();
+function cacheShop() {
   try {
     localStorage.setItem(savedKey, JSON.stringify(saved));
     localStorage.setItem(bagKey, JSON.stringify(bag));
   } catch {
     // Keep the selections for this page visit.
   }
+}
+
+function saveShop() {
+  refreshCounts();
+  cacheShop();
+  if (typeof queueGuestSave === "function") queueGuestSave();
 }
 
 function saveLook(key) {

@@ -35,7 +35,7 @@ The image name defaults to the style ID. A colour can override it using `image`.
 
 ## Guest and shopper accounts
 
-Browsing requires no registration. In the planned release, Firebase gives a guest an anonymous user ID for their bag and wishlist.
+Browsing requires no registration. In the [emulator preview](FIREBASE.md#guest-shopping), Firebase gives a guest an anonymous user ID for their bag and wishlist. The following account upgrades are planned.
 
 | Situation | Expected behaviour |
 | --- | --- |
@@ -99,7 +99,7 @@ Version 1 has no website checkout or order database. Keep customer chats and any
 
 The [tested candidate](../firestore.rules) enables one direct read of `products/wave` when the stored `published` field is boolean true. The separate public settings document allows direct reads and active-admin writes. Users may read their own admin role. Collection queries and product writes remain denied. A private product stays private by default. This is a limited integration exercise. The public store still reads local sample data.
 
-Before the full catalogue, replace the fixed path with a publication policy for multiple products and test a query constrained to published products. Keep all private fields in separate documents. For the admin form, require a verified owner grant and validate the allowed fields, variant IDs, images, prices and stock. Test account revocation. Customers must never be able to assign roles. Grant access to specific shopper data paths only when the bag and wishlist schemas are ready.
+Before the full catalogue, replace the fixed path with a publication policy for multiple products and test a query constrained to published products. Keep all private fields in separate documents. For the admin form, require a verified owner grant and validate the allowed fields, variant IDs, images, prices and stock. Test account revocation. Customers must never be able to assign roles. The local guest rules permit a shopper to access only their own shopping document. Review nested data validation before production.
 
 See the [local checks](FIREBASE.md#firestore-access-exercise) and [Firestore field controls](https://firebase.google.com/docs/firestore/security/rules-fields).
 

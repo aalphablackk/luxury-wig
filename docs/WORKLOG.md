@@ -1,5 +1,9 @@
 # Worklog
 
+## 24 December 2026 · Private guest shopping
+
+Added emulator-only anonymous sessions and owner-scoped bag and wishlist storage. Migrated earlier selections on first use and queued offline edits. Added rules checks and a repeatable Chromium exercise. The live site remains unchanged. The roadmap now breaks the remaining Phase 8 work into separate lessons. Next is optional account linking.
+
 ## 24 December 2026 · WhatsApp checkout
 
 Added an owner sign-in and destination form, public recipient lookup at checkout, candidate access rules and local admin setup. Removed the old number from store.js. Verified a guest draft with a changed number and disabled checkout in Chromium using intercepted navigation. No messages sent. See [the exercise](FIREBASE.md#whatsapp-checkout-demo).

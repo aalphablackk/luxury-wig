@@ -7,7 +7,16 @@ service cloud.firestore {
       allow get: if resource.data.get('published', false) == true;
     }
 
-    // Only the public order destination belongs here. Role grants are server-managed.
+    // These lists are private shopping preferences, never trusted prices or orders.
+    match /users/{uid}/shopping/current {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['bag', 'saved'])
+        && request.resource.data.bag is list && request.resource.data.bag.size() <= 100
+        && request.resource.data.saved is list && request.resource.data.saved.size() <= 100;
+    }
+
+    // Role grants are server-managed.
     match /admins/{uid} {
       allow get: if request.auth != null && request.auth.uid == uid;
     }
