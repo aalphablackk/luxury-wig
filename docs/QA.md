@@ -1,5 +1,11 @@
 # Preview verification record
 
+## 25 December 2026 · Two dashboard logins and optional accounts
+
+The local Auth and Firestore emulators accepted separate owner and administrator logins. Chromium verified a delegated destination change, guest checkout, duplicate setup rejection and revocation. Rules tests checked view-only access, delegation, forbidden self-promotion and suspension.
+
+The [optional browser test](../tests/firestore/accounts_browser.py) runs inside a clean emulator session with the same dependencies as the guest browser test. It checks email upgrades, sign-out, reset request, a second browser profile, a merge and replay of the same import. A simulated Google credential and cancellation exercised linking. The external Google script could not load in the test environment. Real provider sign-in and email delivery have not been verified.
+
 ## 24 December 2026 · Single-owner access
 
 Chromium and the local Firebase emulators verified owner sign-in, duplicate setup rejection, a blocked save after suspension and rejection of another login. Firestore tests also checked that a second password account, a legacy admin entry, anonymous credentials and direct role writes cannot claim ownership. After a simulated trusted transfer, only the successor could save. Guest recovery, checkout, Hosting and product preview checks passed. No WhatsApp message was sent.

@@ -405,3 +405,11 @@ Open [guest.js](../public/js/guest.js) and [bag.js](../public/js/bag.js). Follow
 4. `startGuest()` restores pending changes before accepting a server copy. The server rules compare the authenticated UID with the document path.
 
 **Try it.** A guest saves two wigs, loses connectivity and removes one. Why must the new list survive until the server confirms it? Why would clearing every browser record also remove the ability to recover an anonymous account?
+
+## 14 · How does an account keep the guest bag?
+
+Start with [accounts.js](../public/js/accounts.js). Creating a new account links a credential to the guest UID. Signing into an existing account changes the UID. Before switching, the page keeps the guest selections. After authentication, it stores a pending import for that account and reloads.
+
+A Firestore transaction reads the saved bag, combines quantities by variant and saves a receipt under the destination UID. The receipt identifies the original guest. If a request succeeded but the browser missed the response, the retry sees that receipt and skips the addition. Sold-out rows need review before checkout.
+
+**Try it.** Put one Sleek Bob in the guest bag, create an email account and repeat the selection in a separate browser profile. Sign into that existing account and check the combined quantity. Refresh twice. Explain why the quantity stays at two. A customer login does not grant access to the dashboard.

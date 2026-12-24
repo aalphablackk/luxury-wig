@@ -1,5 +1,9 @@
 # bcee_hairluxe project handoff
 
+**25 December 2026 · Two dashboard accounts and optional customer accounts**
+
+Start with [the admin test](ADMIN-TEST.md). Both dashboard roles use email and password. The second role needs explicit permission to edit the number. Optional customer accounts are a separate feature in the local shop. The real Google popup and email delivery need verification. No live deployment or real account creation.
+
 **24 December 2026 · Single-owner access**
 
 The [owner setup guide](FIREBASE.md#single-owner-setup) covers creating, suspending and transferring the store owner. Local setup refuses a second grant. The production owner has not been provisioned. Additional staff roles are deferred. Phase 8.5 remains the next customer feature.
@@ -44,7 +48,7 @@ Work on `feature/firebase-integration`, based on `preview/luxury-portrait-rail` 
 
 ## Resume here
 
-Review lesson 13 in [the workbook](STUDY.md). Next is Phase 8.5. Keep registration optional and test new account linking separately from an existing-account merge. Review public fields and agree on publication before enabling any live product reads.
+Review lesson 14 in [the workbook](STUDY.md). Verify the Google popup on a connected development machine. Continue Phase 8.6 with owner-managed business details and social profiles. Review public fields and agree on publication before enabling any live product reads.
 
 The storefront now uses bcee_hairluxe. Open `public/index.html` with Live Server. If an older copy exists at the repository root, leave it untouched. The new name in the tab confirms the right version is open.
 

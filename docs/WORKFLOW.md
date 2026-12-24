@@ -35,7 +35,7 @@ The image name defaults to the style ID. A colour can override it using `image`.
 
 ## Guest and shopper accounts
 
-Browsing requires no registration. In the [emulator preview](FIREBASE.md#guest-shopping), Firebase gives a guest an anonymous user ID for their bag and wishlist. The following account upgrades are planned.
+Browsing requires no registration. In the [emulator preview](FIREBASE.md#guest-shopping), Firebase gives a guest an anonymous user ID for their bag and wishlist. The local preview offers optional registration and sign-in.
 
 | Situation | Expected behaviour |
 | --- | --- |
@@ -45,11 +45,11 @@ Browsing requires no registration. In the [emulator preview](FIREBASE.md#guest-s
 
 The bag stores a variant ID and quantity per row. A wishlist can save a look before the shopper chooses a length. Each card saves its matching option IDs together. Saving an exact option replaces a broader bookmark containing it. Other saved colours and lengths remain separate. On reload, retrieve current prices and stock. Show changes or unavailable items before the shopper proceeds. The preview maps earlier style IDs to their original choices. An old `wave` becomes `wave-black-20` and stays visible as sold out. Reduce or remove unavailable rows before previewing a bag. Unknown IDs are skipped.
 
-See [Firebase account linking](https://firebase.google.com/docs/auth/web/account-linking). The project still needs a tested merge and recovery strategy.
+See [Firebase account linking](https://firebase.google.com/docs/auth/web/account-linking). The emulator tests cover merging, replay protection and a reset request. Live provider and email checks remain open.
 
 ## Admin and photography
 
-**Single owner** · A trusted project administrator provisions [one owner](FIREBASE.md#single-owner-setup). Only an active owner signed in with the matching email/password account can manage the WhatsApp number. Product editing and photography below are planned.
+**Dashboard access** · A trusted project administrator assigns [one owner and an optional second administrator](ADMIN-TEST.md). The second administrator can edit the destination only when explicitly permitted. Product editing and photography below are planned.
 
 The admin uploads photos in the Cloudinary dashboard first. The website's **Choose photo** control opens the [Media Library widget](https://cloudinary.com/documentation/media_library_widget) to select an existing asset. Cloudinary may require its own sign-in. The storefront needs no public upload preset for this flow.
 
@@ -97,7 +97,7 @@ Version 1 has no website checkout or order database. Keep customer chats and any
 
 ## Firestore rules for review
 
-The [tested candidate](../firestore.rules) enables one direct read of `products/wave` when the stored `published` field is boolean true. The separate public settings document allows direct reads and owner-only writes. Only the active owner may read the owner grant. Collection queries and product writes remain denied. A private product stays private by default. This is a limited integration exercise. The public store still reads local sample data.
+The [tested candidate](../firestore.rules) enables one direct read of `products/wave` when the stored `published` field is boolean true. The separate public settings document allows direct reads and writes by the owner or a delegated administrator. Each account can read only its own active grant. Collection queries and product writes remain denied. A private product stays private by default. This is a limited integration exercise. The public store still reads local sample data.
 
 Before the full catalogue, replace the fixed path with a publication policy for multiple products and test a query constrained to published products. Keep all private fields in separate documents. For the admin form, require a verified owner grant and validate the allowed fields, variant IDs, images, prices and stock. Test account revocation. Customers must never be able to assign roles. The local guest rules permit a shopper to access only their own shopping document. Review nested data validation before production.
 

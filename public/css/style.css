@@ -1691,3 +1691,29 @@ footer .logo {
   background: #f8eee9;
   font-size: 0.9rem;
 }
+
+#accountBar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  background: #f8eee9;
+}
+#account {
+  margin: 8px 12px;
+  color: var(--wine);
+}
+#accountForm, #accountForm label {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+#accountForm input {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid #bba9a9;
+  border-radius: 4px;
+}
+#accountForm .link { justify-self: start; }

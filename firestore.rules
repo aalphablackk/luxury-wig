@@ -16,21 +16,30 @@ service cloud.firestore {
         && request.resource.data.saved is list && request.resource.data.saved.size() <= 100;
     }
 
-    // A trusted project administrator manages this single record outside the shop.
-    function isOwner() {
-      let owner = get(/databases/$(database)/documents/access/owner).data;
-      return request.auth != null && request.auth.uid == owner.uid
-        && request.auth.token.firebase.sign_in_provider == 'password'
-        && owner.active == true;
+    // A merge receipt prevents a retry from adding the same guest bag twice.
+    match /users/{uid}/imports/{guestId} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.resource.data.keys().hasOnly(['done'])
+        && request.resource.data.done == true;
     }
 
-    match /access/owner {
-      allow get: if isOwner();
+    // Only a trusted project administrator can assign these two seats.
+    function assigned(seat) {
+      let path = /databases/$(database)/documents/access/$(seat);
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'password'
+        && exists(path) && get(path).data.uid == request.auth.uid && get(path).data.active == true;
+    }
+
+    match /access/{seat} {
+      allow get: if seat in ['owner', 'admin'] && assigned(seat);
     }
 
     match /settings/store {
       allow get: if true;
-      allow create, update: if isOwner()
+      allow create, update: if (assigned('owner') || (assigned('admin')
+        && get(/databases/$(database)/documents/access/admin).data.canManageCheckout == true))
         && request.resource.data.keys().hasOnly(['whatsapp'])
         && request.resource.data.whatsapp is string
         && request.resource.data.whatsapp.matches('^([1-9][0-9]{7,14})?$');

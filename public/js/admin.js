@@ -10,7 +10,7 @@ if (connection) {
   login.hidden = false;
   if (connection.project === "demo-bceehairluxe") {
     document.getElementById("shopLink").href = "index.html?emulator=1";
-    notice.textContent = "Local demo only. Use the local owner account.";
+    notice.textContent = "Local demo only. Use your local owner or admin account.";
   }
 } else {
   notice.textContent = "Store settings are offline. Sign-in is disabled.";
@@ -34,6 +34,32 @@ function signOut() {
 }
 document.getElementById("logout").onclick = signOut;
 
+// The form reflects the grant. Firestore enforces the permission on every save.
+async function dashboardAccess(user) {
+  for (const seat of ["owner", "admin"]) {
+    const url = settingsUrl().replace("/settings/store", "/access/" + seat);
+    const response = await fetch(url, {
+      headers: { Authorization: "Bearer " + user.idToken }, cache: "no-store",
+      signal: AbortSignal.timeout(6000), redirect: "error",
+    });
+    if (!response.ok) continue;
+    const fields = (await response.json()).fields;
+    if (fields?.uid?.stringValue === user.localId && fields.active?.booleanValue === true) {
+      return { seat, canEdit: seat === "owner" || fields.canManageCheckout?.booleanValue === true };
+    }
+  }
+}
+
+function showPermissions(access) {
+  const role = access.seat === "owner" ? "Owner" : "Administrator";
+  document.getElementById("seat").textContent = role + (access.canEdit ? " · Can manage checkout" : " · View only");
+  numberInput.readOnly = !access.canEdit;
+  settings.querySelector(".primary").hidden = !access.canEdit;
+  disable.hidden = !access.canEdit;
+  document.getElementById("hint").hidden = !access.canEdit;
+  document.getElementById("destination").hidden = !access.canEdit;
+}
+
 login.onsubmit = async function (event) {
   event.preventDefault();
   const button = login.querySelector("button");
@@ -50,16 +76,9 @@ login.onsubmit = async function (event) {
     });
     if (!response.ok) throw new Error();
     const user = await response.json();
-    const roleUrl = settingsUrl().replace("/settings/store", "/access/owner");
-    const role = await fetch(roleUrl, {
-      headers: { Authorization: "Bearer " + user.idToken }, cache: "no-store",
-      signal: AbortSignal.timeout(6000), redirect: "error",
-    });
-    if (!role.ok) throw new Error();
-    const owner = (await role.json()).fields;
-    if (owner?.uid?.stringValue !== user.localId || owner.active?.booleanValue !== true) {
-      throw new Error();
-    }
+    const access = await dashboardAccess(user);
+    if (!access) throw new Error();
+    showPermissions(access);
     const current = await readRecipient();
     token = user.idToken;
     numberInput.value = current ? "+" + current : "";
@@ -68,7 +87,7 @@ login.onsubmit = async function (event) {
     login.hidden = true;
     settings.hidden = false;
   } catch {
-    notice.textContent = "Could not verify owner access. Check your account and connection.";
+    notice.textContent = "Could not verify dashboard access. Check your account and connection.";
   } finally {
     login.reset();
     button.disabled = false;
@@ -106,6 +125,6 @@ async function saveRecipient(number) {
 settings.onsubmit = function (event) {
   event.preventDefault();
   const number = orderNumber(numberInput.value);
-  if (number) saveRecipient(number);
+  if (number && !numberInput.readOnly) saveRecipient(number);
 };
 disable.onclick = () => saveRecipient("");

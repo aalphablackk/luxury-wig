@@ -1,5 +1,9 @@
 # Firebase Hosting, Firestore and service limits
 
+## Two dashboard accounts
+
+Follow [the manual setup and tests](ADMIN-TEST.md) for one owner and an optional second administrator. A separate permission controls whether the second person can change the order destination. The owner record continues to work without a migration.
+
 ## Single-owner setup
 
 Use [the emulator exercise](#whatsapp-checkout-demo) for development. The steps below are for an authorised production handover. No live account or grant has been created.
@@ -14,7 +18,7 @@ The storefront cannot create, edit or delete the owner record. Earlier `admins/{
 
 ## Guest shopping
 
-The guest feature runs only in the local emulator preview. Use a consistent hostname and port. Run these commands in the project root after installing the tools described below.
+Customer accounts and the guest feature run only in the local emulator preview. Use a consistent hostname and port. Run these commands in the project root after installing the tools described below.
 
 ```bat
 npm ci --prefix tests/firestore --ignore-scripts
@@ -58,7 +62,7 @@ node tests/firestore/admin-demo.js
 4. **Checkout on WhatsApp** checks the latest number in `settings/store` and opens the draft. Only tap Send if you intend to contact the shop. To test without leaving the page, first use **Disable checkout** in the dashboard. The shopper can still copy the draft.
 5. Sign out when finished. Credentials stay out of browser storage. Reloading the admin page requires a fresh sign-in.
 
-Only the public WhatsApp number belongs in this settings record. Only the designated active owner can read the owner record. The rules check ownership again on every save. Never place the demo provisioning script or role grants in the public directory.
+Only the public WhatsApp number belongs in this settings record. Only the designated active owner can read the owner record. The rules recheck the active role and checkout permission on every save. Never place the demo provisioning script or role grants in the public directory.
 
 **Live setup remains disabled.** Before release, review the rules, enable email/password authentication, follow the [single-owner setup](#single-owner-setup) and configure the intended Firebase web project in `liveSettings` in [settings.js](../public/js/settings.js). No service credentials belong there. Verify the public number on a phone before taking orders. Once connected, number changes require only a dashboard save.
 
@@ -103,7 +107,7 @@ npm ci --prefix tests/firestore --ignore-scripts
 firebase emulators:exec --only firestore --project demo-bceehairluxe "node tests/firestore/rules.test.js"
 ```
 
-The [test](../tests/firestore/rules.test.js) requires the demo project ID and the local emulator address. It uses Firebase's test SDK to simulate visitors and signed-in shoppers. Its packages live under `tests/firestore` and add nothing to the browser page. Look for six PASS lines and exit code 0. See [lesson 11](STUDY.md#11-who-can-change-the-price) to interpret the results.
+The [test](../tests/firestore/rules.test.js) requires the demo project ID and the local emulator address. It uses Firebase's test SDK to simulate visitors and signed-in shoppers. Its packages live under `tests/firestore` and add nothing to the browser page. Look for seven PASS lines and exit code 0. See [lesson 11](STUDY.md#11-who-can-change-the-price) to interpret the results.
 
 **Before any release** · Review every field, including stock and nested variant data, because a permitted read returns the entire document. Keep supplier costs, private notes and customer data separate. Review the live rule version before replacing any policy. Use Hosting-only deployments for website changes. A bare `firebase deploy` now also targets rules. Publishing rules and marking sample data public are separate decisions.
 

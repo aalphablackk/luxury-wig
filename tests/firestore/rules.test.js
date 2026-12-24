@@ -97,6 +97,35 @@ async function checkSettings(environment, guest, shopper) {
   console.log("PASS single owner, blocked self-promotion, revocation and ownership transfer.");
 }
 
+async function checkSecondAdmin(environment) {
+  const credentials = { firebase: { sign_in_provider: "password" } };
+  const admin = environment.authenticatedContext("assistant", credentials).firestore();
+  const path = "access/admin";
+  const grant = doc(admin, path);
+  const settings = doc(admin, "settings/store");
+  const original = { uid: "assistant", active: true, canManageCheckout: false };
+  const number = { whatsapp: "12025550123" };
+  await assertFails(setDoc(grant, original));
+  await environment.withSecurityRulesDisabled(async (context) => {
+    await setDoc(doc(context.firestore(), path), original);
+  });
+  assert.deepEqual((await getDocFromServer(grant)).data(), original);
+  await assertFails(updateDoc(grant, { canManageCheckout: true }));
+  await assertFails(setDoc(settings, number));
+  await environment.withSecurityRulesDisabled(async (context) => {
+    await updateDoc(doc(context.firestore(), path), { canManageCheckout: true });
+  });
+  await setDoc(settings, number);
+  await assertFails(getDocFromServer(doc(admin, "access/owner")));
+  await assertFails(setDoc(doc(admin, "access/owner"), original));
+  await environment.withSecurityRulesDisabled(async (context) => {
+    await updateDoc(doc(context.firestore(), path), { active: false });
+  });
+  await assertFails(setDoc(settings, number));
+  await assertFails(getDocFromServer(grant));
+  console.log("PASS second admin view-only, delegated checkout, no self-promotion and suspension.");
+}
+
 async function checkGuestPrivacy(environment, visitor, shopper) {
   const path = "users/shopper/shopping/current";
   const other = environment.authenticatedContext("other").firestore();
@@ -147,6 +176,7 @@ async function run() {
 
     await seedOtherRecords(environment);
     await checkSettings(environment, guest, shopper);
+    await checkSecondAdmin(environment);
     await checkGuestPrivacy(environment, guest, shopper);
     await seedWave(environment, { published: true });
     await checkAccess(guest, "Guest");

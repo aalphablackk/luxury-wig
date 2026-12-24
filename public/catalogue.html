@@ -18,12 +18,16 @@
     <script src="js/order.js" defer></script>
     <script src="js/details.js" defer></script>
     <script src="js/reveal.js" defer></script>
+    <script src="js/accounts.js" defer></script>
     <script src="js/guest.js" defer></script>
     <script src="js/firestore-preview.js" defer></script>
     <script src="js/catalogue.js" defer></script>
   </head>
   <body id="home">
-    <p id="guestStatus" role="status" hidden></p>
+    <div id="accountBar">
+      <p id="guestStatus" role="status" hidden></p>
+      <button class="link" id="account" hidden>My account</button>
+    </div>
     <p id="previewStatus" role="status" hidden></p>
     <!-- Shared outline icons. Each button also has a text label for screen readers. -->
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">

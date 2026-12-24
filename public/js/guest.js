@@ -23,7 +23,7 @@ function loadLibrary(part) {
 async function guestSession() {
   for (const part of ["app", "auth", "firestore"]) await loadLibrary(part);
   const app = firebase.initializeApp({
-    projectId: "demo-bceehairluxe", apiKey: "demo-key",
+    projectId: "demo-bceehairluxe", apiKey: "demo-key", authDomain: "demo-bceehairluxe.firebaseapp.com",
   }, shopId + "-demo");
   const auth = app.auth();
   auth.useEmulator("http://127.0.0.1:9099", { disableWarnings: true });
@@ -104,8 +104,18 @@ async function startGuest() {
     selectGuest(uid);
     guestRecord = database.doc("users/" + uid + "/shopping/current");
     auth.onAuthStateChanged((user) => {
-      if (user?.uid !== uid) window.location.reload();
+      if (!changingAccount && user?.uid !== uid) window.location.reload();
     });
+    setupAccount(auth);
+    if (!auth.currentUser.isAnonymous && localStorage.getItem(importKey(uid))) {
+      try {
+        await withDeadline(importGuest(database, uid));
+      } catch {
+        guestRecord = null;
+        guestNotice("Your guest items are waiting. Reconnect and reload to finish combining them.");
+        return;
+      }
+    }
     window.addEventListener("online", flushGuest);
     window.addEventListener("offline", () => guestNotice("Offline. Changes stay on this device."));
     if (localStorage.getItem(guestPendingKey)) {
@@ -128,7 +138,7 @@ async function startGuest() {
     saved = restoreWishlist(data.saved);
     cacheShop();
     refreshCounts();
-    guestNotice("Guest bag and wishlist restored.");
+    guestNotice(auth.currentUser.isAnonymous ? "Guest bag and wishlist restored." : "Account bag and wishlist restored.");
   } catch {
     guestNotice("Guest sync unavailable. You can still shop on this device.");
   }

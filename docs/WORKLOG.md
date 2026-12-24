@@ -1,5 +1,9 @@
 # Worklog
 
+## 25 December 2026 · Dashboard access and Phase 8.5
+
+Added a second manually assigned administrator with optional checkout permission, an [admin test guide](ADMIN-TEST.md), and optional customer account controls. Merging writes a receipt with the combined lists to avoid duplicate quantities on retry. Real Google popup testing remains open. Production is unchanged.
+
 ## 24 December 2026 · Owner setup
 
 Replaced broad active-admin access with a single `access/owner` record. Updated the local setup helper, dashboard login and rules tests. Protected saves recheck the owner UID, active flag and password sign-in method. A denied save signs the owner out. No production provisioning or deployment.
