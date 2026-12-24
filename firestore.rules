@@ -7,6 +7,20 @@ service cloud.firestore {
       allow get: if resource.data.get('published', false) == true;
     }
 
-    // No other access is granted. Website clients cannot list or write documents.
+    // Only the public order destination belongs here. Role grants are server-managed.
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /settings/store {
+      allow get: if true;
+      allow create, update: if request.auth != null
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true
+        && request.resource.data.keys().hasOnly(['whatsapp'])
+        && request.resource.data.whatsapp is string
+        && request.resource.data.whatsapp.matches('^([1-9][0-9]{7,14})?$');
+    }
+
+    // No listing, role changes or other client writes.
   }
 }

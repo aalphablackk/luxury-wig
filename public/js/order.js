@@ -61,13 +61,13 @@ function previewOrder(rows) {
       <input type="checkbox" id="includeLinks"> Include photo links in the message
     </label>
     <p class="note" id="linkHint" role="status" hidden></p>
-    <button class="primary" id="copy">Copy message</button>
+    <button class="primary" id="whatsapp" hidden>Checkout on WhatsApp</button>
+    <button class="secondary" id="copy">Copy message</button>
     <button class="secondary" id="share" hidden>Share with photos</button>
-    <a class="secondary" id="whatsapp" hidden>Open WhatsApp</a>
     <p class="note" role="status" id="orderNote"></p>
     <button class="link" id="returnToShop">Back to ${fromBag ? "bag" : "selection"}</button>`);
 
-  const businessNumber = orderNumber(store.whatsapp);
+  const checkout = byId("whatsapp");
   const toggle = byId("includeLinks");
   const hint = byId("linkHint");
   const host = window.location.hostname;
@@ -86,9 +86,6 @@ function previewOrder(rows) {
     if (local) hint.hidden = !toggle.checked;
     byId("message").value = text;
     byId("copy").textContent = "Copy message";
-    if (businessNumber) {
-      byId("whatsapp").href = "https://wa.me/" + businessNumber + "?text=" + encodeURIComponent(text);
-    }
   }
 
   toggle.onchange = updateMessage;
@@ -102,9 +99,36 @@ function previewOrder(rows) {
     updateDetails();
   };
 
-  byId("whatsapp").hidden = !businessNumber;
-  const status = businessNumber ? "" : "Preview only. No shop number is connected. ";
-  byId("orderNote").textContent = status + "Copy message copies text only. You can attach saved photos in chat.";
+  checkout.hidden = !connection;
+  const note = byId("orderNote");
+  note.textContent = connection
+    ? "WhatsApp will open with your draft. Review it there and tap Send."
+    : "Preview only. You can copy the draft or save the photos.";
+  checkout.onclick = async function () {
+    checkout.disabled = true;
+    note.textContent = "Checking the shop’s WhatsApp number…";
+    try {
+      const number = await readRecipient();
+      // A shopper may close the drawer or start a different order during the read.
+      if (!drawer.open || byId("whatsapp") !== checkout) return;
+      const latest = buildOrder(rows);
+      if ((fromBag && rows !== bag) || !latest || latest.withLinks !== order.withLinks) {
+        note.textContent = "Your order changed. Reopen the bag to review it.";
+        return;
+      }
+      const link = orderLink(number, toggle.checked ? latest.withLinks : latest.message);
+      if (!link) {
+        note.textContent = "WhatsApp orders are unavailable. You can still copy your draft.";
+        return;
+      }
+      note.textContent = "Opening WhatsApp…";
+      window.location.assign(link);
+    } catch {
+      note.textContent = "Could not verify the shop number. Retry or copy your draft.";
+    } finally {
+      checkout.disabled = false;
+    }
+  };
   preparePhotoShare(order);
 }
 

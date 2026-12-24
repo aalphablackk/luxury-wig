@@ -49,7 +49,7 @@ See [Firebase account linking](https://firebase.google.com/docs/auth/web/account
 
 ## Admin and photography
 
-**Planned owner workflow** · An administrator signs in through Firebase. The owner grants access through a protected `admins/{uid}` record using the account's Firebase user ID. Test that removing this record revokes future admin writes. The current candidate grants no website admin access.
+**Planned owner workflow** · An administrator signs in through Firebase. The owner grants access through a protected `admins/{uid}` record using the account's Firebase user ID. Test that removing this record revokes future admin writes. The local candidate allows active admins to manage the checkout number only.
 
 The admin uploads photos in the Cloudinary dashboard first. The website's **Choose photo** control opens the [Media Library widget](https://cloudinary.com/documentation/media_library_widget) to select an existing asset. Cloudinary may require its own sign-in. The storefront needs no public upload preset for this flow.
 
@@ -82,7 +82,7 @@ After a successful save, a second device should see the product from Firestore a
 ## WhatsApp ordering
 
 1. The shopper chooses an available variant and a valid quantity. Both **Add to bag** and **Preview WhatsApp order** stay disabled for unavailable or incomplete choices. The bag also checks units already added.
-2. The shopper previews one selection or the whole bag. Each line has the style, colour, length, quantity, unit price and line total. Photo links are optional and appear once per distinct photo at the end. The preview shows a thumbnail per row and a subtotal before delivery. Opening it sends nothing and reserves no stock.
+2. The shopper previews one selection or the whole bag. Each line has the style, colour, length, quantity, unit price and line total. Photo links are optional and appear once per distinct photo at the end. The preview shows a thumbnail per row and a subtotal before delivery. Opening it sends nothing and reserves no stock. Checkout checks the latest admin-saved number, then opens WhatsApp for the shopper to send the message.
 3. The business checks the current price and stock independently of the editable message. It confirms the delivery area, fee and total before requesting payment. An unsupported destination needs a separate response.
 4. The shopper pays by an agreed method. The business checks its account for receipt of funds before dispatch. A screenshot alone is insufficient.
 5. The business dispatches the order and the admin updates the stock. Returns and refunds follow the written policy in chat.
@@ -97,7 +97,7 @@ Version 1 has no website checkout or order database. Keep customer chats and any
 
 ## Firestore rules for review
 
-The [tested candidate](../firestore.rules) enables one direct read of `products/wave` when the stored `published` field is boolean true. There are no client writes, queries or account permissions. A private product stays private by default. This is a limited integration exercise. The public store still reads local sample data.
+The [tested candidate](../firestore.rules) enables one direct read of `products/wave` when the stored `published` field is boolean true. The separate public settings document allows direct reads and active-admin writes. Users may read their own admin role. Collection queries and product writes remain denied. A private product stays private by default. This is a limited integration exercise. The public store still reads local sample data.
 
 Before the full catalogue, replace the fixed path with a publication policy for multiple products and test a query constrained to published products. Keep all private fields in separate documents. For the admin form, require a verified owner grant and validate the allowed fields, variant IDs, images, prices and stock. Test account revocation. Customers must never be able to assign roles. Grant access to specific shopper data paths only when the bag and wishlist schemas are ready.
 

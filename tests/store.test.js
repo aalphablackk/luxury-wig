@@ -56,7 +56,7 @@ function checkShop() {
   assert.equal(shopName({name:"  "}), "Shop");
 
   Object.assign(store, {
-    name: "Ada & Co", whatsapp: "+12025550123",
+    name: "Ada & Co",
     instagram: "https://www.instagram.com/example/", facebook: "http://facebook.com/example",
   });
   renderBrand(store);
@@ -88,10 +88,10 @@ function checkShop() {
   buttons[0].onclick();
   assert.equal(byId("add").disabled, false);
   byId("orderPreview").onclick();
-  assert.ok(byId("whatsapp").href.startsWith("https://wa.me/12025550123?"));
+  assert.ok(orderLink("+12025550123", byId("message").value).startsWith("https://wa.me/12025550123?"));
   assert.ok(byId("message").value.includes("Blue · EU 40"));
   assert.ok(byId("message").value.includes("Hello Ada & Co,"));
-  store.whatsapp = "";
+  assert.equal(orderLink("", "draft"), "");
   previewOrder([{id:"blue-40", quantity:1}]);
   assert.equal(byId("whatsapp").hidden, true);
   addToBag("blue-40");

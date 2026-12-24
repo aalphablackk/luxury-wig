@@ -1,5 +1,30 @@
 # Firebase Hosting, Firestore and service limits
 
+## WhatsApp checkout demo
+
+Use the [admin page](../public/admin.html) to set the order destination. No customer login is needed. These steps use the demo project only. From the project root, use the same Node, Java and Firebase CLI setup as the Body Wave preview below.
+
+```bat
+npm ci --prefix tests/firestore --ignore-scripts
+firebase emulators:start --only auth,firestore,hosting --project demo-bceehairluxe
+```
+
+Keep that terminal open. In a second terminal run the following command once per fresh emulator session.
+
+```bat
+node tests/firestore/admin-demo.js
+```
+
+1. Open [Admin → Store settings](http://127.0.0.1:5000/admin.html?emulator=1). Sign in using the temporary details printed in your terminal. Use demo credentials only. The script creates a local account and an active role in the emulators.
+2. Enter the business number with its country code. Confirm the destination displayed before saving. The format check cannot verify ownership or WhatsApp registration.
+3. In another browser profile, visit the [catalogue](http://127.0.0.1:5000/catalogue.html?emulator=1). Choose an available item, add it to the bag and preview the order. The local product sample still works if the Body Wave document has not been seeded.
+4. **Checkout on WhatsApp** checks the latest number in `settings/store` and opens the draft. Only tap Send if you intend to contact the shop. To test without leaving the page, first use **Disable checkout** in the dashboard. The shopper can still copy the draft.
+5. Sign out when finished. Credentials stay out of browser storage. Reloading the admin page requires a fresh sign-in.
+
+Only the public WhatsApp number belongs in this settings record. A signed-in user may read their own role. The rules check the active admin role again on every save. Never place the demo provisioning script or role grants in the public directory.
+
+**Live setup remains disabled.** Before release, review the rules, enable email/password authentication, provision the verified owner's `admins/{uid}` record through a trusted admin environment and configure the intended Firebase web project in `liveSettings` in [settings.js](../public/js/settings.js). No service credentials belong there. Verify the public number on a phone before taking orders. Once connected, number changes require only a dashboard save.
+
 ## Body Wave preview
 
 Phase 8.3 works locally. The normal storefront still reads the sample catalogue. No login, API key, live rule change or hosted deployment is needed. Use Node, Java and the Firebase CLI versions listed below.
@@ -31,7 +56,7 @@ firebase emulators:exec --only firestore,hosting --project demo-bceehairluxe "no
 
 ## Firestore access exercise
 
-**Phase 8.3 · 23 December 2026** · The live Rules tab showed a deny-all policy for web and mobile clients. The [candidate policy](../firestore.rules) is local to this branch. The only read it allows is a direct request for `products/wave` when `published` is the boolean `true`. The live sample has no such field. The test adds it only to a copy in the emulator.
+**Phase 8.3 · 23 December 2026** · The live Rules tab showed a deny-all policy for web and mobile clients. The [candidate policy](../firestore.rules) is local to this branch. The only product read it allows is a direct request for `products/wave` when `published` is the boolean `true`. The live sample has no such field. The test adds it only to a copy in the emulator.
 
 Run these commands from the project root in Windows Command Prompt. The emulator worked with Firebase CLI 16.0.1, Node.js 24 and Java 25. That CLI rejected Java 21. The first run may download the emulator. Leave port 8080 free.
 
@@ -41,7 +66,7 @@ npm ci --prefix tests/firestore --ignore-scripts
 firebase emulators:exec --only firestore --project demo-bceehairluxe "node tests/firestore/rules.test.js"
 ```
 
-The [test](../tests/firestore/rules.test.js) requires the demo project ID and the local emulator address. It uses Firebase's test SDK to simulate visitors and signed-in shoppers. Its packages live under `tests/firestore` and add nothing to the browser page. Look for four PASS lines and exit code 0. See [lesson 11](STUDY.md#11-who-can-change-the-price) to interpret the results.
+The [test](../tests/firestore/rules.test.js) requires the demo project ID and the local emulator address. It uses Firebase's test SDK to simulate visitors and signed-in shoppers. Its packages live under `tests/firestore` and add nothing to the browser page. Look for five PASS lines and exit code 0. See [lesson 11](STUDY.md#11-who-can-change-the-price) to interpret the results.
 
 **Before any release** · Review every field, including stock and nested variant data, because a permitted read returns the entire document. Keep supplier costs, private notes and customer data separate. Review the live rule version before replacing any policy. Use Hosting-only deployments for website changes. A bare `firebase deploy` now also targets rules. Publishing rules and marking sample data public are separate decisions.
 

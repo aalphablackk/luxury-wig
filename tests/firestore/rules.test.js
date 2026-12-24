@@ -52,7 +52,30 @@ async function checkAccess(database, role) {
   await assertFails(setDoc(doc(database, "users/other"), { bag: [] }));
   await assertFails(setDoc(doc(database, "users/shopper"), { admin: true }));
   await assertFails(setDoc(doc(database, "products/wave/private/cost"), { cost: 1 }));
-  console.log("PASS", role, "can read the published sample only. Writes denied.");
+  console.log("PASS", role, "can read the published product. Product writes denied.");
+}
+
+async function checkSettings(environment, guest, shopper) {
+  const owner = environment.authenticatedContext("owner").firestore();
+  const path = "settings/store";
+  const settings = doc(owner, path);
+  const original = { whatsapp: "12025550123" };
+  await setDoc(settings, original);
+  assert.deepEqual((await getDocFromServer(doc(guest, path))).data(), original);
+  for (const visitor of [guest, shopper]) {
+    await assertFails(setDoc(doc(visitor, path), { whatsapp: "12025550124" }));
+    await assertFails(getDocsFromServer(collection(visitor, "settings")));
+  }
+  await assertFails(setDoc(settings, { ...original, password: "private" }));
+  await assertFails(updateDoc(settings, { whatsapp: "123?text=x" }));
+  await assertFails(updateDoc(settings, { whatsapp: "08012345678" }));
+  await assertFails(deleteDoc(settings));
+  await updateDoc(settings, { whatsapp: "" });
+  await environment.withSecurityRulesDisabled(async (context) => {
+    await updateDoc(doc(context.firestore(), "admins/owner"), { active: false });
+  });
+  await assertFails(setDoc(settings, original));
+  console.log("PASS only an active admin can set or disable the public WhatsApp number.");
 }
 
 async function run() {
@@ -84,6 +107,7 @@ async function run() {
     console.log("PASS missing, false and text flags stay private. Shoppers cannot publish.");
 
     await seedOtherRecords(environment);
+    await checkSettings(environment, guest, shopper);
     await seedWave(environment, { published: true });
     await checkAccess(guest, "Guest");
     await checkAccess(shopper, "Signed-in shopper");

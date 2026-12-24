@@ -1,0 +1,32 @@
+main {
+  width: min(92%, 540px);
+  margin: 8vh auto;
+}
+h1 {
+  margin: 32px 0;
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+}
+section {
+  padding: clamp(20px, 5vw, 36px);
+  background: white;
+  border: 1px solid #eadad8;
+  border-radius: 12px;
+}
+form, section, label {
+  display: grid;
+  gap: 18px;
+}
+label { gap: 8px; }
+input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 14px;
+  border: 1px solid #bba9a9;
+  border-radius: 4px;
+}
+p { line-height: 1.5; }
+#hint { font-size: 0.9rem; }
+#destination { color: var(--wine); }
+button:disabled { opacity: 0.6; }
+.row { flex-wrap: wrap; }

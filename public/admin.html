@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Store settings · Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/settings.js" defer></script>
+    <script src="js/admin.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <div class="row">
+        <span class="eyebrow">Admin dashboard</span>
+        <a class="link" id="shopLink" href="index.html">View shop</a>
+      </div>
+      <h1>Store settings</h1>
+      <section>
+        <h2>WhatsApp orders</h2>
+        <p id="status" role="status">Sign in with an authorised store account.</p>
+        <form id="login" hidden>
+          <label>Email<input name="email" type="email" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="primary">Sign in</button>
+        </form>
+        <form id="settings" hidden>
+          <label>Business WhatsApp number
+            <input name="number" type="tel" inputmode="tel" maxlength="16" aria-describedby="hint" required>
+          </label>
+          <p id="hint">Include the country code. For Nigeria, replace the first 0 with +234. Use digits without spaces.</p>
+          <p id="destination" aria-live="polite"></p>
+          <button class="primary">Save number</button>
+          <div class="row">
+            <button type="button" class="link" id="disable">Disable checkout</button>
+            <button type="button" class="link" id="logout">Sign out</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

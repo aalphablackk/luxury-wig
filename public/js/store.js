@@ -1,7 +1,6 @@
 // Public shop details only. Never put passwords or API secrets here.
 const store = {
   name: "bcee_hairluxe",
-  whatsapp: "",
   instagram: "",
   tiktok: "",
   facebook: "",

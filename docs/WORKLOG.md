@@ -1,5 +1,9 @@
 # Worklog
 
+## 24 December 2026 · WhatsApp checkout
+
+Added an owner sign-in and destination form, public recipient lookup at checkout, candidate access rules and local admin setup. Removed the old number from store.js. Verified a guest draft with a changed number and disabled checkout in Chromium using intercepted navigation. No messages sent. See [the exercise](FIREBASE.md#whatsapp-checkout-demo).
+
 ## 23 December 2026 · Phase 8.3 local storefront read
 
 Added an optional, read-only emulator request on both pages. Repaired the old sample lookup after the products array rename. Shared the sample between rule checks and local seeding. Verified the updated price in the drawer and draft and the local fallback for denied, invalid and offline responses. See [QA](QA.md). No merge, live data change or deployment. Next is local anonymous shopper identity.

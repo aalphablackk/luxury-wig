@@ -1,0 +1,102 @@
+// Keep the admin session in this tab's memory. Reloading requires another sign-in.
+const login = document.getElementById("login");
+const settings = document.getElementById("settings");
+const notice = document.getElementById("status");
+const numberInput = settings.elements.number;
+const disable = document.getElementById("disable");
+let token = "";
+
+if (connection) {
+  login.hidden = false;
+  if (connection.project === "demo-bceehairluxe") {
+    document.getElementById("shopLink").href = "index.html?emulator=1";
+    notice.textContent = "Local demo only. Use the emulator admin account.";
+  }
+} else {
+  notice.textContent = "Store settings are offline. Sign-in is disabled.";
+}
+
+function previewNumber() {
+  const number = orderNumber(numberInput.value);
+  document.getElementById("destination").textContent = number
+    ? "Orders will open in WhatsApp for +" + number
+    : "Enter a valid international number.";
+  settings.querySelector(".primary").disabled = !number;
+}
+numberInput.oninput = previewNumber;
+
+function signOut() {
+  token = "";
+  settings.reset();
+  settings.hidden = true;
+  login.hidden = false;
+  notice.textContent = "Signed out.";
+}
+document.getElementById("logout").onclick = signOut;
+
+login.onsubmit = async function (event) {
+  event.preventDefault();
+  const button = login.querySelector("button");
+  button.disabled = true;
+  notice.textContent = "Checking access…";
+  try {
+    const response = await fetch(connection.auth + "/v1/accounts:signInWithPassword?key=" + connection.key, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: login.elements.email.value, password: login.elements.password.value,
+        returnSecureToken: true,
+      }),
+      signal: AbortSignal.timeout(10000), redirect: "error",
+    });
+    if (!response.ok) throw new Error();
+    const user = await response.json();
+    const roleUrl = settingsUrl().replace("/settings/store", "/admins/" + encodeURIComponent(user.localId));
+    const role = await fetch(roleUrl, {
+      headers: { Authorization: "Bearer " + user.idToken }, cache: "no-store",
+      signal: AbortSignal.timeout(6000), redirect: "error",
+    });
+    if (!role.ok || (await role.json()).fields?.active?.booleanValue !== true) throw new Error();
+    const current = await readRecipient();
+    token = user.idToken;
+    numberInput.value = current ? "+" + current : "";
+    previewNumber();
+    notice.textContent = current ? "Current destination is +" + current : "Checkout is disabled.";
+    login.hidden = true;
+    settings.hidden = false;
+  } catch {
+    notice.textContent = "Could not verify admin access. Check your account and connection.";
+  } finally {
+    login.reset();
+    button.disabled = false;
+  }
+};
+
+async function saveRecipient(number) {
+  const question = number ? "Route orders to +" + number + "?" : "Disable WhatsApp checkout?";
+  if (!window.confirm(question)) return;
+  settings.inert = true;
+  notice.textContent = "Saving…";
+  try {
+    const response = await fetch(settingsUrl() + "?updateMask.fieldPaths=whatsapp", {
+      method: "PATCH",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: { whatsapp: { stringValue: number } } }),
+      signal: AbortSignal.timeout(8000), redirect: "error",
+    });
+    if (!response.ok) throw new Error();
+    numberInput.value = number ? "+" + number : "";
+    previewNumber();
+    notice.textContent = number ? "Saved. Orders now go to +" + number : "Checkout is disabled.";
+  } catch {
+    notice.textContent = "Save unconfirmed. Sign in again to check the current number.";
+  } finally {
+    settings.inert = false;
+  }
+}
+
+settings.onsubmit = function (event) {
+  event.preventDefault();
+  const number = orderNumber(numberInput.value);
+  if (number) saveRecipient(number);
+};
+disable.onclick = () => saveRecipient("");

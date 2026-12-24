@@ -2,13 +2,6 @@ function shopName(settings) {
   return typeof settings.name === "string" && settings.name.trim() || "Shop";
 }
 
-// Only international digits go into the WhatsApp link.
-function orderNumber(value) {
-  if (typeof value !== "string") return "";
-  const digits = value.trim().replace(/^\+/, "");
-  return /^[1-9][0-9]{7,14}$/.test(digits) ? digits : "";
-}
-
 function profileLink(platform, value) {
   if (!value) return "";
   try {

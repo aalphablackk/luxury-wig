@@ -22,7 +22,7 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 
 ## Phase 8 store settings
 
-The [local template](REUSE.md) now reads shared settings from `store.js`. The authenticated dashboard and Firestore connection below remain planned.
+The [local template](REUSE.md) now reads shared settings from `store.js`. The [WhatsApp dashboard](FIREBASE.md#whatsapp-checkout-demo) works in the emulators. The other settings below remain planned.
 
 Under **Admin Dashboard → Store Settings**, let the owner edit the public business name, WhatsApp order number and optional Instagram, TikTok and Facebook profile links. Save these together in `settings/store` in Firestore. Keep private information out of this public document. Allow only authorised admins to write it.
 

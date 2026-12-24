@@ -9,7 +9,7 @@ Open [store.js](../public/js/store.js) and edit the first object. Both pages use
 | Field | What to enter | Where it appears |
 | --- | --- | --- |
 | `name` | The public name, including spaces and punctuation | Header, footer, page titles and WhatsApp greeting |
-| `whatsapp` | Confirmed international number, digits only with optional leading + | Open WhatsApp in the order preview |
+| [Admin → Store settings](FIREBASE.md#whatsapp-checkout-demo) | WhatsApp number in international format, stored separately in Firestore | Checkout on WhatsApp |
 | `instagram`, `facebook`, `tiktok` | Full HTTPS profile URLs on the platform’s main or www domain | Footer links |
 
 Leave unused contacts empty. A number passing the format check may still belong to the wrong person. Verify the destination on a phone before launch. A missing number leaves copying available.
@@ -45,4 +45,4 @@ The key `"size"` tells the code to read `option.size`. The same value appears in
 - [options.js](../public/js/options.js) finds variants, prices and images. [details.js](../public/js/details.js) connects choices to the drawer.
 - [bag.js](../public/js/bag.js) saves IDs and quantities. [order.js](../public/js/order.js) rebuilds the message from current product data.
 
-This version reads trusted local files. Editing them on a hosted shop requires redeployment. Phase 8 will add the authenticated settings form and Firestore access. Validate remote data and replace HTML interpolation of untrusted product fields before accepting online inventory edits.
+This version reads trusted local files. Editing them on a hosted shop requires redeployment. WhatsApp checkout uses the authenticated settings form in the local demo. Other branding fields remain in local files. Validate remote data and replace HTML interpolation of untrusted product fields before accepting online inventory edits.

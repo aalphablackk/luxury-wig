@@ -1,5 +1,9 @@
 # Preview verification record
 
+## 24 December 2026 · Admin destination
+
+Local Chromium at 360px used separate admin and guest contexts with the Auth, Firestore and Hosting emulators. The owner saved one test number, opened a guest cart draft and saved a second number. Intercepted the outgoing WhatsApp navigation before contact. Its path contained the second number and its decoded message matched the preview. Disabling checkout prevented navigation from a product draft and preserved copying. Live delivery and a physical phone remain untested.
+
 ## 23 December 2026 · Phase 8.3 storefront
 
 - Chromium on the local Hosting and Firestore emulators passed published, permission-denied and invalid-document checks on the homepage and catalogue. Simulated an offline request by aborting the read. Checked the notice, five featured cards, eight catalogue cards, 16-inch price and availability, and the draft price. The ordinary homepage retained sample pricing.

@@ -1,5 +1,9 @@
 # bcee_hairluxe project handoff
 
+**24 December 2026 · Guest checkout destination**
+
+[Local admin demo](FIREBASE.md#whatsapp-checkout-demo) now controls the WhatsApp destination. The bag and product drawer share the same final action. Copying a draft remains available without settings. No production changes. Other store settings and Phase 8.4 guest identity remain pending.
+
 **23 December 2026 · Phase 8.3 local read complete**
 
 Both pages read validated prices and stock from the demo document when requested. See the [exercise](FIREBASE.md#body-wave-preview) and [verification record](QA.md). The live shop, database and access rules are unchanged.
