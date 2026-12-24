@@ -1,5 +1,17 @@
 # Firebase Hosting, Firestore and service limits
 
+## Single-owner setup
+
+Use [the emulator exercise](#whatsapp-checkout-demo) for development. The steps below are for an authorised production handover. No live account or grant has been created.
+
+1. A trusted Firebase project administrator confirms the correct client project and the business owner's email address. Create or identify the owner's email/password account in Firebase Authentication. Have the owner set a private password using the password reset flow. Verify their control of the account before granting access. Never send passwords through the repository or chat.
+2. Copy the exact account UID from Authentication. In Firestore, check whether collection `access`, document `owner`, already exists. If so, stop and verify the existing owner before any change.
+3. Create just that document with a string field `uid` containing the verified UID and a boolean field `active` set to true. Never put a password, API key or customer information in this record.
+4. When the rules and website are configured for release, sign in at `/admin.html` with the designated account. Confirm that a separate customer cannot open the settings form. Check the intended recipient in a draft before sending anything.
+5. To suspend access, a trusted project administrator sets `active` to false. The next protected request will be denied even from an open tab. To transfer ownership, verify the successor first, then replace the UID on this same record and activate it. Check that the previous account is denied. Changing the owner does not change the public WhatsApp number.
+
+The storefront cannot create, edit or delete the owner record. Earlier `admins/{uid}` records grant no access. An email/password sign-in alone cannot make a customer an owner. Manager and staff invitations are deferred.
+
 ## Guest shopping
 
 The guest feature runs only in the local emulator preview. Use a consistent hostname and port. Run these commands in the project root after installing the tools described below.
@@ -40,15 +52,15 @@ Keep that terminal open. In a second terminal run the following command once per
 node tests/firestore/admin-demo.js
 ```
 
-1. Open [Admin → Store settings](http://127.0.0.1:5000/admin.html?emulator=1). Sign in using the temporary details printed in your terminal. Use demo credentials only. The script creates a local account and an active role in the emulators.
+1. Open [Admin → Store settings](http://127.0.0.1:5000/admin.html?emulator=1). Sign in using the temporary details printed in your terminal. Use demo credentials only. The script creates a temporary owner and refuses to replace an existing owner, including a suspended one. Keep the generated details private. Restart a fresh disposable emulator session if you lose them.
 2. Enter the business number with its country code. Confirm the destination displayed before saving. The format check cannot verify ownership or WhatsApp registration.
 3. In another browser profile, visit the [catalogue](http://127.0.0.1:5000/catalogue.html?emulator=1). Choose an available item, add it to the bag and preview the order. The local product sample still works if the Body Wave document has not been seeded.
 4. **Checkout on WhatsApp** checks the latest number in `settings/store` and opens the draft. Only tap Send if you intend to contact the shop. To test without leaving the page, first use **Disable checkout** in the dashboard. The shopper can still copy the draft.
 5. Sign out when finished. Credentials stay out of browser storage. Reloading the admin page requires a fresh sign-in.
 
-Only the public WhatsApp number belongs in this settings record. A signed-in user may read their own role. The rules check the active admin role again on every save. Never place the demo provisioning script or role grants in the public directory.
+Only the public WhatsApp number belongs in this settings record. Only the designated active owner can read the owner record. The rules check ownership again on every save. Never place the demo provisioning script or role grants in the public directory.
 
-**Live setup remains disabled.** Before release, review the rules, enable email/password authentication, provision the verified owner's `admins/{uid}` record through a trusted admin environment and configure the intended Firebase web project in `liveSettings` in [settings.js](../public/js/settings.js). No service credentials belong there. Verify the public number on a phone before taking orders. Once connected, number changes require only a dashboard save.
+**Live setup remains disabled.** Before release, review the rules, enable email/password authentication, follow the [single-owner setup](#single-owner-setup) and configure the intended Firebase web project in `liveSettings` in [settings.js](../public/js/settings.js). No service credentials belong there. Verify the public number on a phone before taking orders. Once connected, number changes require only a dashboard save.
 
 ## Body Wave preview
 

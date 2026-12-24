@@ -1,5 +1,9 @@
 # Preview verification record
 
+## 24 December 2026 · Single-owner access
+
+Chromium and the local Firebase emulators verified owner sign-in, duplicate setup rejection, a blocked save after suspension and rejection of another login. Firestore tests also checked that a second password account, a legacy admin entry, anonymous credentials and direct role writes cannot claim ownership. After a simulated trusted transfer, only the successor could save. Guest recovery, checkout, Hosting and product preview checks passed. No WhatsApp message was sent.
+
 ## 24 December 2026 · Guest shopping
 
 The local Chromium run imported a cart and wishlist, removed their browser copies, then restored both from Firestore under the original guest UID. A separate profile had a distinct UID and empty lists. An offline wishlist change survived reconnect and reload. Rules checks denied unauthenticated and cross-user reads, updates and deletes, collection listing, extra fields, wrong list types and oversized lists. The guest checkout test intercepted the WhatsApp destination without sending a message. See [setup and limitations](FIREBASE.md#guest-shopping).

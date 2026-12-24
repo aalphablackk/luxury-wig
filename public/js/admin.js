@@ -10,7 +10,7 @@ if (connection) {
   login.hidden = false;
   if (connection.project === "demo-bceehairluxe") {
     document.getElementById("shopLink").href = "index.html?emulator=1";
-    notice.textContent = "Local demo only. Use the emulator admin account.";
+    notice.textContent = "Local demo only. Use the local owner account.";
   }
 } else {
   notice.textContent = "Store settings are offline. Sign-in is disabled.";
@@ -50,12 +50,16 @@ login.onsubmit = async function (event) {
     });
     if (!response.ok) throw new Error();
     const user = await response.json();
-    const roleUrl = settingsUrl().replace("/settings/store", "/admins/" + encodeURIComponent(user.localId));
+    const roleUrl = settingsUrl().replace("/settings/store", "/access/owner");
     const role = await fetch(roleUrl, {
       headers: { Authorization: "Bearer " + user.idToken }, cache: "no-store",
       signal: AbortSignal.timeout(6000), redirect: "error",
     });
-    if (!role.ok || (await role.json()).fields?.active?.booleanValue !== true) throw new Error();
+    if (!role.ok) throw new Error();
+    const owner = (await role.json()).fields;
+    if (owner?.uid?.stringValue !== user.localId || owner.active?.booleanValue !== true) {
+      throw new Error();
+    }
     const current = await readRecipient();
     token = user.idToken;
     numberInput.value = current ? "+" + current : "";
@@ -64,7 +68,7 @@ login.onsubmit = async function (event) {
     login.hidden = true;
     settings.hidden = false;
   } catch {
-    notice.textContent = "Could not verify admin access. Check your account and connection.";
+    notice.textContent = "Could not verify owner access. Check your account and connection.";
   } finally {
     login.reset();
     button.disabled = false;
@@ -83,6 +87,11 @@ async function saveRecipient(number) {
       body: JSON.stringify({ fields: { whatsapp: { stringValue: number } } }),
       signal: AbortSignal.timeout(8000), redirect: "error",
     });
+    if (response.status === 401 || response.status === 403) {
+      signOut();
+      notice.textContent = "Access expired or was revoked. Sign in again.";
+      return;
+    }
     if (!response.ok) throw new Error();
     numberInput.value = number ? "+" + number : "";
     previewNumber();

@@ -49,7 +49,7 @@ See [Firebase account linking](https://firebase.google.com/docs/auth/web/account
 
 ## Admin and photography
 
-**Planned owner workflow** · An administrator signs in through Firebase. The owner grants access through a protected `admins/{uid}` record using the account's Firebase user ID. Test that removing this record revokes future admin writes. The local candidate allows active admins to manage the checkout number only.
+**Single owner** · A trusted project administrator provisions [one owner](FIREBASE.md#single-owner-setup). Only an active owner signed in with the matching email/password account can manage the WhatsApp number. Product editing and photography below are planned.
 
 The admin uploads photos in the Cloudinary dashboard first. The website's **Choose photo** control opens the [Media Library widget](https://cloudinary.com/documentation/media_library_widget) to select an existing asset. Cloudinary may require its own sign-in. The storefront needs no public upload preset for this flow.
 
@@ -97,7 +97,7 @@ Version 1 has no website checkout or order database. Keep customer chats and any
 
 ## Firestore rules for review
 
-The [tested candidate](../firestore.rules) enables one direct read of `products/wave` when the stored `published` field is boolean true. The separate public settings document allows direct reads and active-admin writes. Users may read their own admin role. Collection queries and product writes remain denied. A private product stays private by default. This is a limited integration exercise. The public store still reads local sample data.
+The [tested candidate](../firestore.rules) enables one direct read of `products/wave` when the stored `published` field is boolean true. The separate public settings document allows direct reads and owner-only writes. Only the active owner may read the owner grant. Collection queries and product writes remain denied. A private product stays private by default. This is a limited integration exercise. The public store still reads local sample data.
 
 Before the full catalogue, replace the fixed path with a publication policy for multiple products and test a query constrained to published products. Keep all private fields in separate documents. For the admin form, require a verified owner grant and validate the allowed fields, variant IDs, images, prices and stock. Test account revocation. Customers must never be able to assign roles. The local guest rules permit a shopper to access only their own shopping document. Review nested data validation before production.
 

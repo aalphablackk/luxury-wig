@@ -1,5 +1,9 @@
 # Worklog
 
+## 24 December 2026 · Owner setup
+
+Replaced broad active-admin access with a single `access/owner` record. Updated the local setup helper, dashboard login and rules tests. Protected saves recheck the owner UID, active flag and password sign-in method. A denied save signs the owner out. No production provisioning or deployment.
+
 ## 24 December 2026 · Private guest shopping
 
 Added emulator-only anonymous sessions and owner-scoped bag and wishlist storage. Migrated earlier selections on first use and queued offline edits. Added rules checks and a repeatable Chromium exercise. The live site remains unchanged. The roadmap now breaks the remaining Phase 8 work into separate lessons. Next is optional account linking.

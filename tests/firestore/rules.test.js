@@ -25,7 +25,8 @@ async function seedOtherRecords(environment) {
     await setDoc(doc(db, "products/honey"), { name: "Honey Straight", published: true });
     await setDoc(doc(db, "products/wave/private/cost"), { cost: 100 });
     await setDoc(doc(db, "users/other"), { bag: [] });
-    await setDoc(doc(db, "admins/owner"), { active: true });
+    await setDoc(doc(db, "access/owner"), { uid: "owner", active: true });
+    await setDoc(doc(db, "admins/shopper"), { active: true });
   });
 }
 
@@ -40,7 +41,7 @@ async function checkAccess(database, role) {
   await assertFails(getDocFromServer(doc(database, "products/honey")));
   await assertFails(getDocFromServer(doc(database, "products/wave/private/cost")));
   await assertFails(getDocFromServer(doc(database, "users/other")));
-  await assertFails(getDocFromServer(doc(database, "admins/owner")));
+  await assertFails(getDocFromServer(doc(database, "access/owner")));
   await assertFails(getDocFromServer(doc(database, "users/shopper")));
 
   // A hidden button would not prevent these requests. Firestore must reject them.
@@ -56,13 +57,25 @@ async function checkAccess(database, role) {
 }
 
 async function checkSettings(environment, guest, shopper) {
-  const owner = environment.authenticatedContext("owner").firestore();
+  const password = { firebase: { sign_in_provider: "password" } };
+  const owner = environment.authenticatedContext("owner", password).firestore();
+  const second = environment.authenticatedContext("shopper", password).firestore();
+  const anonymous = environment.authenticatedContext("owner", {
+    firebase: { sign_in_provider: "anonymous" },
+  }).firestore();
+  const grant = doc(owner, "access/owner");
+  assert.equal((await getDocFromServer(grant)).data().uid, "owner");
+  await assertFails(updateDoc(grant, { uid: "shopper" }));
+  await assertFails(deleteDoc(grant));
+  await assertFails(getDocsFromServer(collection(owner, "access")));
   const path = "settings/store";
   const settings = doc(owner, path);
   const original = { whatsapp: "12025550123" };
   await setDoc(settings, original);
   assert.deepEqual((await getDocFromServer(doc(guest, path))).data(), original);
-  for (const visitor of [guest, shopper]) {
+  for (const visitor of [guest, shopper, second, anonymous]) {
+    await assertFails(getDocFromServer(doc(visitor, "access/owner")));
+    await assertFails(setDoc(doc(visitor, "access/owner"), { uid: "shopper", active: true }));
     await assertFails(setDoc(doc(visitor, path), { whatsapp: "12025550124" }));
     await assertFails(getDocsFromServer(collection(visitor, "settings")));
   }
@@ -72,10 +85,16 @@ async function checkSettings(environment, guest, shopper) {
   await assertFails(deleteDoc(settings));
   await updateDoc(settings, { whatsapp: "" });
   await environment.withSecurityRulesDisabled(async (context) => {
-    await updateDoc(doc(context.firestore(), "admins/owner"), { active: false });
+    await updateDoc(doc(context.firestore(), "access/owner"), { active: false });
   });
   await assertFails(setDoc(settings, original));
-  console.log("PASS only an active admin can set or disable the public WhatsApp number.");
+  await assertFails(getDocFromServer(grant));
+  await environment.withSecurityRulesDisabled(async (context) => {
+    await updateDoc(doc(context.firestore(), "access/owner"), { uid: "shopper", active: true });
+  });
+  await assertFails(setDoc(settings, original));
+  await setDoc(doc(second, path), original);
+  console.log("PASS single owner, blocked self-promotion, revocation and ownership transfer.");
 }
 
 async function checkGuestPrivacy(environment, visitor, shopper) {

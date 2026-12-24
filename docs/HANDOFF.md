@@ -1,5 +1,9 @@
 # bcee_hairluxe project handoff
 
+**24 December 2026 · Single-owner access**
+
+The [owner setup guide](FIREBASE.md#single-owner-setup) covers creating, suspending and transferring the store owner. Local setup refuses a second grant. The production owner has not been provisioned. Additional staff roles are deferred. Phase 8.5 remains the next customer feature.
+
 **24 December 2026 · Phase 8.4 guest shopping**
 
 Follow the [guest setup](FIREBASE.md#guest-shopping) including the SDK preparation command. Automatic anonymous identity and private lists work in the local preview. No production access, deployment or change to WhatsApp checkout. See the [remaining phases](ROADMAP.md).
