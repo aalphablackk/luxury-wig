@@ -9,7 +9,7 @@ let token = "";
 if (connection) {
   login.hidden = false;
   if (connection.project === "demo-bceehairluxe") {
-    document.getElementById("shopLink").href = "index.html?emulator=1";
+    document.getElementById("shopLink").href = "/index.html?emulator=1";
     notice.textContent = "Local demo only. Use your local owner or admin account.";
   }
 } else {

@@ -4,7 +4,10 @@ const liveSettings = { projectId: "", apiKey: "" };
 function settingsConnection(location) {
   const local = location.hostname === "127.0.0.1" || location.hostname === "localhost";
   if (local) {
-    if (location.protocol !== "http:" || new URLSearchParams(location.search).get("emulator") !== "1") return;
+    // Local dashboard links work directly. Storefront previews still opt in.
+    const admin = ["/admin", "/admin/", "/admin.html"].includes(location.pathname);
+    if (location.protocol !== "http:") return;
+    if (!admin && new URLSearchParams(location.search).get("emulator") !== "1") return;
     return {
       project: "demo-bceehairluxe",
       database: "http://127.0.0.1:8080",

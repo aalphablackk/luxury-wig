@@ -29,7 +29,7 @@ Leave this terminal running. If the command prints different ports, use its addr
 | `admin` | `active` | boolean | true |
 | `admin` | `canManageCheckout` | boolean | true to allow edits, false for view only |
 
-3. Open [Store settings](http://127.0.0.1:5000/admin.html?emulator=1) with the first login. Set the confirmed WhatsApp destination. Check the country code and confirm the number.
+3. Open [Store settings](http://127.0.0.1:5000/admin) with the first login. Set the confirmed WhatsApp destination. Check the country code and confirm the number.
 4. Use a private window to sign in with the second account. Check the role shown. With permission enabled, save a different test destination. With permission disabled, the form is read-only. Sign in again after changing permissions to refresh the controls.
 5. Open [the catalogue](http://127.0.0.1:5000/catalogue.html?emulator=1). Choose Sleek Bob, add it to the bag and preview the message as a guest. Checkout opens the current destination. Do not send a test message to an unintended recipient.
 6. Set `active` to false on `access/admin`. A previously open session should fail on its next save. The owner remains active. The saved WhatsApp destination stays unchanged until an authorised person changes it.

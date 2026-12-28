@@ -15,6 +15,10 @@ async function checkFile(url, file) {
 
 async function checkHosting() {
   await checkFile("/", "index.html");
+  for (const route of ["/admin", "/admin/", "/admin.html?emulator=1"]) {
+    await checkFile(route, "admin.html");
+  }
+  console.log("PASS: admin routes and existing bookmark");
   const files = fs.readdirSync("public", { recursive: true });
   let count = 0;
   for (const file of files) {
@@ -26,7 +30,7 @@ async function checkHosting() {
   console.log("PASS: homepage and " + count + " storefront files");
 
   // A missing path must not silently return the homepage.
-  for (const url of ["/docs/HANDOFF.md", "/tests/variants.test.js", "/firebase.json", "/firestore.rules", "/tests/firestore/rules.test.js", "/missing.html"]) {
+  for (const url of ["/docs/HANDOFF.md", "/tests/variants.test.js", "/firebase.json", "/firestore.rules", "/tests/firestore/rules.test.js", "/missing.html", "/admin/missing"]) {
     const response = await fetch(address + url);
     assert.equal(response.status, 404, url);
   }

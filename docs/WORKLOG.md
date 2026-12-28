@@ -1,5 +1,9 @@
 # Worklog
 
+## 28 December 2026 · Dashboard address
+
+Use [the local dashboard](http://127.0.0.1:5000/admin) directly. Hosting handles both slash forms and the original bookmark. Chromium verified owner login at `/admin`, second administrator login at `/admin/` and guest checkout. The storefront still uses its explicit emulator flag. Export existing local accounts and settings before restarting Hosting.
+
 ## 25 December 2026 · Dashboard access and Phase 8.5
 
 Added a second manually assigned administrator with optional checkout permission, an [admin test guide](ADMIN-TEST.md), and optional customer account controls. Merging writes a receipt with the combined lists to avoid duplicate quantities on retry. Real Google popup testing remains open. Production is unchanged.
