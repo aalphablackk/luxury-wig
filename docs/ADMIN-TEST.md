@@ -49,4 +49,4 @@ Omit `--checkout` for a view-only second administrator. Each command prints temp
 
 ## Production boundary
 
-No emulator account carries over to production. The live connection is disabled. Review [the release setup](FIREBASE.md#single-owner-setup) before using real identities or deploying rules. Anyone who can change the checkout number can redirect customer orders.
+No emulator account carries over to production. Publishing to the configured Firebase Hosting domains activates the real dashboard and checkout. Review [the release setup](FIREBASE.md#single-owner-setup) before using real identities or deploying rules. Anyone who can change the checkout number can redirect customer orders.

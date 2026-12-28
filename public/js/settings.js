@@ -1,5 +1,5 @@
-// Shared by the dashboard and checkout. Leave live configuration empty in the demo.
-const liveSettings = { projectId: "", apiKey: "" };
+// Only the two official Hosting domains may use the real store.
+const storeProject = "bceehairluxe";
 
 function settingsConnection(location) {
   const local = location.hostname === "127.0.0.1" || location.hostname === "localhost";
@@ -15,12 +15,12 @@ function settingsConnection(location) {
       key: "demo-key",
     };
   }
-  if (location.protocol === "https:" && liveSettings.projectId && liveSettings.apiKey) {
+  const storeHosts = [storeProject + ".web.app", storeProject + ".firebaseapp.com"];
+  if (location.protocol === "https:" && storeHosts.includes(location.hostname)) {
     return {
-      project: liveSettings.projectId,
+      project: storeProject,
       database: "https://firestore.googleapis.com",
       auth: "https://identitytoolkit.googleapis.com",
-      key: liveSettings.apiKey,
     };
   }
 }

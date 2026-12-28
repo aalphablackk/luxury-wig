@@ -6,14 +6,32 @@ const numberInput = settings.elements.number;
 const disable = document.getElementById("disable");
 let token = "";
 
-if (connection) {
-  login.hidden = false;
+async function prepareLogin() {
+  if (!connection) {
+    notice.textContent = "Store settings are offline. Sign-in is disabled.";
+    return;
+  }
   if (connection.project === "demo-bceehairluxe") {
     document.getElementById("shopLink").href = "/index.html?emulator=1";
     notice.textContent = "Local demo only. Use your local owner or admin account.";
+  } else {
+    notice.textContent = "Checking store configuration…";
+    try {
+      const response = await fetch("/__/firebase/init.json", {
+        cache: "no-store", redirect: "error", signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) throw new Error();
+      const config = await response.json();
+      if (config.projectId !== connection.project ||
+          typeof config.apiKey !== "string" || !config.apiKey.trim()) throw new Error();
+      connection.key = config.apiKey;
+      notice.textContent = "Sign in with your owner or admin account.";
+    } catch {
+      notice.textContent = "Could not verify the store configuration. Refresh to retry.";
+      return;
+    }
   }
-} else {
-  notice.textContent = "Store settings are offline. Sign-in is disabled.";
+  login.hidden = false;
 }
 
 function previewNumber() {
@@ -62,11 +80,12 @@ function showPermissions(access) {
 
 login.onsubmit = async function (event) {
   event.preventDefault();
+  if (login.hidden || !connection?.key) return;
   const button = login.querySelector("button");
   button.disabled = true;
   notice.textContent = "Checking access…";
   try {
-    const response = await fetch(connection.auth + "/v1/accounts:signInWithPassword?key=" + connection.key, {
+    const response = await fetch(connection.auth + "/v1/accounts:signInWithPassword?key=" + encodeURIComponent(connection.key), {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email: login.elements.email.value, password: login.elements.password.value,
@@ -128,3 +147,5 @@ settings.onsubmit = function (event) {
   if (number && !numberInput.readOnly) saveRecipient(number);
 };
 disable.onclick = () => saveRecipient("");
+
+prepareLogin();

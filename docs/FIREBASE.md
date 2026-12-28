@@ -64,7 +64,9 @@ node tests/firestore/admin-demo.js
 
 Only the public WhatsApp number belongs in this settings record. Only the designated active owner can read the owner record. The rules recheck the active role and checkout permission on every save. Never place the demo provisioning script or role grants in the public directory.
 
-**Live setup remains disabled.** Before release, review the rules, enable email/password authentication, follow the [single-owner setup](#single-owner-setup) and configure the intended Firebase web project in `liveSettings` in [settings.js](../public/js/settings.js). No service credentials belong there. Verify the public number on a phone before taking orders. Once connected, number changes require only a dashboard save.
+The WhatsApp dashboard and checkout target only https://bceehairluxe.web.app and https://bceehairluxe.firebaseapp.com. The dashboard checks the project ID in Hosting’s /__/firebase/init.json before showing login. For another shop, change storeProject in public/js/settings.js and review its Hosting domains. Never paste service credentials into the website.
+
+Before publishing, compare the live Firestore rules with firestore.rules and preserve any existing access requirements. Verify that visitors cannot write roles or settings. Apply reviewed rules before assigning real roles and releasing Hosting. Use verified email/password accounts and follow the [owner setup](#single-owner-setup). Confirm the correct destination in a guest WhatsApp draft before accepting orders. Guest checkout needs no Firebase sign-in. Customer account sync remains local only.
 
 ## Body Wave preview
 
