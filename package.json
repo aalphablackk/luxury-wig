@@ -11,8 +11,9 @@
     "test:accounts": "npm run prepare:sdk && firebase emulators:exec --project demo-bceehairluxe --only auth,firestore,hosting \"npm run check:accounts\"",
     "check:accounts": "python tests/firestore/inventory_browser.py && python tests/firestore/accounts_browser.py && python tests/firestore/guest_browser.py",
     "test:photos": "npm run prepare:sdk && firebase emulators:exec --project demo-bceehairluxe --only auth,firestore,hosting \"python tests/firestore/photos_browser.py\"",
-    "test:emulators": "npm run test:firebase && npm run test:accounts && npm run test:photos",
-    "test:ci": "npm test && npm run test:layout && npm run test:emulators"
+    "test:emulators": "npm run test:firebase && npm run test:accounts && npm run test:photos && npm run test:backups",
+    "test:ci": "npm test && npm run test:layout && npm run test:emulators",
+    "test:backups": "npm run prepare:sdk && firebase emulators:exec --project demo-bceehairluxe --only auth,firestore,hosting \"python tests/firestore/backup_browser.py\""
   },
   "devDependencies": {
     "firebase-tools": "16.0.1"

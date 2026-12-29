@@ -54,6 +54,7 @@ numberInput.oninput = previewNumber;
 
 function signOut() {
   token = "";
+  setBackupOwner(null);
   clearTimeout(sessionTimer);
   overview.hidden = editor.hidden = logout.hidden = profileForm.hidden = true;
   stockPanel.hidden = true;
@@ -104,6 +105,14 @@ function showPermissions(seat) {
   document.getElementById("destination").hidden = !owner;
 }
 
+function passwordLogin(email, password) {
+  return fetch(connection.auth + "/v1/accounts:signInWithPassword?key=" + encodeURIComponent(connection.key), {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password, returnSecureToken: true }),
+    signal: AbortSignal.timeout(10000), redirect: "error",
+  });
+}
+
 login.onsubmit = async function (event) {
   event.preventDefault();
   if (login.hidden || !connection?.key || login.querySelector("button").disabled) return;
@@ -112,14 +121,7 @@ login.onsubmit = async function (event) {
   button.disabled = true;
   notice.textContent = "Checking access…";
   try {
-    const response = await fetch(connection.auth + "/v1/accounts:signInWithPassword?key=" + encodeURIComponent(connection.key), {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: login.elements.email.value, password: login.elements.password.value,
-        returnSecureToken: true,
-      }),
-      signal: AbortSignal.timeout(10000), redirect: "error",
-    });
+    const response = await passwordLogin(login.elements.email.value, login.elements.password.value);
     if (!response.ok) {
       const error = await response.json();
       notice.textContent = error.error?.message?.startsWith("TOO_MANY_ATTEMPTS")
@@ -133,6 +135,7 @@ login.onsubmit = async function (event) {
     showPermissions(access);
     const current = await readRecipient();
     token = user.idToken;
+    setBackupOwner(access === "owner" ? user : null);
     numberInput.value = current ? "+" + current : "";
     previewNumber();
     notice.textContent = current ? "Current destination is +" + current : "Checkout is disabled.";

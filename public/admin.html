@@ -6,19 +6,21 @@
     <meta name="robots" content="noindex,nofollow">
     <title>Sign in</title>
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
-    <link rel="stylesheet" href="/css/style.css?v=93a">
-    <link rel="stylesheet" href="/css/admin.css?v=93a">
+    <link rel="stylesheet" href="/css/style.css?v=94a">
+    <link rel="stylesheet" href="/css/admin.css?v=94a">
     <script src="/js/validation.js" defer></script>
-    <script src="/js/store.js?v=93a" defer></script>
-    <script src="/js/settings.js?v=93a" defer></script>
-    <script src="/js/products.js?v=93a" defer></script>
-    <script src="/js/profile.js?v=93a" defer></script>
-    <script src="/js/confirmation.js?v=93a" defer></script>
-    <script src="/js/photos.js?v=93a" defer></script>
-    <script src="/js/inventory.js?v=93a" defer></script>
-    <script src="/js/admin.js?v=93a" defer></script>
-    <script src="/js/photo-editor.js?v=93a" defer></script>
-    <script src="/js/stock-editor.js?v=93a" defer></script>
+    <script src="/js/store.js?v=94a" defer></script>
+    <script src="/js/settings.js?v=94a" defer></script>
+    <script src="/js/products.js?v=94a" defer></script>
+    <script src="/js/profile.js?v=94a" defer></script>
+    <script src="/js/confirmation.js?v=94a" defer></script>
+    <script src="/js/photos.js?v=94a" defer></script>
+    <script src="/js/inventory.js?v=94a" defer></script>
+    <script src="/js/admin.js?v=94a" defer></script>
+    <script src="/js/photo-editor.js?v=94a" defer></script>
+    <script src="/js/stock-editor.js?v=94a" defer></script>
+    <script src="/js/backup-data.js?v=94a" defer></script>
+    <script src="/js/backup.js?v=94a" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>
@@ -140,6 +142,37 @@
         <p id="profileStatus" role="status"></p>
       </section>
       </div>
+      <section id="backups" hidden aria-labelledby="backupTitle">
+        <h2 id="backupTitle">Backup &amp; restore</h2>
+        <p id="backupReminder"></p>
+        <p>Save your edits first. The private JSON file includes products, drafts, photo links, branding and WhatsApp settings. Keep original photos separately. Accounts and customer data are excluded.</p>
+        <button type="button" class="primary" id="downloadBackup">Download backup</button>
+        <details id="restorePanel">
+          <summary>Restore from a backup</summary>
+          <label>Choose a trusted shop backup
+            <input type="file" id="backupFile" accept=".json,application/json">
+          </label>
+          <button type="button" class="secondary" id="previewBackup">Preview backup</button>
+          <div id="backupPreview" hidden>
+            <p id="backupSummary"></p>
+            <details>
+              <summary>Review products and business details</summary>
+              <pre id="backupContents"></pre>
+            </details>
+            <button type="button" class="secondary" id="safetyDownload">Save current shop before restoring</button>
+            <form id="restoreForm" method="post" hidden>
+              <label>Choose the safety copy you just downloaded to verify it
+                <input type="file" id="safetyFile" accept=".json,application/json" required>
+              </label>
+              <label>Confirm your owner password
+                <input type="password" id="restorePassword" autocomplete="current-password" required>
+              </label>
+              <button class="primary">Restore backup</button>
+            </form>
+          </div>
+        </details>
+        <p role="status" id="backupStatus"></p>
+      </section>
     </main>
   </body>
 </html>
