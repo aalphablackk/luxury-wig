@@ -9,6 +9,7 @@
     <!-- Read shared code first, then run the setup for this page. -->
     <script src="js/store.js" defer></script>
     <script src="js/settings.js" defer></script>
+    <script src="js/profile.js" defer></script>
     <script src="js/confirmation.js" defer></script>
     <script src="js/branding.js" defer></script>
     <script src="js/products.js" defer></script>
@@ -25,7 +26,9 @@
     <script src="js/index.js" defer></script>
   </head>
   <body id="home">
+    <p id="announcement" hidden></p>
     <div id="accountBar">
+      <a class="link" id="adminLink" href="/admin" hidden>Admin dashboard</a>
       <p id="guestStatus" role="status" hidden></p>
       <button class="link" id="account" hidden>My account</button>
     </div>
@@ -169,7 +172,7 @@
       <!-- Only the five featured products belong on the homepage. -->
       <section id="shop">
         <div class="row reveal">
-          <h2>Featured <span data-copy="items">products</span></h2>
+          <h2 id="featuredHeading">Featured <span data-copy="items">products</span></h2>
           <a class="link" href="catalogue.html">Explore all <span data-copy="items">products</span></a>
         </div>
         <div id="products"></div>
@@ -185,6 +188,7 @@
         </div>
       </section>
     </main>
+    <section id="business" aria-label="Shop information" hidden></section>
     <footer>
       <a class="logo" href="#home">Shop</a>
       <div id="socials" hidden></div>

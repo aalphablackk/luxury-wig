@@ -20,6 +20,7 @@ async function check(hostname, config, enabled) {
     },
   });
   load("settings", context);
+  load("profile", context);
   await load("admin", context);
   assert.equal(login.hidden, !enabled);
   if (hostname === "other.web.app") {

@@ -45,6 +45,39 @@ service cloud.firestore {
         && request.resource.data.whatsapp.matches('^([1-9][0-9]{7,14})?$');
     }
 
+    // The checkout delegate cannot edit public branding.
+    function shortText(data, field, limit) {
+      return data[field] is string && data[field].size() <= limit;
+    }
+
+    match /settings/branding {
+      allow get: if true;
+      allow create, update: if assigned('owner')
+        && request.resource.data.keys().hasOnly([
+          'name', 'accent', 'announcement', 'heading', 'logo', 'email', 'address',
+          'about', 'delivery', 'returns', 'instagram', 'tiktok', 'facebook'
+        ])
+        && shortText(request.resource.data, 'name', 60)
+        && shortText(request.resource.data, 'accent', 7)
+        && shortText(request.resource.data, 'announcement', 140)
+        && shortText(request.resource.data, 'heading', 70)
+        && shortText(request.resource.data, 'logo', 500)
+        && shortText(request.resource.data, 'email', 120)
+        && shortText(request.resource.data, 'address', 180)
+        && shortText(request.resource.data, 'about', 900)
+        && shortText(request.resource.data, 'delivery', 900)
+        && shortText(request.resource.data, 'returns', 900)
+        && shortText(request.resource.data, 'instagram', 300)
+        && shortText(request.resource.data, 'tiktok', 300)
+        && shortText(request.resource.data, 'facebook', 300)
+        && request.resource.data.name.matches('.*[^[:space:]].*')
+        && request.resource.data.accent in ['#64172d', '#174939', '#25365b', '#452852', '#292929']
+        && (request.resource.data.logo == '' || request.resource.data.logo.matches('https://.+'))
+        && (request.resource.data.instagram == '' || request.resource.data.instagram.matches('https://(www[.])?instagram[.]com/.+'))
+        && (request.resource.data.facebook == '' || request.resource.data.facebook.matches('https://(www[.])?facebook[.]com/.+'))
+        && (request.resource.data.tiktok == '' || request.resource.data.tiktok.matches('https://(www[.])?tiktok[.]com/.+'));
+    }
+
     // No listing, role changes or other client writes.
   }
 }

@@ -50,3 +50,13 @@ Omit `--checkout` for a view-only second administrator. Each command prints temp
 ## Production boundary
 
 No emulator account carries over to production. Publishing to the configured Firebase Hosting domains activates the real dashboard and checkout. Review [the release setup](FIREBASE.md#single-owner-setup) before using real identities or deploying rules. Anyone who can change the checkout number can redirect customer orders.
+
+## Owner editor and WhatsApp checks
+
+Deploy the updated rules and Hosting together. Leave existing owner and admin records in place. Sign in at /admin. Sessions stay in the dashboard tab and expire after 55 minutes. Reloading requires another sign-in.
+
+- Expand View stock to check the current bundled catalogue. Counts describe styles with at least one in-stock variant. WhatsApp drafts do not reserve stock.
+- Change the WhatsApp number. Cancel first and verify that the current destination stays unchanged. Repeat, choose Save number, then Done. Confirm that a guest draft opens the new recipient without sending. Disabling checkout should leave preview and copy available.
+- As owner, publish the business name, an HTTPS logo URL, accent colour, featured heading, announcement, contact information, social URLs and policies. Use public details only. Blank optional fields hide their content or restore defaults. Reload both shop pages and check the footer, title, logo and order greeting.
+- View shop opens a separate tab. When BroadcastChannel is available the active admin tab signals the storefront to show the admin shortcut. Sign out to hide it. The shortcut never shares credentials and requires a fresh login when opened. Firestore enforces every protected write.
+- Confirm the second admin cannot edit branding even when checkout access is enabled. Test invalid social links, missing logo images and long names on mobile.

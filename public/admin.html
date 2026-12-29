@@ -4,21 +4,41 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Store settings · Admin</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/admin.css">
-    <script src="/js/settings.js" defer></script>
-    <script src="/js/confirmation.js" defer></script>
-    <script src="/js/admin.js" defer></script>
+    <link rel="stylesheet" href="/css/style.css?v=86b">
+    <link rel="stylesheet" href="/css/admin.css?v=86b">
+    <script src="/js/settings.js?v=86b" defer></script>
+    <script src="/js/store.js?v=86b" defer></script>
+    <script src="/js/products.js?v=86b" defer></script>
+    <script src="/js/profile.js?v=86b" defer></script>
+    <script src="/js/confirmation.js?v=86b" defer></script>
+    <script src="/js/admin.js?v=86b" defer></script>
   </head>
   <body>
     <main>
       <div class="row">
         <span class="eyebrow">Admin dashboard</span>
-        <a class="link" id="shopLink" href="/index.html">View shop</a>
+        <a class="link" target="_blank" rel="noopener" id="shopLink" href="/index.html">View shop</a>
       </div>
-      <h1>Store settings</h1>
+      <div class="row">
+        <h1 id="shopTitle">Store settings</h1>
+        <button type="button" class="link" id="logout" hidden>Sign out</button>
+      </div>
+      <div id="overview" hidden>
+        <p id="seat"></p>
+        <details id="stock">
+          <summary>
+            <span><strong id="total"></strong>Products</span>
+            <span><strong id="available"></strong>In stock</span>
+            <span><strong id="sold"></strong>Sold out</span>
+            <span>View stock</span>
+          </summary>
+          <div id="inventory"></div>
+        </details>
+        <p class="caption">Storefront catalogue · Stock totals include all variants. WhatsApp enquiries do not deduct stock.</p>
+      </div>
+      <div class="workspace">
       <section>
-        <h2>WhatsApp orders</h2>
+        <h2 id="panelTitle">Sign in</h2>
         <p id="status" role="status">Sign in with your owner or admin account.</p>
         <form id="login" hidden>
           <label>Email<input name="email" type="email" autocomplete="username" required></label>
@@ -26,7 +46,7 @@
           <button class="primary">Sign in</button>
         </form>
         <form id="settings" hidden>
-          <p id="seat"></p>
+
           <label>Business WhatsApp number
             <input name="number" type="tel" inputmode="tel" maxlength="16" aria-describedby="hint" required>
           </label>
@@ -35,10 +55,47 @@
           <button class="primary">Save number</button>
           <div class="row">
             <button type="button" class="link" id="disable">Disable checkout</button>
-            <button type="button" class="link" id="logout">Sign out</button>
+
           </div>
         </form>
       </section>
+      <section id="editor" hidden>
+        <h2>Storefront</h2>
+        <p>These details are public. Leave optional fields blank to use the shop defaults.</p>
+        <form id="profile" hidden novalidate>
+          <label>Business name<input name="name" required maxlength="60" autocomplete="organization"></label>
+          <details open>
+            <summary>Brand &amp; homepage</summary>
+            <label>Logo URL<input type="url" name="logo" maxlength="500" placeholder="https://…"></label>
+            <label>Accent colour<select name="accent">
+              <option value="#64172d">Burgundy</option>
+              <option value="#174939">Forest green</option>
+              <option value="#25365b">Midnight blue</option>
+              <option value="#452852">Plum</option>
+              <option value="#292929">Charcoal</option>
+            </select></label>
+            <label>Announcement<input name="announcement" maxlength="140"></label>
+            <label>Featured collection heading<input name="heading" maxlength="70" placeholder="Featured wigs"></label>
+          </details>
+          <details>
+            <summary>Contact &amp; social links</summary>
+            <label>Business email<input type="email" name="email" maxlength="120"></label>
+            <label>Business address<input name="address" maxlength="180"></label>
+            <label>Instagram<input type="url" name="instagram" maxlength="300" placeholder="https://instagram.com/…"></label>
+            <label>TikTok<input type="url" name="tiktok" maxlength="300" placeholder="https://tiktok.com/@…"></label>
+            <label>Facebook<input type="url" name="facebook" maxlength="300" placeholder="https://facebook.com/…"></label>
+          </details>
+          <details>
+            <summary>About &amp; policies</summary>
+            <label>About the business<textarea name="about" maxlength="900" rows="4"></textarea></label>
+            <label>Delivery<textarea name="delivery" maxlength="900" rows="4"></textarea></label>
+            <label>Returns<textarea name="returns" maxlength="900" rows="4"></textarea></label>
+          </details>
+          <button class="primary">Save storefront</button>
+        </form>
+        <p id="profileStatus" role="status"></p>
+      </section>
+      </div>
     </main>
   </body>
 </html>

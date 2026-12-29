@@ -1754,3 +1754,19 @@ dialog.confirmation {
 .confirmation button[value="cancel"] {
   border: 1px solid #bba9a9;
 }
+
+#announcement {
+  text-align: center;
+  background: var(--wine);
+  color: white;
+  padding: 9px 5%;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+#adminLink { margin: 8px; }
+.logo img { width: auto; max-width: 100%; height: 42px; object-fit: contain; }
+#featuredHeading { overflow-wrap: anywhere; min-width: 0; }
+#business { margin: 3rem auto; width: min(90%, 840px); }
+#business details { border-top: 1px solid #decfcc; }
+#business summary { cursor: pointer; padding: 16px 0; font: 1.3rem var(--serif); }
+#business p { white-space: pre-line; overflow-wrap: anywhere; padding-bottom: 20px; }

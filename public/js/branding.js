@@ -2,19 +2,6 @@ function shopName(settings) {
   return typeof settings.name === "string" && settings.name.trim() || "Shop";
 }
 
-function profileLink(platform, value) {
-  if (!value) return "";
-  try {
-    const url = new URL(value);
-    const domain = platform.toLowerCase() + ".com";
-    if (url.hostname !== domain && url.hostname !== "www." + domain) return "";
-    if (url.protocol !== "https:" || url.username || url.password || url.port) return "";
-    return url.pathname === "/" ? "" : url.href;
-  } catch {
-    return "";
-  }
-}
-
 function renderBrand(settings) {
   const name = shopName(settings);
   document.title = document.getElementById("rail")
@@ -54,3 +41,57 @@ document.querySelectorAll("[data-copy]").forEach((element) => {
   const key = element.dataset.copy;
   element.textContent = key === "choice" ? catalogue.second.label.toLowerCase() : catalogue[key];
 });
+
+function showInformation(profile) {
+  Object.assign(store, profile);
+  renderBrand(store);
+  if (profile.logo && logoLink(profile.logo)) {
+    document.querySelectorAll(".logo").forEach((link) => {
+      const image = document.createElement("img");
+      image.alt = shopName(store);
+      image.referrerPolicy = "no-referrer";
+      image.onload = () => link.replaceChildren(image);
+      image.src = logoLink(profile.logo);
+    });
+  }
+  if (/^#[0-9a-f]{6}$/.test(profile.accent)) {
+    document.documentElement.style.setProperty("--wine", profile.accent);
+  }
+  const banner = document.getElementById("announcement");
+  banner.textContent = profile.announcement || "";
+  banner.hidden = !profile.announcement;
+  const heading = document.getElementById("featuredHeading");
+  if (heading && profile.heading) heading.textContent = profile.heading;
+
+  const business = document.getElementById("business");
+  const topics = {
+    About: profile.about, Delivery: profile.delivery, Returns: profile.returns,
+    Contact: [profile.email, profile.address].filter(Boolean).join("\n"),
+  };
+  for (const [title, text] of Object.entries(topics)) {
+    if (!text) continue;
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = title;
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    details.append(summary, paragraph);
+    business.append(details);
+    business.hidden = false;
+  }
+}
+
+if (typeof connection !== "undefined" && connection) {
+  readProfile().then(showInformation).catch(() => {
+    // Keep the local storefront usable if the public settings cannot load.
+  });
+}
+
+if (adminChannel) {
+  const shortcut = document.getElementById("adminLink");
+  adminChannel.onmessage = event => { shortcut.hidden = event.data !== "active"; };
+  window.addEventListener("pageshow", () => {
+    shortcut.hidden = true;
+    adminChannel.postMessage("check");
+  });
+}

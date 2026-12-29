@@ -63,6 +63,23 @@ async function checkSettings(environment, guest, shopper) {
   const anonymous = environment.authenticatedContext("owner", {
     firebase: { sign_in_provider: "anonymous" },
   }).firestore();
+  const brand = doc(owner, "settings/branding");
+  const profile = {
+    name: "Bcee Hairluxe", accent: "#64172d", announcement: "", heading: "", logo: "",
+    email: "", address: "", about: "", delivery: "", returns: "", instagram: "https://instagram.com/test",
+    tiktok: "", facebook: "",
+  };
+  await setDoc(brand, profile);
+  assert.deepEqual((await getDocFromServer(doc(guest, "settings/branding"))).data(), profile);
+  for (const bad of [{ name: " " }, { delivery: "a".repeat(901) }, { whatsapp: "123" },
+      { logo: "javascript:bad" }, { instagram: "https://instagram.com.example.org/me" }]) {
+    await assertFails(updateDoc(brand, bad));
+  }
+  for (const visitor of [guest, shopper, second, anonymous]) {
+    await assertFails(setDoc(doc(visitor, "settings/branding"), profile));
+  }
+  await assertFails(deleteDoc(brand));
+  console.log("PASS owner-only branding, public read and invalid profile rejection");
   const grant = doc(owner, "access/owner");
   assert.equal((await getDocFromServer(grant)).data().uid, "owner");
   await assertFails(updateDoc(grant, { uid: "shopper" }));
@@ -115,6 +132,7 @@ async function checkSecondAdmin(environment) {
   await environment.withSecurityRulesDisabled(async (context) => {
     await updateDoc(doc(context.firestore(), path), { canManageCheckout: true });
   });
+  await assertFails(updateDoc(doc(admin, "settings/branding"), { name: "No" }));
   await setDoc(settings, number);
   await assertFails(getDocFromServer(doc(admin, "access/owner")));
   await assertFails(setDoc(doc(admin, "access/owner"), original));

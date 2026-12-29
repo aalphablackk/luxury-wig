@@ -5,6 +5,13 @@ const notice = document.getElementById("status");
 const numberInput = settings.elements.number;
 const disable = document.getElementById("disable");
 let token = "";
+let sessionTimer;
+const overview = document.getElementById("overview");
+const editor = document.getElementById("editor");
+const profileForm = document.getElementById("profile");
+const profileStatus = document.getElementById("profileStatus");
+const logout = document.getElementById("logout");
+const shopTitle = document.getElementById("shopTitle");
 
 async function prepareLogin() {
   if (!connection) {
@@ -45,6 +52,12 @@ numberInput.oninput = previewNumber;
 
 function signOut() {
   token = "";
+  clearTimeout(sessionTimer);
+  adminChannel?.postMessage("inactive");
+  overview.hidden = editor.hidden = logout.hidden = profileForm.hidden = true;
+  profileForm.reset();
+  shopTitle.textContent = "Store settings";
+  document.getElementById("panelTitle").textContent = "Sign in";
   settings.reset();
   settings.hidden = true;
   login.hidden = false;
@@ -105,6 +118,12 @@ login.onsubmit = async function (event) {
     notice.textContent = current ? "Current destination is +" + current : "Checkout is disabled.";
     login.hidden = true;
     settings.hidden = false;
+    sessionTimer = setTimeout(signOut, 55 * 60 * 1000);
+    overview.hidden = logout.hidden = false;
+    document.getElementById("panelTitle").textContent = "WhatsApp orders";
+    showStock();
+    loadEditor(access.seat);
+    adminChannel?.postMessage("active");
   } catch {
     notice.textContent = "Could not verify dashboard access. Check your account and connection.";
   } finally {
@@ -118,7 +137,7 @@ async function saveRecipient(number) {
     ? await confirmAction("Save WhatsApp number?", "New orders will open in WhatsApp for +" + number + ".", "Save number")
     : await confirmAction("Disable checkout?", "Customers will no longer be able to open orders in WhatsApp from the shop.", "Disable checkout");
   if (!confirmed) return;
-  settings.inert = true;
+  document.querySelector("main").inert = true;
   notice.textContent = "Saving…";
   try {
     const response = await fetch(settingsUrl() + "?updateMask.fieldPaths=whatsapp", {
@@ -130,16 +149,20 @@ async function saveRecipient(number) {
     if (response.status === 401 || response.status === 403) {
       signOut();
       notice.textContent = "Access expired or was revoked. Sign in again.";
+      confirmAction("Sign in again", notice.textContent);
       return;
     }
     if (!response.ok) throw new Error();
     numberInput.value = number ? "+" + number : "";
     previewNumber();
     notice.textContent = number ? "Saved. Orders now go to +" + number : "Checkout is disabled.";
+    if (number) confirmAction("Number saved", "WhatsApp orders will now open for +" + number + ".");
+    else confirmAction("Checkout disabled", "Customers can still preview their order and copy the message.");
   } catch {
     notice.textContent = "Save unconfirmed. Sign in again to check the current number.";
+    confirmAction("Could not confirm save", notice.textContent);
   } finally {
-    settings.inert = false;
+    document.querySelector("main").inert = false;
   }
 }
 
@@ -150,4 +173,103 @@ settings.onsubmit = function (event) {
 };
 disable.onclick = () => saveRecipient("");
 
+
+function showStock() {
+  const inventory = document.getElementById("inventory");
+  inventory.replaceChildren();
+  let available = 0;
+  for (const product of products) {
+    const count = product.variants.reduce((sum, option) => sum + option.stock, 0);
+    if (count > 0) available++;
+    const row = document.createElement("p");
+    row.textContent = product.name + " · " + (count ? count + " in stock" : "Sold out");
+    inventory.append(row);
+  }
+  document.getElementById("total").textContent = products.length;
+  document.getElementById("available").textContent = available;
+  document.getElementById("sold").textContent = products.length - available;
+}
+
+async function loadEditor(seat) {
+  const session = token;
+  editor.hidden = seat !== "owner";
+  profileStatus.textContent = "Loading storefront…";
+  try {
+    const profile = await readProfile();
+    if (session !== token) return;
+    shopTitle.textContent = profile.name || store.name;
+    if (seat !== "owner") return;
+    for (const key of profileKeys) {
+      const input = profileForm.elements.namedItem(key);
+      input.value = profile[key] || store[key] || input.defaultValue || "";
+    }
+    if (!profile.accent) profileForm.elements.accent.value = "#64172d";
+    profileStatus.textContent = "";
+    profileForm.hidden = false;
+  } catch {
+    if (session === token) profileStatus.textContent = "Storefront unavailable. Reload and sign in again to retry.";
+  }
+}
+
+function profileError(input) {
+  if (!input.validity.valid) return "Check the format of this field.";
+  const value = input.value.trim();
+  if (input.name === "name" && !value) return "Enter your business name.";
+  if (!value) return "";
+  if (input.name === "logo" && !logoLink(value)) return "Use an HTTPS image URL.";
+  if (["instagram", "facebook", "tiktok"].includes(input.name) && !profileLink(input.name, value)) {
+    return "Use the full HTTPS profile link for " + input.name + ".";
+  }
+  return "";
+}
+
+profileForm.onsubmit = async function (event) {
+  event.preventDefault();
+  if (!token || profileForm.hidden || editor.hidden) return;
+  const fields = {};
+  for (const key of profileKeys) {
+    const input = profileForm.elements.namedItem(key);
+    const error = profileError(input);
+    if (error) {
+      const group = input.closest("details");
+      if (group) group.open = true;
+      input.focus();
+      profileStatus.textContent = error;
+      return;
+    }
+    fields[key] = { stringValue: input.value.trim() };
+  }
+  if (!await confirmAction("Publish storefront?", "Customers will see these details when they next load the shop.", "Publish")) return;
+  document.querySelector("main").inert = true;
+  profileStatus.textContent = "Saving…";
+  try {
+    const response = await fetch(brandingUrl(), {
+      method: "PATCH", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ fields }), signal: AbortSignal.timeout(8000), redirect: "error",
+    });
+    if ([401, 403].includes(response.status)) {
+      signOut();
+      notice.textContent = "Save denied. Check owner access and sign in again.";
+      return;
+    }
+    if (!response.ok) throw new Error();
+    shopTitle.textContent = fields.name.stringValue;
+    profileStatus.textContent = "Storefront saved. Refresh any open shop tabs.";
+    confirmAction("Storefront updated", profileStatus.textContent);
+  } catch {
+    profileStatus.textContent = "Save unconfirmed. Check the storefront before retrying.";
+    confirmAction("Check your connection", profileStatus.textContent);
+  } finally {
+    document.querySelector("main").inert = false;
+  }
+};
+
+if (adminChannel) {
+  adminChannel.onmessage = event => {
+    if (token && event.data === "check") adminChannel.postMessage("active");
+  };
+  window.addEventListener("pagehide", () => {
+    if (token) signOut();
+  });
+}
 prepareLogin();

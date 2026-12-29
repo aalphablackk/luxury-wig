@@ -13,7 +13,8 @@ function confirmAction(title, message, action) {
     </form>`;
   dialog.querySelector("h2").textContent = title;
   dialog.querySelector("p").textContent = message;
-  dialog.querySelector(".primary").textContent = action;
+  dialog.querySelector(".primary").textContent = action || "Done";
+  if (!action) dialog.querySelector("[value=cancel]").remove();
   document.body.append(dialog);
   return new Promise((resolve) => {
     dialog.onclose = () => {

@@ -4,7 +4,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
-const files = ["store", "branding", "products", "options", "shop", "bag", "details", "order"];
+const files = ["store", "profile", "branding", "products", "options", "shop", "bag", "details", "order"];
 const scripts = files.map((name) => fs.readFileSync("public/js/" + name + ".js", "utf8"));
 const stored = {
   "luxury-bag": '["wave","bob","bob","removed",null]',
