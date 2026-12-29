@@ -7,6 +7,8 @@ function money(amount) {
 }
 
 function photo(product, back = false, option = product.variants[0]) {
+  if (option.frontPhoto) return cloudPhoto(option.frontPhoto);
+  if (product.frontPhoto) return cloudPhoto(back && product.backPhoto ? product.backPhoto : product.frontPhoto);
   const name = option.image || product.picture || product.id;
   const suffix = back && product.hasBack && !option.image ? "-back" : "";
   return "images/" + name + suffix + ".webp";

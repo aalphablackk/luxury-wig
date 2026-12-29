@@ -12,7 +12,7 @@ let editing;
 for (const sample of bundled) pictureMenu.add(new Option(sample.name, sample.id));
 pictureMenu.onchange = () => {
   const image = document.getElementById("stockPicture");
-  image.hidden = !pictureMenu.value;
+  image.hidden = pictureMenu.disabled || !pictureMenu.value;
   if (pictureMenu.value) image.src = "/images/" + pictureMenu.value + ".webp";
 };
 
@@ -52,7 +52,7 @@ function renderStock() {
     const row = document.createElement("div");
     row.className = "stockRow";
     const image = document.createElement("img");
-    image.src = "/images/" + item.picture + ".webp";
+    image.src = cloudPhoto(item.frontPhoto) || "/images/" + item.picture + ".webp";
     image.alt = "";
     const info = document.createElement("div");
     info.textContent = item.name;
@@ -88,6 +88,7 @@ function addOption(option = {}) {
     if (variantList.childElementCount === 1) return confirmAction("One option required", "Edit the remaining option or add another first.");
     if (await confirmAction("Remove option?", "Save the product to apply this change.", "Remove")) row.remove();
   };
+  row.append(photoField("Option photo (optional)", "frontPhoto", option.frontPhoto));
   variantList.append(row);
 }
 
@@ -97,7 +98,7 @@ function editItem(item) {
   for (const key of ["name", "texture", "lace", "detail", "picture"]) {
     itemForm.elements.namedItem(key).value = item?.[key] || "";
   }
-  pictureMenu.onchange();
+  editPhotos(item);
   for (const key of ["published", "featured"]) itemForm.elements[key].checked = Boolean(item?.[key]);
   variantList.replaceChildren();
   (item?.variants || [{}]).forEach(addOption);
@@ -110,6 +111,9 @@ function editItem(item) {
 }
 
 function closeItem() {
+  activePicker = null;
+  library?.hide?.();
+  mainPhotos.replaceChildren();
   itemForm.hidden = true;
   document.getElementById("newItem").hidden = false;
   stockList.hidden = false;
@@ -163,14 +167,26 @@ itemForm.onsubmit = event => {
   for (const key of ["name", "texture", "lace", "detail", "picture"]) {
     item[key] = itemForm.elements.namedItem(key).value.trim();
   }
+  for (const input of itemForm.querySelectorAll("[data-photo]")) {
+    if (input.value.trim() !== input.dataset.ready) {
+      input.focus();
+      return confirmAction("Check photo", "Wait for the preview or remove the unavailable photo before saving.");
+    }
+  }
+  for (const input of mainPhotos.querySelectorAll("[data-photo]")) {
+    if (input.dataset.ready) item[input.dataset.photo] = input.dataset.ready;
+  }
+  if (item.frontPhoto) item.picture = "";
   item.published = itemForm.elements.published.checked;
   item.featured = itemForm.elements.featured.checked;
   item.variants = Array.from(variantList.children, row => {
     const option = { id: row.dataset.id };
-    for (const input of row.querySelectorAll("input")) {
+    for (const input of row.querySelectorAll("input[name]")) {
       option[input.name] = input.type === "number" ? input.valueAsNumber : input.value.trim();
     }
-    if (row.dataset.image && item.picture === editing?.picture) option.image = row.dataset.image;
+    const customPhoto = row.querySelector("[data-photo]").dataset.ready;
+    if (customPhoto) option.frontPhoto = customPhoto;
+    else if (!item.frontPhoto && row.dataset.image && item.picture === editing?.picture) option.image = row.dataset.image;
     return option;
   });
   const next = editing ? stockItems.map(old => old.id === item.id ? item : old) : [...stockItems, item];

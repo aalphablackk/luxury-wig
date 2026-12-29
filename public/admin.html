@@ -4,16 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Sign in</title>
-    <link rel="stylesheet" href="/css/style.css?v=87b">
-    <link rel="stylesheet" href="/css/admin.css?v=87b">
-    <script src="/js/settings.js?v=87b" defer></script>
-    <script src="/js/store.js?v=87b" defer></script>
-    <script src="/js/products.js?v=87b" defer></script>
-    <script src="/js/profile.js?v=87b" defer></script>
-    <script src="/js/confirmation.js?v=87b" defer></script>
-    <script src="/js/inventory.js?v=87b" defer></script>
-    <script src="/js/admin.js?v=87b" defer></script>
-    <script src="/js/stock-editor.js?v=87b" defer></script>
+    <link rel="stylesheet" href="/css/style.css?v=88a">
+    <link rel="stylesheet" href="/css/admin.css?v=88a">
+    <script src="/js/settings.js?v=88a" defer></script>
+    <script src="/js/store.js?v=88a" defer></script>
+    <script src="/js/products.js?v=88a" defer></script>
+    <script src="/js/profile.js?v=88a" defer></script>
+    <script src="/js/confirmation.js?v=88a" defer></script>
+    <script src="/js/photos.js?v=88a" defer></script>
+    <script src="/js/inventory.js?v=88a" defer></script>
+    <script src="/js/admin.js?v=88a" defer></script>
+    <script src="/js/photo-editor.js?v=88a" defer></script>
+    <script src="/js/stock-editor.js?v=88a" defer></script>
   </head>
   <body>
     <main>
@@ -50,9 +52,15 @@
             <label>Product name<input name="name" required maxlength="65"></label>
             <label>Texture<input name="texture" required maxlength="35"></label>
             <label>Lace type<input name="lace" required maxlength="35"></label>
-            <label>Catalogue photo<select name="picture" required><option value="">Choose a photo</option></select></label>
+            <label>Built-in photo<select name="picture" required><option value="">Choose a photo</option></select></label>
           </div>
           <img id="stockPicture" alt="Selected product">
+          <div class="mediaBox">
+            <h3>Product photos</h3>
+            <label>Cloudinary cloud name<input id="cloudName" autocomplete="off" maxlength="60" placeholder="Your cloud name"></label>
+            <p id="photoHint" class="caption" role="status"></p>
+            <div id="mainPhotos"></div>
+          </div>
           <label>Description<input name="detail" required maxlength="600"></label>
           <label class="tick"><input type="checkbox" name="published"> Published in shop</label>
           <label class="tick"><input type="checkbox" name="featured"> Featured on homepage (up to five)</label>

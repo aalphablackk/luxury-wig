@@ -12,8 +12,8 @@ function buildGallery() {
       <button class="print" id="print${index}" aria-label="${product.name}" onclick="choose(${index})">
         <span class="hook"></span>
         <span class="paper">
-          <img src="${photo(product, false)}" alt="">
-          <img class="reverse" src="${photo(product, true)}" alt="">
+          <img src="${photo(product, false, {})}" alt="">
+          <img class="reverse" src="${photo(product, true, {})}" alt="">
         </span>
       </button>`;
     dots += `<button id="dot${index}" aria-label="Show ${product.name}" onclick="choose(${index})"></button>`;

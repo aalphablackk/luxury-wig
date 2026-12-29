@@ -21,7 +21,7 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 | 8.5 · Optional accounts | Email and merge tested locally. Google tested with a simulated credential. | Link a guest to email or Google without losing their UID. Test cancellation, recovery and merging into an existing account without duplicating quantities. |
 | 8.6 · Store settings | [Two dashboard roles](ADMIN-TEST.md) and WhatsApp destination deployed. Owner login confirmed. Both roles tested locally | Verify the owner editor, branding and policies after deploying rules and Hosting. |
 | 8.7 · Inventory | Owner editor implemented and tested locally | Add and edit products, variants, prices, availability and stock through protected forms. |
-| 8.8 · Product photos | Planned | Select Cloudinary photos, validate them and map images to the appropriate options. |
+| 8.8 · Product photos | Owner photo picker and URL previews implemented | Verify a real Cloudinary upload, variant override and WhatsApp links on a phone. |
 | 8.9 · Catalogue integration | Published catalogue and stale checkout checks implemented. Live checks pending | Replace samples with published inventory, check stale selections and verify updates across devices without redeployment. |
 | 10 · Launch | Planned for Firebase Hosting | Review a hosted test version. Rehearse a WhatsApp enquiry, manual payment confirmation, dispatch and stock update. Confirm owner sign-off, backup and recovery steps before publication. |
 

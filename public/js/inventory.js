@@ -24,14 +24,23 @@ function checkInventory(items) {
         !validText(item.texture, 35) || !validText(item.lace, 35)) {
       throw new Error("Complete all product details. Avoid angle brackets, double quotes and line breaks.");
     }
-    if (!bundled.some(sample => sample.id === item.picture) ||
-        typeof item.featured !== "boolean" || typeof item.published !== "boolean") throw new Error("Check product settings.");
+    if ((item.frontPhoto !== undefined && !cloudOfPhoto(item.frontPhoto)) ||
+        (item.backPhoto !== undefined && (!item.frontPhoto || !cloudOfPhoto(item.backPhoto)))) {
+      throw new Error("Choose a valid Cloudinary front photo before adding a back photo.");
+    }
+    if (!(item.frontPhoto && item.picture === "") && !bundled.some(sample => sample.id === item.picture)) {
+      throw new Error("Choose a built-in photo or upload a front photo.");
+    }
+    if (typeof item.featured !== "boolean" || typeof item.published !== "boolean") throw new Error("Check product settings.");
     if (!Array.isArray(item.variants) || !item.variants.length || item.variants.length > 30) {
       throw new Error("Each product needs 1 to 30 options.");
     }
     const choices = new Set();
     for (const option of item.variants) {
       checkId(option.id);
+      if (option.frontPhoto !== undefined && !cloudOfPhoto(option.frontPhoto)) {
+        throw new Error("Check the variant photo URL.");
+      }
       if (!validText(option.colour, 45) || !Number.isInteger(option.length) || option.length < 1 || option.length > 100 ||
           !Number.isInteger(option.price) || option.price < 1 || option.price > 100000000 ||
           !Number.isInteger(option.stock) || option.stock < 0 || option.stock > 10000 ||
@@ -43,8 +52,8 @@ function checkInventory(items) {
       choices.add(choice);
     }
     const source = bundled.find(sample => sample.id === item.picture);
-    item.hasBack = Boolean(source.hasBack);
-    item.wall = source.wall || "#f4e6df";
+    item.hasBack = item.frontPhoto ? Boolean(item.backPhoto) : Boolean(source.hasBack);
+    item.wall = source?.wall || "#f4e6df";
   }
   if (items.filter(item => item.featured && item.published).length > 5) throw new Error("Unfeature a product before adding a sixth featured style.");
 }

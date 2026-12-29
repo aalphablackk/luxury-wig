@@ -90,3 +90,12 @@ textarea, select {
   .productFields { grid-template-columns: minmax(0,1fr); }
   #variantList input { padding: 10px 5px; }
 }
+
+.mediaBox { border-block: 1px solid #eadad8; padding: 18px 0; }
+.mediaBox h3 { margin: 0 0 16px; color: var(--wine); font: 1.45rem var(--serif); }
+#mainPhotos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(235px,100%),1fr)); }
+.photoField { display: grid; align-content: start; gap: 12px; min-width: 0; background: var(--base); padding: 14px; border-radius: 8px; }
+.photoField img { height: 190px; object-fit: contain; }
+.photoField small { color: var(--wine); }
+.photoField small:empty { display: none; }
+#variantList .photoField { grid-column: 1 / -1; }

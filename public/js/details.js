@@ -61,7 +61,7 @@ function matchingFirstChoice() {
 
 function detailView(back) {
   const option = findVariant(selectedProduct, firstChoice, secondChoice) || matchingFirstChoice()[0];
-  const hasBack = selectedProduct.hasBack && !option.image;
+  const hasBack = selectedProduct.hasBack && !option.frontPhoto && !option.image;
   const useBack = Boolean(back && hasBack);
   const image = byId("detailPhoto");
   image.src = photo(selectedProduct, useBack, option);

@@ -60,3 +60,15 @@ Deploy the updated rules and Hosting together. Leave existing owner and admin re
 - As owner, publish the business name, an HTTPS logo URL, accent colour, featured heading, announcement, contact information, social URLs and policies. Use public details only. Blank optional fields hide their content or restore defaults. Reload both shop pages and check the footer, title, logo and order greeting.
 - View shop opens a separate tab. An open dashboard tab never grants a storefront shortcut. Sign in on the shop with an active owner or admin account to see it. Check that it disappears on logout or revocation. The shortcut never shares credentials and requires a fresh login when opened. Firestore enforces every protected write.
 - Confirm the second admin cannot edit branding even when checkout access is enabled. Test invalid social links, missing logo images and long names on mobile.
+
+## Cloudinary product photos
+
+1. Sign in as the store owner at /admin and open Inventory. Edit a product or choose Add product.
+2. Enter the cloud name from your Cloudinary product environment. The browser remembers this public name when you open the picker. Never enter an API secret, password or API key in this field.
+3. Choose Upload or choose next to the front photo. Sign in through Cloudinary if asked. Upload a new public photo or select one from your Media Library and choose Use photo. Repeat for an optional back photo. The picker uses Cloudinary authentication. It needs no unsigned preset.
+4. If the widget is unavailable, paste the original HTTPS image URL from Cloudinary. Use the standard res.cloudinary.com delivery URL with an image extension and simple file names. Wait for the Ready preview. The shop requests a WebP copy limited to 1200 by 1600 pixels with automatic quality. Check transformation permissions if it does not appear.
+5. An option photo replaces the front view for that colour and length. To reuse the same image across lengths, select it for each matching option. The shop hides the generic back view for options with their own photo. Remove the override to use the main photos again.
+6. Save the product. Keep Published unchecked for a draft. Uploading to Cloudinary happens before the inventory save. Cancelling the edit or removing a photo from the shop leaves the Cloudinary asset in place. Public image URLs are accessible to anyone with the link even when the product is a draft.
+7. Refresh the shop. Check the gallery, colour selection, bag and WhatsApp photo links before sending any messages. If the device is shared, sign out of Cloudinary separately.
+
+The emulator test in tests/firestore/photos_browser.py uses simulated Cloudinary responses. Run it on a fresh demo project with the Auth, Firestore and Hosting emulators. A real account upload still needs a signed-in Cloudinary session.
