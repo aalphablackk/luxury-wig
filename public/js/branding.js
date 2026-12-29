@@ -21,15 +21,25 @@ function renderBrand(settings) {
     }
   });
 
+  renderSocialLinks(settings);
+}
+
+function renderSocialLinks(settings) {
   const links = document.getElementById("socials");
   links.replaceChildren();
   for (const platform of ["Instagram", "TikTok", "Facebook"]) {
-    const url = profileLink(platform, settings[platform.toLowerCase()]);
+    const key = platform.toLowerCase();
+    const url = profileLink(platform, settings[key]);
     if (!url) continue;
+
     const link = document.createElement("a");
     link.href = url;
-    link.textContent = platform;
-    link.className = "link";
+    link.title = platform;
+    link.setAttribute("aria-label", platform);
+    const icon = document.createElement("img");
+    icon.src = "icons/" + key + ".svg";
+    icon.alt = "";
+    link.appendChild(icon);
     links.appendChild(link);
   }
   links.hidden = !links.childElementCount;

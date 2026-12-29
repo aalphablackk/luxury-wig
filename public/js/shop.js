@@ -101,7 +101,7 @@ function resultRow(offer) {
   const option = offer.first;
   return `
     <button class="result" data-action="openOffer" data-key="${offer.key}">
-      <img src="${photo(product, false, option)}" alt="">
+      <img loading="lazy" decoding="async" src="${photo(product, false, option)}" alt="">
       <span>${product.name}<small>${offer.label}</small></span>
       <strong>${offer.soldOut ? "Sold out" : offer.priceText}</strong>
     </button>`;

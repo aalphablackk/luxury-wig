@@ -3,8 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Browse the collection, compare available options and send an order enquiry through WhatsApp." />
-    <title>Shop</title>
+    <!-- Shop metadata -->
+    <title>All wigs | bcee_hairluxe</title>
+    <meta name="description" content="Shop bcee_hairluxe wigs by texture, colour and length. Compare prices and check availability before ordering on WhatsApp." />
+    <link rel="canonical" href="https://bceehairluxe.web.app/catalogue.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="bcee_hairluxe" />
+    <meta property="og:title" content="All wigs | bcee_hairluxe" />
+    <meta property="og:description" content="Shop bcee_hairluxe wigs by texture, colour and length. Compare prices and check availability before ordering on WhatsApp." />
+    <meta property="og:url" content="https://bceehairluxe.web.app/catalogue.html" />
+    <meta property="og:image" content="https://bceehairluxe.web.app/images/collection.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Wig Edit" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://bceehairluxe.web.app/images/collection.jpg" />
+    <!-- End shop metadata -->
+    <link rel="preload" href="fonts/playfair.woff" as="font" type="font/woff" crossorigin />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
 
@@ -31,11 +46,13 @@
     <script src="js/catalogue.js" defer></script>
   </head>
   <body id="home">
+    <a class="skip" href="#main">Skip to main content</a>
     <p id="announcement" hidden></p>
     <div id="accountBar">
       <p id="guestStatus" role="status" hidden></p>
     </div>
     <p id="previewStatus" role="status" hidden></p>
+    <button id="retryStock" class="primary" hidden>Retry loading products</button>
     <!-- Shared outline icons. Each button also has a text label for screen readers. -->
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <symbol id="heart" viewBox="0 0 24 24">
@@ -106,15 +123,15 @@
           aria-label="Wishlist"
           data-action="wishlist"
         >
-          <svg><use href="#heart" /></svg><span id="savedCount"></span>
+          <svg><use href="#heart" /></svg><span id="savedCount" aria-live="polite"></span>
         </button>
         <button class="icon" aria-label="Shopping bag" data-action="bag">
-          <svg><use href="#bag" /></svg><span id="bagCount"></span>
+          <svg><use href="#bag" /></svg><span id="bagCount" aria-live="polite"></span>
         </button>
       </div>
     </header>
 
-    <main class="catalogue">
+    <main id="main" tabindex="-1" class="catalogue">
       <div class="crumb">
         <a href="index.html">Home</a><span aria-hidden="true"> / </span> All <span data-copy="items">products</span>
       </div>

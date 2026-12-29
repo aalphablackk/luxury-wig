@@ -5,7 +5,7 @@
   },
   "hosting": {
     "public": "public",
-    "predeploy": ["node tests/firestore/prepare.js"],
+    "predeploy": ["node scripts/metadata.js", "node tests/firestore/prepare.js"],
     "headers": [
       {
         "source": "**",

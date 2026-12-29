@@ -160,7 +160,7 @@ function showBag() {
     const warning = option.stock === 0 ? "Sold out" : "Only " + option.stock + " left";
     rows += `
       <div class="result bag-row">
-        <img src="${photo(product, false, option)}" alt="">
+        <img loading="lazy" decoding="async" src="${photo(product, false, option)}" alt="">
         <div>
           ${product.name}<small>${description(option)}</small>
           <div class="stepper">

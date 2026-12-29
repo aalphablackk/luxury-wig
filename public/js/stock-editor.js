@@ -62,6 +62,8 @@ function renderStock() {
     const row = document.createElement("div");
     row.className = "stockRow";
     const image = document.createElement("img");
+    image.loading = "lazy";
+    image.decoding = "async";
     image.src = cloudPhoto(item.frontPhoto) || "/images/" + item.picture + ".webp";
     image.alt = "";
     const info = document.createElement("div");

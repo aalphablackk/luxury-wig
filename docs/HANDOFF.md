@@ -1,5 +1,9 @@
 # bcee_hairluxe project handoff
 
+**Storefront polish and social icons**
+
+Run `python tests/layout_browser.py` with Playwright and Chromium installed. Set `CHROMIUM_PATH` for a non-default executable. The test runs a local server and checks five widths, guest orders, social links, keyboard navigation, a simulated owner editor and retry after a stock failure. Run `node tests/hosting-config.test.js` for metadata and hosting checks. See [reuse instructions](REUSE.md#social-icons-and-sharing-previews) for preview images and settings.
+
 **29 December 2026 · Accounts and reuse**
 
 The live project requires six or more characters with uppercase, lowercase, number and symbol for new passwords. Existing users can sign in without a forced upgrade. Same-email account linking is enabled. The registration checklist and email errors share validation code. Run `node tests/validation.test.js` and `node tests/hosting-config.test.js` before deploying rules and Hosting together. The site blocks inline script handlers. Bind new controls from external JS. See [reuse instructions](REUSE.md) before changing catalogue fields or disabling bundled samples.

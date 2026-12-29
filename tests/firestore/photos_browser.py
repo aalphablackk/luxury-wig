@@ -71,6 +71,8 @@ with sync_playwright() as pw:
     shop.goto(base + "index.html?emulator=1")
     shop.wait_for_selector("#print0", state="attached")
     assert "front.jpg" in shop.locator("#print0 img").first.get_attribute("src")
+    shop.click("#dot0")
+    shop.click("#back")
     assert "back.png" in shop.locator("#print0 img").last.get_attribute("src")
     shop.goto(base + "catalogue.html?emulator=1")
     card = shop.locator(".view").filter(has_text="Sleek Bob").first

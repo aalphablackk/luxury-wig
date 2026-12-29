@@ -12,8 +12,8 @@ function buildGallery() {
       <button class="print" id="print${index}" aria-label="${product.name}" data-action="choose" data-key="${index}">
         <span class="hook"></span>
         <span class="paper">
-          <img src="${photo(product, false, {})}" alt="">
-          <img class="reverse" src="${photo(product, true, {})}" alt="">
+          <img src="${photo(product, false, {})}" alt="" fetchpriority="${index === current ? "high" : "auto"}">
+          <img class="reverse" fetchpriority="low" data-src="${photo(product, true, {})}" alt="">
         </span>
       </button>`;
     dots += `<button id="dot${index}" aria-label="Show ${product.name}" data-action="choose" data-key="${index}"></button>`;
@@ -67,6 +67,20 @@ function move(step) {
 }
 
 function turn(back) {
+  // Fetch a reverse photo only when the shopper asks to see it.
+  if (back) {
+    const index = current;
+    const image = byId("print" + index).querySelector(".reverse");
+    if (!image.src) {
+      image.onerror = () => {
+        image.removeAttribute("src");
+        if (current !== index || !showingBack) return;
+        turn(false);
+        confirmAction("Photo unavailable", "Please check your connection and try again.");
+      };
+      image.src = image.dataset.src;
+    }
+  }
   showingBack = back;
   rail.classList.toggle("turned", back);
   byId("front").setAttribute("aria-pressed", !back);
@@ -133,11 +147,12 @@ startShop(function () {
   buildStyleLinks();
   if (!featured.length) {
     byId("hero").hidden = true;
-    byId("products").textContent = catalogueOffline ? "Please reload to check availability." : "No products available yet.";
+    byId("products").textContent = catalogueOffline ? "" : "No products available yet.";
     watchReveals();
     return;
   }
   current = Math.min(current, featured.length - 1);
+  if (featured.length === 1) document.querySelector(".controls").hidden = true;
   buildGallery();
   choose(current);
   byId("products").innerHTML = featured

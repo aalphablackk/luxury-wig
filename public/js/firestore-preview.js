@@ -1,4 +1,4 @@
-// Phase 8.3 reads one demo document. No API keys or live project addresses.
+// The single-product preview is only for the local demo.
 const demoPath = "projects/demo-bceehairluxe/databases/(default)/documents/products/wave";
 
 function previewEnabled(location) {
@@ -62,50 +62,61 @@ async function loadWave(product) {
   }
 }
 
+// Keep the status outside the disabled controls so it can be announced.
+function loadingShop(loading) {
+  document.querySelector("header").inert = loading;
+  const main = byId("main");
+  main.inert = loading;
+  main.setAttribute("aria-busy", String(loading));
+}
+
+function stockUnavailable() {
+  catalogueOffline = true;
+  products.length = featured.length = 0;
+  // Keep the saved lists intact until stock can be checked again.
+  bag = [];
+  saved = [];
+  refreshCounts();
+  byId("previewStatus").textContent = "We couldn't check stock. Check your connection and try again.";
+  const retry = byId("retryStock");
+  retry.hidden = false;
+  retry.onclick = () => window.location.reload();
+}
+
 async function startShop(render) {
   const demo = previewEnabled(window.location);
   if (!demo && (typeof connection === "undefined" || !connection)) return render();
   if (typeof loadCatalogue === "function") {
-    document.body.inert = true;
-    byId("previewStatus").hidden = false;
-    byId("previewStatus").textContent = "Loading the collection…";
+    const status = byId("previewStatus");
+    loadingShop(true);
+    status.hidden = false;
+    status.textContent = "Loading the collection…";
     let published;
     try {
       published = await loadCatalogue();
     } catch {
-      catalogueOffline = true;
-      products.length = featured.length = 0;
-      byId("previewStatus").hidden = false;
-      byId("previewStatus").textContent = "Unable to check stock. Reload to retry.";
-      document.body.inert = false;
-      bag = [];
-      saved = [];
-      refreshCounts();
+      stockUnavailable();
+      loadingShop(false);
       return render();
     }
-    document.body.inert = false;
     if (!demo || published) {
-      if (demo) document.querySelectorAll('a[href="index.html"], a[href="catalogue.html"]').forEach(link => {
-        link.search = "?emulator=1";
-      });
-      document.body.inert = true;
+      if (demo) keepPreviewLinks();
+      status.textContent = "Restoring your bag and wishlist…";
       try {
         await startGuest();
       } finally {
-        byId("previewStatus").hidden = true;
-        document.body.inert = false;
+        status.hidden = true;
+        loadingShop(false);
       }
       return render();
     }
+    loadingShop(false);
   }
 
   const notice = byId("previewStatus");
   notice.hidden = false;
   notice.textContent = "Checking Body Wave in the local emulator…";
-  // Carry preview mode to the other page without changing photo or external links.
-  document.querySelectorAll('a[href="index.html"], a[href="catalogue.html"]').forEach((link) => {
-    link.search = "?emulator=1";
-  });
+  keepPreviewLinks();
   const product = products.find((item) => item.id === "wave");
   document.body.inert = true;
   try {
@@ -117,4 +128,11 @@ async function startShop(render) {
     document.body.inert = false;
     render();
   }
+}
+
+function keepPreviewLinks() {
+  // Carry preview mode to the other page without changing photo or external links.
+  document.querySelectorAll('a[href="index.html"], a[href="catalogue.html"]').forEach((link) => {
+    link.search = "?emulator=1";
+  });
 }

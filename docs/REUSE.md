@@ -40,6 +40,12 @@ A variant could have finish Blue and size EU 40. For whole-number sizes set `num
 
 Update collections, guide copy and the guide banner image. Empty arrays for collections and an empty object for guides hide those sections. Replace sample assets and review page copy before launch. Keep the HTML IDs used by the scripts.
 
+## Social icons and sharing previews
+
+In the dashboard, save a full HTTPS profile URL for Instagram, TikTok or Facebook. Clear a field to hide its icon. Both pages use the icons in `public/icons` and the current accent colour.
+
+When preparing a new brand, replace `public/images/collection.jpg` with a 1200 × 630 JPEG. Run `node scripts/metadata.js` to refresh the public HTML from the fallback name, project and catalogue in `public/js/store.js`. Hosting runs the same step before deployment. The main page and catalogue have different titles and canonical addresses. For a custom domain, also update the origin in the script. Admin edits update the rendered shop. Crawlers that skip JavaScript see the last deployed metadata, so update the fallback name and redeploy when renaming a shop.
+
 ## Verify before launch
 
 Run the validation, hosting configuration, store and variant tests with Node. Update sample-specific fixtures for the new store. Use the local emulators for access and account tests. Check mobile and desktop, visitor and owner views, duplicate signup, invalid passwords, photo selection, unavailable stock, cart clearing and the WhatsApp recipient. Test real Google and Cloudinary sign-in on the intended domain.

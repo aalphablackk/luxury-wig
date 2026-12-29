@@ -71,7 +71,7 @@ function applyFilters() {
     !lengthFilter.value &&
     order.value === "featured";
   grid.innerHTML = "";
-  byId("empty").hidden = matches.length !== 0;
+  byId("empty").hidden = matches.length !== 0 || catalogueOffline;
   showNextBatch();
 }
 
@@ -147,6 +147,12 @@ reset.onclick = function () {
 
 startShop(function () {
   buildStyleLinks();
+  if (!products.length) {
+    document.querySelector(".tools").hidden = true;
+    document.querySelector(".filter-bar").hidden = true;
+    if (!catalogueOffline) grid.textContent = "No products available yet.";
+    return;
+  }
   buildTextures();
   buildFilter(colour, catalogue.first);
   buildFilter(lengthFilter, catalogue.second);

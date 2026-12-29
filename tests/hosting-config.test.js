@@ -4,11 +4,23 @@ const vm = require("node:vm");
 
 for (const page of ["admin", "index", "catalogue"]) {
   const html = fs.readFileSync("public/" + page + ".html", "utf8");
+  assert.match(html, /href="#main"/);
+  if (page === "admin") {
+    assert.match(html, /noindex/);
+  } else {
+    const route = page === "index" ? "/" : "/catalogue.html";
+    const url = "https://bceehairluxe.web.app" + route;
+    assert.ok(html.includes(`rel="canonical" href="${url}"`));
+    assert.ok(html.includes(`property="og:url" content="${url}"`));
+    assert.match(html, /property="og:image" content="https:.*collection[.]jpg"/);
+    assert.match(html, /summary_large_image/);
+  }
   assert.match(html, /js\/store\.js[\s\S]*js\/settings\.js/);
   assert.ok(html.includes('rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"'));
   assert.doesNotMatch(html, /\son[a-z]+\s*=/i);
 }
 assert.ok(fs.existsSync("public/favicon.svg"));
+assert.ok(fs.existsSync("public/images/collection.jpg"));
 const headers = require("../firebase.json").hosting.headers.find(entry => entry.source === "**").headers;
 const policy = headers.find(header => header.key === "Content-Security-Policy").value;
 assert.match(policy, /script-src-attr 'none'/);

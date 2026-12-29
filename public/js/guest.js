@@ -13,6 +13,8 @@ function guestNotice(text) {
 function loadLibrary(part) {
   return new Promise((resolve, reject) => {
     const script = document.createElement("script");
+    // Download together, then execute in insertion order (app before auth).
+    script.async = false;
     script.src = "demo-sdk/firebase-" + part + "-compat.js";
     script.onload = resolve;
     script.onerror = reject;
@@ -21,7 +23,7 @@ function loadLibrary(part) {
 }
 
 async function guestSession() {
-  for (const part of ["app", "auth", "firestore"]) await loadLibrary(part);
+  await Promise.all(["app", "auth", "firestore"].map(loadLibrary));
   const demo = connection.project === "demo-bceehairluxe";
   let config = { projectId: connection.project, apiKey: "demo-key", authDomain: connection.project + ".firebaseapp.com" };
   if (!demo) {

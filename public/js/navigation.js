@@ -131,6 +131,7 @@ function buildStyleLinks() {
 for (const collection of collections) {
   const button = document.createElement("button");
   const image = document.createElement("img");
+  image.loading = "lazy";
   image.src = "images/" + collection.photo + ".webp";
   image.alt = "";
   button.append(image, collection.title);
