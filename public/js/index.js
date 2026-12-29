@@ -9,14 +9,14 @@ function buildGallery() {
   let dots = "";
   featured.forEach((product, index) => {
     portraits += `
-      <button class="print" id="print${index}" aria-label="${product.name}" onclick="choose(${index})">
+      <button class="print" id="print${index}" aria-label="${product.name}" data-action="choose" data-key="${index}">
         <span class="hook"></span>
         <span class="paper">
           <img src="${photo(product, false, {})}" alt="">
           <img class="reverse" src="${photo(product, true, {})}" alt="">
         </span>
       </button>`;
-    dots += `<button id="dot${index}" aria-label="Show ${product.name}" onclick="choose(${index})"></button>`;
+    dots += `<button id="dot${index}" aria-label="Show ${product.name}" data-action="choose" data-key="${index}"></button>`;
   });
   rail.innerHTML += portraits;
   byId("dots").innerHTML = dots;

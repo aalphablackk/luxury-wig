@@ -1,48 +1,43 @@
-# Adapting the storefront for another shop
+# Adapting the shop for another business
 
-Start with a copy for one business. Each client needs their own products, photos and Firebase project. Check the project ID before deploying. A new display name alone does not separate client data.
+## Everyday changes
 
-## Change the shop details
+Sign in at `/admin` as the owner. Edit the name, logo, accent, announcement, featured heading, contacts, socials, delivery information and policies. Leave unused links blank. Use Inventory to set product photos, descriptions, options, prices, stock and visibility. A saved draft stays private. Preview the shop in a separate guest window.
 
-Open [store.js](../public/js/store.js) and edit the first object. Both pages use it. These are public values, so never add passwords or private credentials.
+Save the checkout number in international format, including the country code. Confirm the recipient on a phone before taking orders. The owner can delegate this one setting to the second admin. Customers can order as guests. The WhatsApp message is editable and reserves no stock. Verify price, availability and payment before fulfilment.
 
-| Field | What to enter | Where it appears |
-| --- | --- | --- |
-| `name` | The public name, including spaces and punctuation | Header, footer, page titles and WhatsApp greeting |
-| [Admin → Store settings](FIREBASE.md#whatsapp-checkout-demo) | WhatsApp number in international format, stored separately in Firestore | Checkout on WhatsApp |
-| `instagram`, `facebook`, `tiktok` | Full HTTPS profile URLs on the platform’s main or www domain | Footer links |
+## Set up a separate shop
 
-Leave unused contacts empty. A number passing the format check may still belong to the wrong person. Verify the destination on a phone before launch. A missing number leaves copying available.
+1. Copy the repository. Give the new business its own Firebase project, Authentication users, Firestore database, Hosting site and Cloudinary account. Do not copy user records, role documents, local emulator exports or private credentials.
+2. Set the default project in `.firebaserc` and the matching `storeProject` in [store.js](../public/js/store.js). The app accepts the project's two default HTTPS Hosting domains. Review the explicit allowlist in [settings.js](../public/js/settings.js) before using a custom domain. Keep the local demo project separate.
+3. In the same store file, set the fallback name and social links, a new stable `shopId`, `shopLocale` and `currencySymbol`. Keep the ID when renaming an existing shop so saved bags keep working. The current price editor uses positive whole units.
+4. Enable Email/Password and Google. Select linking for accounts with the same email. In Authentication settings require at least six characters with uppercase, lowercase, numeric and special characters. Leave forced upgrades off to preserve existing logins. A future change to password policy should also update [validation.js](../public/js/validation.js) and its tests. Firebase enforces registration uniqueness. The form trims and lowercases addresses without stripping dots or plus tags.
+5. Deploy the rules and Hosting to the new project. Create the owner in Authentication and set `access/owner` in Firestore with the exact new UID in `uid` and boolean `active` set to true. Optionally set `access/admin` for a different UID, with `canManageCheckout` false unless explicitly delegated. Customers cannot write either document.
+6. Configure public information, stock and checkout in the dashboard. Follow the [photo setup](ADMIN-TEST.md#cloudinary-product-photos). Never include the Cloudinary API secret in browser files.
 
-Keep `shopId` unchanged when renaming an existing shop. Choose a new stable ID for another business. The bag and wishlist keys use this ID, so renaming a shop preserves saved items.
+## Change product types before adding stock
 
-## Change what the shop sells
+Set `catalogue.useSamples` to false in [store.js](../public/js/store.js) for a fresh catalogue with Cloudinary photos. Leaving it true offers the bundled photos and imports sample stock on the first inventory save. Changing the flag does not migrate existing records. Keep a backup and migrate any references to built-in photos before disabling them on an existing shop.
 
-The template supports two choices per variant. A variant is one combination a customer can buy. The first choice narrows the second. A wig can have colour and length. A shoe can have colour and size.
-
-For shoes, set `item` to `"shoe"`, `items` to `"shoes"`, and update the collection title, menus and guides in [store.js](../public/js/store.js). Keep the first choice as colour and change the second to the following object.
-
-```js
-second: { key: "size", label: "Size", plural: "sizes", unit: "", symbol: "" }
-```
-
-In [products.js](../public/js/products.js), a matching variant could look like this.
+The editor, filters, details, saved items and orders share two choices per variant. For shoes, use the following fields in the catalogue object.
 
 ```js
-{ id: "trainer-blue-40", colour: "Blue", size: "EU 40", price: 32000, stock: 3 }
+item: "shoe",
+items: "shoes",
+collection: "Everyday shoes",
+useSamples: false,
+group: "category",
+groupLabel: "Category",
+specification: "material",
+specificationLabel: "Material",
+first: { key: "finish", label: "Finish", plural: "finishes" },
+second: { key: "size", label: "Size", plural: "sizes", numeric: false, unit: "", symbol: "" },
 ```
 
-The key `"size"` tells the code to read `option.size`. The same value appears in the filter, detail drawer, bag and order. Use one type per field. Numeric values sort by magnitude. Text sizes keep their catalogue order in the second menu.
+A variant could have finish Blue and size EU 40. For whole-number sizes set `numeric: true` and a positive integer `max`. Keep field keys distinct from built-in fields such as name, price and stock. Changing keys after launch requires migrating stored inventory. Each product needs a unique pair of choices per variant. This small-shop layout accepts up to 100 products, 30 variants each and five featured products. The Firestore document size limit still applies.
 
-1. Set `group` and `specification` to product fields such as `"category"` and `"material"`. Supply those fields on each product. Choose unique variant IDs with letters, numbers and hyphens. Each pair of choices should identify one variant per product.
-2. Replace the sample inventory, collections, guide text and imagery. Keep five featured IDs for this portrait layout. Supply front and back WebP images for each featured product. Replace the initial menu photo in both HTML files. Clear the old ID mapping in `previousOptions` for a new business.
-3. Customise [style.css](../public/css/style.css) and the two HTML layouts. Keep the element IDs used by JavaScript. Prices currently use Nigerian naira.
-4. Run `node tests/variants.test.js` and `node tests/store.test.js` before replacing the samples. Adapt the sample-specific checks for the new catalogue. Check both pages on a phone and desktop, including long names, menu links, unavailable combinations, prices and the draft recipient.
+Update collections, guide copy and the guide banner image. Empty arrays for collections and an empty object for guides hide those sections. Replace sample assets and review page copy before launch. Keep the HTML IDs used by the scripts.
 
-## Follow the code
+## Verify before launch
 
-- [branding.js](../public/js/branding.js) writes the public name as text and checks contact links.
-- [options.js](../public/js/options.js) finds variants, prices and images. [details.js](../public/js/details.js) connects choices to the drawer.
-- [bag.js](../public/js/bag.js) saves IDs and quantities. [order.js](../public/js/order.js) rebuilds the message from current product data.
-
-This version reads trusted local files. Editing them on a hosted shop requires redeployment. WhatsApp checkout uses the authenticated settings form in the local demo. Other branding fields remain in local files. Validate remote data and replace HTML interpolation of untrusted product fields before accepting online inventory edits.
+Run the validation, hosting configuration, store and variant tests with Node. Update sample-specific fixtures for the new store. Use the local emulators for access and account tests. Check mobile and desktop, visitor and owner views, duplicate signup, invalid passwords, photo selection, unavailable stock, cart clearing and the WhatsApp recipient. Test real Google and Cloudinary sign-in on the intended domain.

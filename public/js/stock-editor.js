@@ -9,6 +9,16 @@ let stockVersions;
 let stockItems = [];
 let editing;
 
+// Field names and labels are shared by the editor, inventory checks and shop.
+const itemKeys = ["name", catalogue.group, catalogue.specification, "detail", "picture"];
+for (const field of ["group", "specification"]) {
+  const label = document.getElementById(field + "Label");
+  label.textContent = catalogue[field + "Label"];
+  label.nextElementSibling.name = catalogue[field];
+}
+pictureMenu.closest("label").hidden = !catalogue.useSamples;
+profileForm.elements.heading.placeholder = "Featured " + catalogue.items;
+
 for (const sample of bundled) pictureMenu.add(new Option(sample.name, sample.id));
 pictureMenu.onchange = () => {
   const image = document.getElementById("stockPicture");
@@ -36,7 +46,7 @@ async function openInventory(owner) {
     checkInventory(stockItems);
     renderStock();
     document.getElementById("newItem").disabled = false;
-    stockMessage.textContent = published.version ? "" : "The first save imports the current sample catalogue. Review the sample stock and prices before accepting orders.";
+    stockMessage.textContent = published.version || !catalogue.useSamples ? "" : "The first save imports the current sample catalogue. Review the sample stock and prices before accepting orders.";
   } catch {
     if (session !== token) return;
     stockMessage.textContent = "Inventory unavailable. Check the rules and reload before editing.";
@@ -60,7 +70,7 @@ function renderStock() {
     const quantity = item.variants.reduce((total, option) => total + option.stock, 0);
     const price = Math.min(...item.variants.map(option => option.price));
     note.textContent = (item.published ? "Published" : "Draft") + (item.featured ? " · Featured" : "") +
-      " · " + quantity + " units · From ₦" + price.toLocaleString("en-NG");
+      " · " + quantity + " units · From " + formatPrice(price);
     info.append(note);
     const edit = document.createElement("button");
     edit.className = "link";
@@ -78,12 +88,19 @@ function addOption(option = {}) {
   if (option.image) row.dataset.image = option.image;
   row.innerHTML = `
     <legend>Variant</legend>
-    <label>Colour<input name="colour" maxlength="45" required></label>
-    <label>Length (in)<input name="length" type="number" min="1" max="100" required></label>
-    <label>Price (₦)<input name="price" type="number" min="1" max="100000000" required></label>
+    <label>${catalogue.first.label}<input name="${catalogue.first.key}" maxlength="45" required></label>
+    <label>${catalogue.second.label} ${catalogue.second.symbol}<input name="${catalogue.second.key}" maxlength="45" required></label>
+    <label>Price (${currencySymbol})<input name="price" type="number" min="1" max="100000000" required></label>
     <label>Stock<input name="stock" type="number" min="0" max="10000" required></label>
     <button type="button" class="link">Remove option</button>`;
-  row.querySelectorAll("input").forEach(input => { input.value = option[input.name] ?? ""; });
+  row.querySelectorAll("input").forEach(input => {
+    if (input.name === catalogue.second.key && catalogue.second.numeric) {
+      input.type = "number";
+      input.min = 1;
+      input.max = catalogue.second.max;
+    }
+    input.value = option[input.name] ?? "";
+  });
   row.querySelector("button").onclick = async () => {
     if (variantList.childElementCount === 1) return confirmAction("One option required", "Edit the remaining option or add another first.");
     if (await confirmAction("Remove option?", "Save the product to apply this change.", "Remove")) row.remove();
@@ -95,7 +112,7 @@ function addOption(option = {}) {
 function editItem(item) {
   editing = item;
   itemForm.reset();
-  for (const key of ["name", "texture", "lace", "detail", "picture"]) {
+  for (const key of itemKeys) {
     itemForm.elements.namedItem(key).value = item?.[key] || "";
   }
   editPhotos(item);
@@ -124,7 +141,7 @@ async function commitInventory(next, title, message, action) {
   try { checkInventory(next); } catch (error) {
     return confirmAction("Check product", error.message);
   }
-  if (!stockVersions.published) message += " This also imports the current shop catalogue.";
+  if (!stockVersions.published && catalogue.useSamples) message += " This also imports the current shop catalogue.";
   if (!await confirmAction(title, message, action) || !token) return;
   const root = "projects/" + connection.project + "/databases/(default)/documents";
   const lists = ["published", "drafts"];
@@ -164,7 +181,7 @@ async function commitInventory(next, title, message, action) {
 itemForm.onsubmit = event => {
   event.preventDefault();
   const item = { id: editing?.id || crypto.randomUUID() };
-  for (const key of ["name", "texture", "lace", "detail", "picture"]) {
+  for (const key of itemKeys) {
     item[key] = itemForm.elements.namedItem(key).value.trim();
   }
   for (const input of itemForm.querySelectorAll("[data-photo]")) {

@@ -87,10 +87,11 @@ with sync_playwright() as pw:
     assert shop.locator('#adminLink').count() == 0
     assert shop.is_hidden('#navLogout')
     shop.click('#account')
+    shop.click('#changeMode')
     shop.fill('#customerEmail', 'customer-role-test@example.test')
-    shop.fill('#customerPassword', password)
+    shop.fill('#customerPassword', 'Aa1!' + password)
     shop.get_by_role('button', name='Create account').click()
-    shop.wait_for_function('document.querySelector("#account").textContent === "My account"')
+    shop.locator('#account:not([hidden])').filter(has_text='My account').wait_for(state="attached")
     shop.click('#hamburger')
     shop.wait_for_selector('#navLogout')
     assert shop.locator('#adminLink').count() == 0
@@ -99,7 +100,7 @@ with sync_playwright() as pw:
     a.click('#logout')
     assert a.is_hidden('#dashboardLabel')
     a.fill('#login [name=email]', 'customer-role-test@example.test')
-    a.fill('#login [name=password]', password)
+    a.fill('#login [name=password]', 'Aa1!' + password)
     a.click('#login button')
     a.get_by_text('Could not verify dashboard access', exact=False).wait_for()
     assert all(a.is_hidden(selector) for selector in ['#dashboardLabel', '#stockPanel', '#overview', '#settings', '#editor'])
@@ -111,12 +112,12 @@ with sync_playwright() as pw:
     v.fill('#customerEmail', email)
     v.fill('#customerPassword', password)
     v.click('#accountForm .primary')
-    v.wait_for_function('document.querySelector("#account").textContent==="My account"')
+    v.locator('#account:not([hidden])').filter(has_text='My account').wait_for(state="attached")
     v.click('#hamburger')
     v.wait_for_selector('#adminLink')
     v.click('#navLogout')
     v.click('.confirmation[open] .primary')
-    v.wait_for_function('document.querySelector("#account").textContent==="Log in" && !document.querySelector("#account").hidden')
+    v.locator('#account:not([hidden])').filter(has_text='Log in').wait_for(state="attached")
     assert v.locator('#adminLink').count() == 0
     assert not errors, errors
     print('PASS nav login role and logout', flush=True)
@@ -128,7 +129,7 @@ with sync_playwright() as pw:
     v.fill('#customerEmail', email)
     v.fill('#customerPassword', password)
     v.click('#accountForm .primary')
-    v.wait_for_function('document.querySelector("#account").textContent === "My account"')
+    v.locator('#account:not([hidden])').filter(has_text='My account').wait_for(state="attached")
     v.click('#hamburger')
     v.wait_for_selector('#adminLink')
     response = v.request.patch(

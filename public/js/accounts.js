@@ -108,21 +108,24 @@ function setupAccount(auth) {
   auth.onAuthStateChanged(current => {
     if (current?.uid !== user.uid) stopRoleChecks();
   });
-  byId("navLogout").onclick = async () => {
-    closeMenus();
-    if (!await confirmAction("Log out?", "End your shop and dashboard sessions in this browser.", "Log out")) return;
-    if (savingGuest || localStorage.getItem(guestPendingKey)) {
-      confirmAction("Still saving", "Reconnect and wait for your selections to finish saving before logging out.");
-      return;
-    }
-    try {
-      adminChannel?.postMessage("logout");
-      await auth.signOut();
-      window.location.reload();
-    } catch {
-      confirmAction("Logout failed", "Please try again.");
-    }
-  };
+  byId("navLogout").onclick = () => logOut(auth);
+}
+
+async function logOut(auth) {
+  if (changingAccount) return;
+  const pending = savingGuest || localStorage.getItem(guestPendingKey);
+  const message = "End your shop and dashboard sessions in this browser." +
+    (pending ? " Unsynced selections will stay on this device until you sign in again." : "");
+  if (!await confirmAction("Log out?", message, "Log out")) return;
+  changingAccount = true;
+  try {
+    adminChannel?.postMessage("logout");
+    await auth.signOut();
+    window.location.reload();
+  } catch {
+    changingAccount = false;
+    confirmAction("Logout failed", "Please try again.");
+  }
 }
 
 function showAccount(auth) {
@@ -130,11 +133,17 @@ function showAccount(auth) {
   const guest = !user || user.isAnonymous;
   openDrawer("My account", guest ? `
     <p>Save your bag and wishlist across devices. You can still order as a guest.</p>
-    <form id="accountForm">
-      <label>Email<input id="customerEmail" type="email" autocomplete="email" required></label>
-      <label>Password<input id="customerPassword" type="password" autocomplete="current-password" required minlength="6"></label>
-      <button class="primary" type="submit">Sign in</button>
-      <button class="secondary" type="submit" value="register">Create account</button>
+    <form id="accountForm" method="post" novalidate>
+      <label>Email<input id="customerEmail" type="email" autocomplete="email" placeholder="name@example.com" maxlength="254" aria-describedby="customerEmailError" required></label>
+      <small class="fieldError" id="customerEmailError" role="alert"></small>
+      <label>Password<input id="customerPassword" type="password" autocomplete="current-password" aria-describedby="customerPasswordError passwordChecks" required></label>
+      <small class="fieldError" id="customerPasswordError" role="alert"></small>
+      <div id="newPasswordHelp" hidden>
+        <strong>Your password needs</strong>
+        <ul id="passwordChecks"></ul>
+      </div>
+      <button class="primary" type="submit" id="submitAccount">Sign in</button>
+      <button class="secondary" type="button" id="changeMode">Create account</button>
       <button class="link" type="button" id="resetPassword">Forgot password?</button>
       <button class="secondary" type="button" id="googleLogin">Continue with Google</button>
     </form>
@@ -142,7 +151,9 @@ function showAccount(auth) {
     : '<p id="identity"></p><button class="primary" id="signOutCustomer">Sign out</button>');
   const feedback = document.createElement("p");
   feedback.setAttribute("role", "status");
-  inside.appendChild(feedback);
+  feedback.className = "accountNotice";
+  if (guest) byId("submitAccount").before(feedback);
+  else inside.appendChild(feedback);
 
   async function change(action) {
     if (changingAccount) return;
@@ -168,7 +179,16 @@ function showAccount(auth) {
       changingAccount = false;
       drawer.inert = false;
       const messages = {
-        "auth/email-already-in-use": "That email already has an account. Choose Sign in.",
+        "auth/email-already-in-use": "This email is already registered. Sign in or reset your password.",
+        "auth/account-exists-with-different-credential": "Sign in with the method you originally used for this email.",
+        "auth/invalid-credential": "Sign-in failed. Check your email and password.",
+        "auth/user-not-found": "Sign-in failed. Check your email and password.",
+        "auth/wrong-password": "Sign-in failed. Check your email and password.",
+        "auth/invalid-email": "Enter a valid email address.",
+        "auth/too-many-requests": "Too many attempts. Wait before trying again.",
+        "auth/network-request-failed": "Check your internet connection and try again.",
+        "auth/password-does-not-meet-requirements": "Check all the password requirements and try again.",
+        "auth/popup-blocked": "Allow the Google sign-in window or use email.",
         "auth/popup-closed-by-user": "Sign-in cancelled. Your selections are still here.",
         "auth/weak-password": "Choose a stronger password.",
         "auth/internal-error": "The sign-in service could not load. Retry or use email.",
@@ -179,14 +199,33 @@ function showAccount(auth) {
 
   if (!guest) {
     byId("identity").textContent = user.email || "Signed in";
-    byId("signOutCustomer").onclick = () => change(() => auth.signOut());
+    byId("signOutCustomer").onclick = () => logOut(auth);
     return;
   }
   const email = byId("customerEmail");
   const password = byId("customerPassword");
+  let registering = false;
+  bindEmail(email);
+  passwordChecklist(password, byId("passwordChecks"));
+  byId("changeMode").onclick = () => {
+    registering = !registering;
+    feedback.textContent = "";
+    byId("drawerTitle").textContent = registering ? "Create account" : "My account";
+    byId("submitAccount").textContent = registering ? "Create account" : "Sign in";
+    byId("changeMode").textContent = registering ? "Back to sign in" : "Create account";
+    byId("newPasswordHelp").hidden = !registering;
+    byId("resetPassword").hidden = registering;
+    password.autocomplete = registering ? "new-password" : "current-password";
+    password.value = "";
+    password.oninput();
+    if (email.value) password.focus();
+    else email.focus();
+  };
   byId("accountForm").onsubmit = (event) => {
     event.preventDefault();
-    if (event.submitter?.value === "register") {
+    feedback.textContent = "";
+    if (!checkCredentials(email, password, registering)) return;
+    if (registering) {
       if (!user) return change(() => auth.createUserWithEmailAndPassword(email.value.trim(), password.value));
       const credential = firebase.auth.EmailAuthProvider.credential(email.value.trim(), password.value);
       change(() => user.linkWithCredential(credential));
@@ -204,12 +243,18 @@ function showAccount(auth) {
     }
   });
   byId("resetPassword").onclick = async () => {
-    if (!email.reportValidity()) return;
+    email.value = cleanEmail(email.value);
+    const error = emailError(email.value);
+    showFieldError(email, error);
+    if (error) return email.focus();
+    byId("resetPassword").disabled = true;
     try {
       await auth.sendPasswordResetEmail(email.value.trim());
       feedback.textContent = "If the account exists, check your email for the reset link.";
     } catch {
-      feedback.textContent = "Could not request a reset. Check your email and connection.";
+      feedback.textContent = "Could not request a reset. Check your connection and try again.";
+    } finally {
+      if (byId("resetPassword")) byId("resetPassword").disabled = false;
     }
   };
 }

@@ -21,8 +21,8 @@ function showProduct(product, back = false, optionId = "", exact = false, lookKe
         <p>${product[catalogue.specification] || ""}</p>
         <strong id="optionPrice"></strong>
         <div class="angles" id="views">
-          <button onclick="detailView(false)">Front</button>
-          <button onclick="detailView(true)">Back</button>
+          <button data-action="detailFront">Front</button>
+          <button data-action="detailBack">Back</button>
         </div>
       </div>
     </div>
@@ -38,16 +38,16 @@ function showProduct(product, back = false, optionId = "", exact = false, lookKe
     <div class="row">
       <span>Quantity</span>
       <div class="stepper">
-        <button id="less" aria-label="Decrease quantity" onclick="changeQuantity(-1)">−</button>
+        <button id="less" aria-label="Decrease quantity" data-action="less">−</button>
         <span id="quantity"></span>
-        <button id="moreUnits" aria-label="Increase quantity" onclick="changeQuantity(1)">+</button>
+        <button id="moreUnits" aria-label="Increase quantity" data-action="more">+</button>
       </div>
     </div>
     <p id="availability" role="status"></p>
     <button class="primary" id="add">Add to bag</button>
     <button class="secondary" id="orderPreview">Preview WhatsApp order</button>
     <button class="link" id="save">Save to wishlist</button>
-    <p class="note">Preview only · Sample photos, specifications and stock</p>`);
+    <p class="note">Confirm availability and delivery with the shop before paying.</p>`);
 
   buildFirstButtons();
   buildSecondButtons();

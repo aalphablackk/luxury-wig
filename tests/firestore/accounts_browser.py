@@ -19,7 +19,7 @@ def add_item(page):
     page.locator(".view").first.click()
     page.click("#add")
     page.keyboard.press("Escape")
-    page.wait_for_function("!savingGuest")
+    page.get_by_text("Guest bag and wishlist saved.", exact=True).wait_for()
 
 
 def uid(page):
@@ -33,6 +33,8 @@ def counts(page):
 def enter_account(page, email, password, label):
     page.click("#hamburger")
     page.click("#account")
+    if label == "Create account":
+        page.click("#changeMode")
     page.fill("#customerEmail", email)
     page.fill("#customerPassword", password)
     page.get_by_role("button", name=label, exact=True).click()
@@ -41,7 +43,7 @@ def enter_account(page, email, password, label):
 
 def check_email(browser):
     email = uuid4().hex + "@example.test"
-    password = uuid4().hex
+    password = "A1!a" + uuid4().hex
     first = new_page(browser)
     add_item(first)
     account_uid = uid(first)
@@ -49,10 +51,29 @@ def check_email(browser):
     assert uid(first) == account_uid and counts(first) == ("1", "")
     print("PASS email registration retains guest UID and bag")
 
+    duplicate = new_page(browser)
+    original_guest = uid(duplicate)
+    duplicate.click("#hamburger")
+    duplicate.click("#account")
+    duplicate.click("#changeMode")
+    duplicate.fill("#customerEmail", "wrong@host")
+    duplicate.fill("#customerPassword", "abc")
+    duplicate.click("#submitAccount")
+    duplicate.get_by_text("Enter a complete domain", exact=False).wait_for()
+    assert duplicate.locator("#passwordChecks .met").count() == 1
+    duplicate.fill("#customerEmail", "  " + email.upper() + "  ")
+    duplicate.fill("#customerPassword", "Aa1!bc")
+    assert duplicate.locator("#passwordChecks .met").count() == 5
+    duplicate.click("#submitAccount")
+    duplicate.get_by_text("This email is already registered", exact=False).wait_for()
+    assert uid(duplicate) == original_guest
+    print("PASS field messages, six-character boundary and duplicate email rejection")
+    duplicate.close()
+
     second = new_page(browser)
     add_item(second)
     second.locator(".favourite").first.click()
-    second.wait_for_function("!savingGuest")
+    second.get_by_text("Guest bag and wishlist saved.", exact=True).wait_for()
     source = second.evaluate("({uid: firebase.apps[0].auth().currentUser.uid, bag, saved})")
     enter_account(second, email, password, "Sign in")
     assert uid(second) == account_uid and counts(second) == ("2", "1")
@@ -66,7 +87,8 @@ def check_email(browser):
     second.click("#hamburger")
     second.click("#account")
     second.click("#signOutCustomer")
-    second.wait_for_function('document.getElementById("account").textContent === "Log in" && !document.getElementById("account").hidden')
+    second.click(".confirmation[open] .primary")
+    second.locator('#account:not([hidden])').filter(has_text='Log in').wait_for(state="attached")
     assert uid(second) != account_uid and counts(second) == ("", "")
     second.click("#hamburger")
     second.click("#account")

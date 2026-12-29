@@ -4,7 +4,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // First storefront read. A missing publication flag keeps Body Wave private.
     match /products/wave {
-      allow get: if resource.data.get('published', false) == true;
+      allow get: if database == '(default)' && resource.data.get('published', false) == true
+        && resource.data.keys().hasOnly(['name', 'published', 'variants', 'texture', 'wall', 'hasBack', 'detail', 'lace']);
     }
 
     // These lists are private shopping preferences, never trusted prices or orders.
@@ -63,6 +64,9 @@ service cloud.firestore {
         && shortText(request.resource.data, 'heading', 70)
         && shortText(request.resource.data, 'logo', 500)
         && shortText(request.resource.data, 'email', 120)
+        && (request.resource.data.email == '' ||
+          (request.resource.data.email.matches("^[a-zA-Z0-9!#$%&'*+/=?^_{}|~`-]+([.][a-zA-Z0-9!#$%&'*+/=?^_{}|~`-]+)*@([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?[.])+[a-zA-Z]{2,63}$")
+           && request.resource.data.email.matches('^[^@]{1,64}@.+$')))
         && shortText(request.resource.data, 'address', 180)
         && shortText(request.resource.data, 'about', 900)
         && shortText(request.resource.data, 'delivery', 900)

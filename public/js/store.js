@@ -8,16 +8,26 @@ const store = {
 
 // Keep this ID stable across name changes so customers keep their bags.
 const shopId = "luxury";
+const storeProject = "bceehairluxe";
+const shopLocale = "en-NG";
+const currencySymbol = "₦";
+
+function formatPrice(amount) {
+  return currencySymbol + amount.toLocaleString(shopLocale);
+}
 
 // Product fields are separate from branding. Both dimensions belong to one variant.
 const catalogue = {
   item: "wig",
   items: "wigs",
   collection: "The Wig Edit",
+  useSamples: true,
   group: "texture",
+  groupLabel: "Texture",
+  specificationLabel: "Lace type",
   specification: "lace",
   first: { key: "colour", label: "Colour", plural: "colours" },
-  second: { key: "length", label: "Length", plural: "lengths", unit: " inches", symbol: "″" },
+  second: { key: "length", numeric: true, max: 100, label: "Length", plural: "lengths", unit: " inches", symbol: "″" },
 };
 
 // Menu links and help text belong to the storefront, not the checkout.

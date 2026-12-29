@@ -58,7 +58,7 @@ triggers.forEach((button) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
       openMenu(button);
-      byId(button.dataset.menu).querySelector("button").focus();
+      byId(button.dataset.menu).querySelector("button, a")?.focus();
     }
   });
 });
@@ -124,6 +124,7 @@ function buildStyleLinks() {
   shopLink.textContent = "All " + catalogue.items;
   shopLink.onclick = closeMenus;
   byId("styleLinks").appendChild(shopLink);
+  byId("navPhoto").hidden = !featured.length;
   if (featured.length) byId("navPhoto").src = photo(featured[0]);
 }
 

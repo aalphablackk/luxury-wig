@@ -164,9 +164,9 @@ function showBag() {
         <div>
           ${product.name}<small>${description(option)}</small>
           <div class="stepper">
-            <button aria-label="Remove one ${label}" onclick="removeOne('${row.id}')">−</button>
+            <button aria-label="Remove one ${label}" data-action="removeOne" data-key="${row.id}">−</button>
             ${row.quantity}
-            <button aria-label="Add one ${label}" onclick="addToBag('${row.id}')" ${limit ? "disabled" : ""}>+</button>
+            <button aria-label="Add one ${label}" data-action="addToBag" data-key="${row.id}" ${limit ? "disabled" : ""}>+</button>
           </div>
         </div>
         <strong>${inStock ? money(lineTotal) : warning}</strong>
@@ -178,13 +178,13 @@ function showBag() {
     ? `<p class="row">Subtotal <strong>${money(total)}</strong></p>`
     : '<p class="sold">Reduce or remove unavailable options to continue.</p>';
   const preview = bag.length && available
-    ? '<button class="primary" onclick="previewOrder(bag)">Preview WhatsApp order</button>'
+    ? '<button class="primary" data-action="order">Preview WhatsApp order</button>'
     : "";
   openDrawer("Shopping bag", `
     ${rows}${summary}${preview}
     <div class="row">
-      <button class="link" onclick="drawer.close()">Continue shopping</button>
-      ${bag.length ? '<button class="link" onclick="clearCart()">Clear cart</button>' : ""}
+      <button class="link" data-action="close">Continue shopping</button>
+      ${bag.length ? '<button class="link" data-action="clear">Clear cart</button>' : ""}
     </div>`);
 }
 

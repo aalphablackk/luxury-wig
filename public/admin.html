@@ -3,19 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
     <title>Sign in</title>
-    <link rel="stylesheet" href="/css/style.css?v=88a">
-    <link rel="stylesheet" href="/css/admin.css?v=88a">
-    <script src="/js/settings.js?v=88a" defer></script>
-    <script src="/js/store.js?v=88a" defer></script>
-    <script src="/js/products.js?v=88a" defer></script>
-    <script src="/js/profile.js?v=88a" defer></script>
-    <script src="/js/confirmation.js?v=88a" defer></script>
-    <script src="/js/photos.js?v=88a" defer></script>
-    <script src="/js/inventory.js?v=88a" defer></script>
-    <script src="/js/admin.js?v=88a" defer></script>
-    <script src="/js/photo-editor.js?v=88a" defer></script>
-    <script src="/js/stock-editor.js?v=88a" defer></script>
+    <link rel="stylesheet" href="/css/style.css?v=90a">
+    <link rel="stylesheet" href="/css/admin.css?v=90a">
+    <script src="/js/validation.js" defer></script>
+    <script src="/js/store.js?v=90a" defer></script>
+    <script src="/js/settings.js?v=90a" defer></script>
+    <script src="/js/products.js?v=90a" defer></script>
+    <script src="/js/profile.js?v=90a" defer></script>
+    <script src="/js/confirmation.js?v=90a" defer></script>
+    <script src="/js/photos.js?v=90a" defer></script>
+    <script src="/js/inventory.js?v=90a" defer></script>
+    <script src="/js/admin.js?v=90a" defer></script>
+    <script src="/js/photo-editor.js?v=90a" defer></script>
+    <script src="/js/stock-editor.js?v=90a" defer></script>
   </head>
   <body>
     <main>
@@ -50,8 +52,8 @@
           <h2 id="itemTitle"></h2>
           <div class="productFields">
             <label>Product name<input name="name" required maxlength="65"></label>
-            <label>Texture<input name="texture" required maxlength="35"></label>
-            <label>Lace type<input name="lace" required maxlength="35"></label>
+            <label><span id="groupLabel">Category</span><input name="texture" required maxlength="35"></label>
+            <label><span id="specificationLabel">Specification</span><input name="lace" required maxlength="35"></label>
             <label>Built-in photo<select name="picture" required><option value="">Choose a photo</option></select></label>
           </div>
           <img id="stockPicture" alt="Selected product">
@@ -78,9 +80,11 @@
       <section>
         <h2 id="panelTitle">Sign in</h2>
         <p id="status" role="status">Sign in with your owner or admin account.</p>
-        <form id="login" hidden>
-          <label>Email<input name="email" type="email" autocomplete="username" required></label>
-          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <form id="login" method="post" novalidate hidden>
+          <label>Email<input id="adminEmail" name="email" type="email" autocomplete="username" maxlength="254" aria-describedby="adminEmailError" required></label>
+          <small id="adminEmailError" class="fieldError" role="alert"></small>
+          <label>Password<input id="adminPassword" name="password" type="password" autocomplete="current-password" aria-describedby="adminPasswordError" required></label>
+          <small id="adminPasswordError" class="fieldError" role="alert"></small>
           <button class="primary">Sign in</button>
         </form>
         <form id="settings" hidden>
@@ -88,7 +92,7 @@
           <label>Business WhatsApp number
             <input name="number" type="tel" inputmode="tel" maxlength="16" aria-describedby="hint" required>
           </label>
-          <p id="hint">Include the country code. For Nigeria, replace the first 0 with +234. Use digits without spaces.</p>
+          <p id="hint">Include the country code. Use 8 to 15 digits without spaces or a leading zero.</p>
           <p id="destination" aria-live="polite"></p>
           <button class="primary">Save number</button>
           <div class="row">
@@ -113,7 +117,7 @@
               <option value="#292929">Charcoal</option>
             </select></label>
             <label>Announcement<input name="announcement" maxlength="140"></label>
-            <label>Featured collection heading<input name="heading" maxlength="70" placeholder="Featured wigs"></label>
+            <label>Featured collection heading<input name="heading" maxlength="70" placeholder="Featured products"></label>
           </details>
           <details>
             <summary>Contact &amp; social links</summary>

@@ -55,7 +55,7 @@ def check_guests(browser):
 
     page.bring_to_front()
     guest.set_offline(True)
-    page.wait_for_function("!navigator.onLine")
+    page.get_by_text("Offline.", exact=False).wait_for()
     page.locator(".favourite[aria-pressed=false]").first.click()
     assert counts(page) == ("1", "2")
     guest.set_offline(False)

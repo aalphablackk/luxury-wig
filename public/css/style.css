@@ -1783,3 +1783,12 @@ dialog.confirmation {
   nav.open { flex-wrap: wrap; }
   #sessionNav { width: 100%; justify-content: center; border-top: 1px solid #eadad8; flex-wrap: wrap; }
 }
+
+.fieldError, .accountNotice { display: block; font-size: .93rem; color: #902136; overflow-wrap: anywhere; }
+.fieldError:empty, .accountNotice:empty { display: none; }
+#accountForm label { margin: 4px 0; }
+#accountForm .primary { margin: 6px 0; }
+#accountForm input[aria-invalid=true], #login input[aria-invalid=true] { border: 2px solid #902136; }
+#newPasswordHelp { background: #f6eee8; padding: 14px 16px; border-radius: 8px; font-size: .92rem; }
+#passwordChecks { list-style: none; margin: 6px 0 0; padding: 0; line-height: 1.65; }
+#passwordChecks .met { color: #126039; font-weight: bold; }

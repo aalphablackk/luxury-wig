@@ -21,6 +21,7 @@ const context = {
   },
   window: { addEventListener() {} },
   document: {
+    addEventListener() {},
     baseURI: "https://shop.example/index.html",
     getElementById: () => ({ addEventListener() {}, replaceChildren() {} }),
     querySelectorAll: () => [],

@@ -1,5 +1,9 @@
 # bcee_hairluxe project handoff
 
+**29 December 2026 · Accounts and reuse**
+
+The live project requires six or more characters with uppercase, lowercase, number and symbol for new passwords. Existing users can sign in without a forced upgrade. Same-email account linking is enabled. The registration checklist and email errors share validation code. Run `node tests/validation.test.js` and `node tests/hosting-config.test.js` before deploying rules and Hosting together. The site blocks inline script handlers. Bind new controls from external JS. See [reuse instructions](REUSE.md) before changing catalogue fields or disabling bundled samples.
+
 **29 December 2026 · Inventory and navigation**
 
 Run `npm ci --prefix tests/firestore --ignore-scripts` before the first Hosting deployment from a fresh checkout. Release Firestore rules and Hosting together. The predeploy hook prepares the browser SDK files. No changes to owner UIDs are needed.

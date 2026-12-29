@@ -37,7 +37,7 @@ function productCard(offer) {
 
   return `
     <article class="product reveal">
-      <button class="view" onclick="openOffer('${offer.key}')">
+      <button class="view" data-action="openOffer" data-key="${offer.key}">
         <span class="crop"><img loading="lazy" src="${photo(product, false, option)}" alt=""></span>
         <span>${product.name}</span>
         <small>${offer.label}</small>
@@ -46,7 +46,7 @@ function productCard(offer) {
       </button>
       <button class="icon favourite" data-id="${offer.key}"
               aria-label="${product.name} wishlist" aria-pressed="${isSaved}"
-              onclick="saveLook('${offer.key}')">
+              data-action="saveLook" data-key="${offer.key}">
         <svg><use href="#heart"/></svg>
       </button>
     </article>`;
@@ -78,7 +78,7 @@ function displayList(group, term) {
         <div class="saved-row">
           ${resultRow(offer)}
           <button class="link" aria-label="Remove ${offer.product.name}, ${offer.label}"
-                  onclick="removeSaved('${offer.key}')">Remove</button>
+                  data-action="removeSaved" data-key="${offer.key}">Remove</button>
         </div>`;
     });
     byId("results").innerHTML = rows || "<p>Tap a heart to save an item here.</p>";
@@ -100,9 +100,41 @@ function resultRow(offer) {
   const product = offer.product;
   const option = offer.first;
   return `
-    <button class="result" onclick="openOffer('${offer.key}')">
+    <button class="result" data-action="openOffer" data-key="${offer.key}">
       <img src="${photo(product, false, option)}" alt="">
       <span>${product.name}<small>${offer.label}</small></span>
       <strong>${offer.soldOut ? "Sold out" : offer.priceText}</strong>
     </button>`;
 }
+
+// Bind one handler for both static controls and dynamically rendered cards.
+// Attribute values are data. Only the actions below can run.
+document.addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button || button.disabled) return;
+  const key = button.dataset.key;
+  switch (button.dataset.action) {
+    case "search": return showList("Search");
+    case "wishlist": return showList("Wishlist");
+    case "bag": return showBag();
+    case "close": return drawer.close();
+    case "previous": return move(-1);
+    case "next": return move(1);
+    case "front": return turn(false);
+    case "back": return turn(true);
+    case "current": return showProduct(featured[current], showingBack);
+    case "guide": return openGuide(Object.keys(guides)[0]);
+    case "clear": return clearCart();
+    case "order": return previewOrder(bag);
+    case "detailFront": return detailView(false);
+    case "detailBack": return detailView(true);
+    case "less": return changeQuantity(-1);
+    case "more": return changeQuantity(1);
+    case "choose": return choose(Number(key));
+    case "openOffer": return openOffer(key);
+    case "saveLook": return saveLook(key);
+    case "removeSaved": return removeSaved(key);
+    case "addToBag": return addToBag(key);
+    case "removeOne": return removeOne(key);
+  }
+});

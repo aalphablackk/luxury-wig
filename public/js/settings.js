@@ -1,5 +1,4 @@
 // Only the two official Hosting domains may use the real store.
-const storeProject = "bceehairluxe";
 
 function settingsConnection(location) {
   const local = location.hostname === "127.0.0.1" || location.hostname === "localhost";

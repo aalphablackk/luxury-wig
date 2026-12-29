@@ -3,7 +3,7 @@ function byId(id) {
 }
 
 function money(amount) {
-  return "₦" + amount.toLocaleString("en-NG");
+  return formatPrice(amount);
 }
 
 function photo(product, back = false, option = product.variants[0]) {

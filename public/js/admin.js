@@ -38,6 +38,8 @@ async function prepareLogin() {
       return;
     }
   }
+  bindEmail(login.elements.email);
+  login.elements.password.oninput = () => showFieldError(login.elements.password, "");
   login.hidden = false;
 }
 
@@ -100,7 +102,8 @@ function showPermissions(access) {
 
 login.onsubmit = async function (event) {
   event.preventDefault();
-  if (login.hidden || !connection?.key) return;
+  if (login.hidden || !connection?.key || login.querySelector("button").disabled) return;
+  if (!checkCredentials(login.elements.email, login.elements.password)) return;
   const button = login.querySelector("button");
   button.disabled = true;
   notice.textContent = "Checking access…";
@@ -113,7 +116,13 @@ login.onsubmit = async function (event) {
       }),
       signal: AbortSignal.timeout(10000), redirect: "error",
     });
-    if (!response.ok) throw new Error();
+    if (!response.ok) {
+      const error = await response.json();
+      notice.textContent = error.error?.message?.startsWith("TOO_MANY_ATTEMPTS")
+        ? "Too many attempts. Wait and try again."
+        : "Sign-in failed. Check your email and password.";
+      return;
+    }
     const user = await response.json();
     const access = await dashboardAccess(user);
     if (!access) throw new Error();
@@ -137,7 +146,8 @@ login.onsubmit = async function (event) {
   } catch {
     notice.textContent = "Could not verify dashboard access. Check your account and connection.";
   } finally {
-    login.reset();
+    login.elements.password.value = "";
+    if (login.hidden) login.reset();
     button.disabled = false;
   }
 };
@@ -222,6 +232,7 @@ async function loadEditor(seat) {
 }
 
 function profileError(input) {
+  if (input.name === "email" && input.value.trim()) return emailError(input.value);
   if (!input.validity.valid) return "Check the format of this field.";
   const value = input.value.trim();
   if (input.name === "name" && !value) return "Enter your business name.";
@@ -247,7 +258,7 @@ profileForm.onsubmit = async function (event) {
       profileStatus.textContent = error;
       return;
     }
-    fields[key] = { stringValue: input.value.trim() };
+    fields[key] = { stringValue: key === "email" ? cleanEmail(input.value) : input.value.trim() };
   }
   if (!await confirmAction("Publish storefront?", "Customers will see these details when they next load the shop.", "Publish")) return;
   document.querySelector("main").inert = true;

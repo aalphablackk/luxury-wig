@@ -67,6 +67,8 @@ async function startShop(render) {
   if (!demo && (typeof connection === "undefined" || !connection)) return render();
   if (typeof loadCatalogue === "function") {
     document.body.inert = true;
+    byId("previewStatus").hidden = false;
+    byId("previewStatus").textContent = "Loading the collection…";
     let published;
     try {
       published = await loadCatalogue();
@@ -76,6 +78,9 @@ async function startShop(render) {
       byId("previewStatus").hidden = false;
       byId("previewStatus").textContent = "Unable to check stock. Reload to retry.";
       document.body.inert = false;
+      bag = [];
+      saved = [];
+      refreshCounts();
       return render();
     }
     document.body.inert = false;
@@ -87,6 +92,7 @@ async function startShop(render) {
       try {
         await startGuest();
       } finally {
+        byId("previewStatus").hidden = true;
         document.body.inert = false;
       }
       return render();

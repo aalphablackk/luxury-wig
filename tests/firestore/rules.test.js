@@ -80,12 +80,12 @@ async function checkSettings(environment, guest, shopper) {
   const brand = doc(owner, "settings/branding");
   const profile = {
     name: "Bcee Hairluxe", accent: "#64172d", announcement: "", heading: "", logo: "",
-    email: "", address: "", about: "", delivery: "", returns: "", instagram: "https://instagram.com/test",
+    email: "shop+info@example.com", address: "", about: "", delivery: "", returns: "", instagram: "https://instagram.com/test",
     tiktok: "", facebook: "",
   };
   await setDoc(brand, profile);
   assert.deepEqual((await getDocFromServer(doc(guest, "settings/branding"))).data(), profile);
-  for (const bad of [{ name: " " }, { delivery: "a".repeat(901) }, { whatsapp: "123" },
+  for (const bad of [{ email: "bad@host" }, { email: "bad..name@example.com" }, { email: "a@-bad.com" }, { name: " " }, { delivery: "a".repeat(901) }, { whatsapp: "123" },
       { logo: "javascript:bad" }, { instagram: "https://instagram.com.example.org/me" }]) {
     await assertFails(updateDoc(brand, bad));
   }

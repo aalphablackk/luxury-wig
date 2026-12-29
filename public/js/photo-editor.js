@@ -99,7 +99,7 @@ function photoField(title, key, initial = "", isMainFront = false) {
     remove.hidden = !value;
     input.dataset.ready = "";
     if (isMainFront) {
-      pictureMenu.required = !value;
+      pictureMenu.required = catalogue.useSamples && !value;
       pictureMenu.disabled = Boolean(value);
       pictureMenu.onchange();
     }

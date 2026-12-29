@@ -2,12 +2,22 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
+for (const page of ["admin", "index", "catalogue"]) {
+  const html = fs.readFileSync("public/" + page + ".html", "utf8");
+  assert.match(html, /js\/store\.js[\s\S]*js\/settings\.js/);
+  assert.doesNotMatch(html, /\son[a-z]+\s*=/i);
+}
+const headers = require("../firebase.json").hosting.headers.find(entry => entry.source === "**").headers;
+const policy = headers.find(header => header.key === "Content-Security-Policy").value;
+assert.match(policy, /script-src-attr 'none'/);
+assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
+
 function load(name, context) {
   return vm.runInContext(fs.readFileSync("public/js/" + name + ".js", "utf8"), context);
 }
 
 async function check(hostname, config, enabled) {
-  const login = { hidden: true };
+  const login = { hidden: true, elements: { email: {}, password: {} } };
   const elements = { login, settings: { elements: { number: {} } } };
   const requests = [];
   const context = vm.createContext({
@@ -19,6 +29,8 @@ async function check(hostname, config, enabled) {
       return { ok: !!config, json: async () => config };
     },
   });
+  load("validation", context);
+  load("store", context);
   load("settings", context);
   load("profile", context);
   await load("admin", context);

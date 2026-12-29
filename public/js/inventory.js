@@ -1,5 +1,8 @@
 // Small catalogue. Only the owner can write the two lists. Drafts are private.
-const bundled = products.slice();
+const bundled = catalogue.useSamples ? products.slice() : [];
+if (!catalogue.useSamples) {
+  products.length = featured.length = featuredIds.length = 0;
+}
 let catalogueVersion = "";
 let catalogueOffline = false;
 
@@ -21,7 +24,7 @@ function checkInventory(items) {
   for (const item of items) {
     checkId(item.id);
     if (!validText(item.name, 65) || !validText(item.detail, 600) ||
-        !validText(item.texture, 35) || !validText(item.lace, 35)) {
+        !validText(item[catalogue.group], 35) || !validText(item[catalogue.specification], 35)) {
       throw new Error("Complete all product details. Avoid angle brackets, double quotes and line breaks.");
     }
     if ((item.frontPhoto !== undefined && !cloudOfPhoto(item.frontPhoto)) ||
@@ -41,14 +44,19 @@ function checkInventory(items) {
       if (option.frontPhoto !== undefined && !cloudOfPhoto(option.frontPhoto)) {
         throw new Error("Check the variant photo URL.");
       }
-      if (!validText(option.colour, 45) || !Number.isInteger(option.length) || option.length < 1 || option.length > 100 ||
+      const first = option[catalogue.first.key];
+      const second = option[catalogue.second.key];
+      const validSecond = catalogue.second.numeric
+        ? Number.isInteger(second) && second >= 1 && second <= catalogue.second.max
+        : validText(second, 45);
+      if (!validText(first, 45) || !validSecond ||
           !Number.isInteger(option.price) || option.price < 1 || option.price > 100000000 ||
           !Number.isInteger(option.stock) || option.stock < 0 || option.stock > 10000 ||
           (option.image !== undefined && option.image !== "wave-chestnut")) {
-        throw new Error("Check the colour, length, whole naira price and stock for every option.");
+        throw new Error("Check each option, whole-number price and stock quantity.");
       }
-      const choice = option.colour.trim().toLowerCase() + ":" + option.length;
-      if (choices.has(choice)) throw new Error("Each colour and length combination must be unique.");
+      const choice = JSON.stringify([first.trim().toLowerCase(), String(second).trim().toLowerCase()]);
+      if (choices.has(choice)) throw new Error("Each option combination must be unique.");
       choices.add(choice);
     }
     const source = bundled.find(sample => sample.id === item.picture);

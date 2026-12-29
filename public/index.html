@@ -3,10 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Browse the collection, compare available options and send an order enquiry through WhatsApp." />
     <title>Shop</title>
     <link rel="stylesheet" href="css/style.css" />
 
     <!-- Read shared code first, then run the setup for this page. -->
+    <script src="js/validation.js" defer></script>
     <script src="js/store.js" defer></script>
     <script src="js/settings.js" defer></script>
     <script src="js/profile.js" defer></script>
@@ -81,7 +83,7 @@
         <div id="drop" hidden>
           <div id="styles" class="panel" hidden>
             <div id="styleLinks"></div>
-            <img id="navPhoto" src="images/wave.webp" alt="" />
+            <img id="navPhoto" hidden alt="" />
           </div>
           <div id="edits" class="panel" hidden></div>
           <div id="guide" class="panel" hidden></div>
@@ -91,7 +93,7 @@
         <button
           class="icon"
           aria-label="Search products"
-          onclick="showList('Search')"
+          data-action="search"
         >
           <svg viewBox="0 0 24 24">
             <circle cx="10.5" cy="10.5" r="7.6" />
@@ -101,11 +103,11 @@
         <button
           class="icon"
           aria-label="Wishlist"
-          onclick="showList('Wishlist')"
+          data-action="wishlist"
         >
           <svg><use href="#heart" /></svg><span id="savedCount"></span>
         </button>
-        <button class="icon" aria-label="Shopping bag" onclick="showBag()">
+        <button class="icon" aria-label="Shopping bag" data-action="bag">
           <svg><use href="#bag" /></svg><span id="bagCount"></span>
         </button>
       </div>
@@ -123,7 +125,7 @@
               <button
                 class="icon prev"
                 aria-label="Previous style"
-                onclick="move(-1)"
+                data-action="previous"
               >
                 <svg><use href="#chevron" /></svg>
               </button>
@@ -131,7 +133,7 @@
               <button
                 class="icon next"
                 aria-label="Next style"
-                onclick="move(1)"
+                data-action="next"
               >
                 <svg><use href="#chevron" /></svg>
               </button>
@@ -156,16 +158,16 @@
               <p id="price"></p>
             </div>
             <div class="angles">
-              <button id="front" aria-pressed="true" onclick="turn(false)">
+              <button id="front" aria-pressed="true" data-action="front">
                 Front
               </button>
-              <button id="back" aria-pressed="false" onclick="turn(true)">
+              <button id="back" aria-pressed="false" data-action="back">
                 Back
               </button>
             </div>
             <button
               class="primary"
-              onclick="showProduct(featured[current], showingBack)"
+              data-action="current"
             >
               Shop this look
             </button>
@@ -186,7 +188,7 @@
         <div>
           <p class="eyebrow">Shopping guide</p>
           <h2 id="guide-heading">Find your <em><span data-copy="choice">option</span>.</em></h2>
-          <button class="primary" onclick="openGuide('length')">
+          <button class="primary" data-action="guide">
             View <span data-copy="choice">option</span> guide
           </button>
         </div>
@@ -203,7 +205,7 @@
     <dialog id="drawer" aria-labelledby="drawerTitle">
       <div class="row">
         <h2 id="drawerTitle" tabindex="-1"></h2>
-        <button class="icon" aria-label="Close" onclick="drawer.close()">
+        <button class="icon" aria-label="Close" data-action="close">
           <svg><use href="#close" /></svg>
         </button>
       </div>

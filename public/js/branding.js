@@ -36,6 +36,13 @@ function renderBrand(settings) {
 }
 
 renderBrand(store);
+document.querySelectorAll("[data-menu]").forEach(button => {
+  if (button.dataset.menu === "edits" && !collections.length) button.hidden = true;
+  if (button.dataset.menu === "guide" && !Object.keys(guides).length) button.hidden = true;
+});
+document.querySelectorAll(".feature-banner").forEach(section => {
+  section.hidden = !Object.keys(guides).length;
+});
 
 document.querySelectorAll("[data-copy]").forEach((element) => {
   const key = element.dataset.copy;

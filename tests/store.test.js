@@ -77,6 +77,14 @@ function checkShop() {
       { id: "blue-41", finish: "Blue", size: "EU 41", stock: 0, price: 13000 },
     ],
   };
+  catalogue.group = "category";
+  catalogue.specification = "material";
+  Object.assign(shoe, {category: "Trainers", material: "Canvas", detail: "Everyday shoes",
+    picture: "bob", published: true, featured: true});
+  checkInventory([shoe]);
+  shoe.variants[1].size = " eu 40 ";
+  assert.throws(() => checkInventory([shoe]), /unique/);
+  shoe.variants[1].size = "EU 41";
   products.splice(0, products.length, shoe);
   assert.equal(offerFor(shoe).label, "Blue · Multiple sizes");
   assert.equal(matchingOptions(shoe, "Blue", "EU 40")[0].id, "blue-40");
