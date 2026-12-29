@@ -4,6 +4,8 @@
 
 The release branch is `main`. [PR #1](https://github.com/aalphablackk/luxury-wig/pull/1) introduced the working shop. The [post-merge checks](https://github.com/aalphablackk/luxury-wig/actions/runs/52555171700) passed. Use the Hosting release history to confirm what is live. GitHub test results alone do not establish deployment.
 
+See the [live verification record](QA.md#live-shop-check) for the December 2026 checks and [remaining tasks](ROADMAP.md) for the next handover.
+
 ## Daily operations
 
 1. Sign in at `/admin` using the assigned email and password. The dashboard session expires after 55 minutes and requires sign-in after reloading.

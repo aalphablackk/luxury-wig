@@ -4,6 +4,8 @@ A mobile-first wig shop for customers in Nigeria. Choose a colour and length, re
 
 [Visit the shop](https://bceehairluxe.web.app/) · [Browse wigs](https://bceehairluxe.web.app/catalogue.html) · [Dashboard](https://bceehairluxe.web.app/admin) · [Latest checks](https://github.com/aalphablackk/luxury-wig/actions/workflows/test.yml)
 
+**Continuing this project?** Read the [next improvements](docs/ROADMAP.md), [contributor guide for people and AI assistants](AGENTS.md) and [live verification record](docs/QA.md#live-shop-check).
+
 ![Three featured wig styles](public/images/collection.jpg)
 
 ## Shopping and fulfilment

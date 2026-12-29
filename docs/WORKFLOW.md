@@ -2,7 +2,7 @@
 
 [Product overview](../README.md) · [Roadmap](ROADMAP.md) · [Technical README](README.md) · [Launch checks](QA.md#planned-release-checks)
 
-**Current preview** · Both pages use the same eight sample styles and twelve variants. The shopper can save exact choices and prepare a photo enquiry locally. The live shop number, account linking, admin access and shared stock are pending. The services below describe the planned release.
+**Live workflow.** The [hosted shop](https://bceehairluxe.web.app/) reads published stock and settings from Firestore. Static previews use bundled examples. See [live results](QA.md#live-shop-check) and [remaining improvements](ROADMAP.md).
 
 ## Services
 
@@ -31,7 +31,7 @@ const examples = [
 
 The catalogue shows one card per style. Colour and length must match the same variant. Cards use the lowest available matching price, with “From” when available prices vary. A single matching variant opens preselected. Otherwise the shopper chooses a length. Changing colour resets the length and quantity. Sold-out choices remain visible.
 
-The image name defaults to the style ID. A colour can override it using `image`. Natural black uses `wave.webp` and `wave-back.webp`. Chestnut brown uses `wave-chestnut.webp` and hides the back control because only one view is available. These generated portraits illustrate colour and are reused across lengths. See [all five example options](HANDOFF.md#resume-here).
+The image name defaults to the style ID. A colour can override it using `image`. Natural black uses `wave.webp` and `wave-back.webp`. Chestnut brown uses `wave-chestnut.webp` and hides the back control because only one view is available. These generated portraits illustrate colour and are reused across lengths. See the [sample variants](../public/js/products.js).
 
 ## Guest and shopper accounts
 
@@ -49,7 +49,7 @@ See [Firebase account linking](https://firebase.google.com/docs/auth/web/account
 
 ## Admin and photography
 
-**Dashboard access** · A trusted project administrator assigns [one owner and an optional second administrator](ADMIN-TEST.md). The second administrator can edit the destination only when explicitly permitted. Product editing and photography below are planned.
+A trusted project administrator assigns [one owner and an optional second administrator](HANDOFF.md#account-access). Both can manage products, photos and branding. Only the owner can change or disable the WhatsApp destination and use the dashboard backup controls.
 
 The admin uploads photos in the Cloudinary dashboard first. The website's **Choose photo** control opens the [Media Library widget](https://cloudinary.com/documentation/media_library_widget) to select an existing asset. Cloudinary may require its own sign-in. The storefront needs no public upload preset for this flow.
 
@@ -95,13 +95,9 @@ After a successful save, a second device should see the product from Firestore a
 
 Version 1 has no website checkout or order database. Keep customer chats and any manual fulfilment list private. Agree on a retention period and collect only information needed for delivery.
 
-## Firestore rules for review
+## Firestore access
 
-The [tested candidate](../firestore.rules) enables one direct read of `products/wave` when the stored `published` field is boolean true. The separate public settings document allows direct reads and writes by the owner or a delegated administrator. Each account can read only its own active grant. Collection queries and product writes remain denied. A private product stays private by default. This is a limited integration exercise. The public store still reads local sample data.
-
-Before the full catalogue, replace the fixed path with a publication policy for multiple products and test a query constrained to published products. Keep all private fields in separate documents. For the admin form, require a verified owner grant and validate the allowed fields, variant IDs, images, prices and stock. Test account revocation. Customers must never be able to assign roles. The local guest rules permit a shopper to access only their own shopping document. Review nested data validation before production.
-
-See the [local checks](FIREBASE.md#firestore-access-exercise) and [Firestore field controls](https://firebase.google.com/docs/firestore/security/rules-fields).
+The [rules](../firestore.rules) separate published inventory from private drafts. Both dashboard roles can save inventory and branding. Only the owner can write checkout settings. Customers can access their own saved lists. The old `products/wave` exercise is separate from the live catalogue. See the [record map](HANDOFF.md#data-and-recovery) and [permissions tests](../tests/firestore/rules.test.js).
 
 ## Account and data safeguards
 
@@ -111,4 +107,4 @@ See the [local checks](FIREBASE.md#firestore-access-exercise) and [Firestore fie
 
 ## Decisions still open
 
-The [roadmap](ROADMAP.md#decisions-required-before-launch) tracks business information, photo limits, stock allocation, data validation, permissions, privacy and recovery. The [release checks](QA.md#planned-release-checks) remain pending.
+See the [roadmap](ROADMAP.md#decisions-required-before-launch) for outstanding business checks and the [live record](QA.md#live-shop-check) for completed checks.

@@ -1,4 +1,20 @@
-# Preview verification record
+# Shop verification record
+
+## Live shop check
+
+**29 December 2026 · Edge on Firebase Hosting.** The [main checks](https://github.com/aalphablackk/luxury-wig/actions/runs/52585415304) passed for [0709309](https://github.com/aalphablackk/luxury-wig/commit/07093096149e9bf9cb31778172f11f6c05a363c0). The live dashboard loaded backup scripts marked `95a`. This verifies those asset references only. Use Hosting history to identify the exact release.
+
+| Check | Observed result |
+| --- | --- |
+| Visibility | Six published wigs matched the catalogue. One draft stayed private. The signed-out dashboard showed sign-in. |
+| Guest journey | Curly returned Deep Curl. Switching photos and increasing quantity worked. Two at ₦110,000 totalled ₦220,000 in the bag and draft. The WhatsApp recipient matched the owner setting. Nothing was sent. |
+| Return and cleanup | Back preserved the bag but left “Opening WhatsApp…” visible. Clear cart requested confirmation and returned the initially empty bag to zero. |
+| Responsive layout | Checked the homepage at 1272 and 375 CSS pixels. The mobile product, bag and order dialogs fit their widths. One homepage H1, a description, canonical link and sharing image were present. Social links were absent. |
+| Backup | The owner reported a working download. The dashboard showed a request dated 29 December. File contents and production restore were not independently tested. Recovery and rollback were tested in the demo environment. |
+
+These counts and prices are snapshots. Use current stock for future tests. See [open checks](ROADMAP.md) for second-admin verification, real providers, device testing and performance measurements. This was a functional review, not a security assessment.
+
+## Earlier preview records
 
 See [current dashboard permissions](HANDOFF.md#account-access). The dated checks below describe earlier versions, including the retired checkout delegation option.
 

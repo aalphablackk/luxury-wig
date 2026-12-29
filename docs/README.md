@@ -23,7 +23,9 @@ git pull --ff-only origin main
 
 Open `public/index.html` with Live Server. The tab should read **bcee_hairluxe — The Wig Edit**. Older root-level copies can show a different storefront. Keep both pages on the same address and port for shared wishlist and bag tests. No package installation is required. Older downloadable previews are snapshots. Use the files in this branch for current study and edits.
 
-## Confirm the starting point
+## Confirm the local sample data
+
+These examples describe the static preview. Live inventory changes through the dashboard. See the [live record](QA.md#live-shop-check) and [contributor guide](../AGENTS.md).
 
 1. The homepage opens on **Body Wave** with five portraits and **From ₦85,000**. Try Back, Front and Shop this look.
 2. Choose 20 inches in Natural black. Both purchase actions are disabled. Switch to 18 inches. Two units total ₦210,000. Switch to Chestnut brown, choose 18 and preview the photo and ₦115,000 price.
