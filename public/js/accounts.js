@@ -44,16 +44,63 @@ async function importGuest(database, uid) {
   localStorage.removeItem(key);
 }
 
-function setupAccount(auth) {
-  const button = byId("account");
-  button.hidden = false;
-  button.textContent = auth.currentUser.isAnonymous ? "Sign in or register" : "My account";
-  button.onclick = () => showAccount(auth);
+let shopAuth;
+let adminTabOpen = false;
+let customerIsAdmin = false;
+
+function refreshSessionNav() {
+  const user = shopAuth?.currentUser;
+  const signedIn = user && !user.isAnonymous;
+  byId("adminLink").hidden = !adminTabOpen && !customerIsAdmin;
+  byId("account").hidden = !shopAuth || (adminTabOpen && !signedIn);
+  byId("account").textContent = signedIn ? "My account" : "Log in";
+  byId("navLogout").hidden = !signedIn && !adminTabOpen;
+  byId("navLogout").onclick = async () => {
+    closeMenus();
+    if (!await confirmAction("Log out?", "End your shop and dashboard sessions in this browser.", "Log out")) return;
+    if (signedIn) {
+      if (savingGuest || localStorage.getItem(guestPendingKey)) {
+        confirmAction("Still saving", "Reconnect and wait for your selections to finish saving before logging out.");
+        return;
+      }
+      try {
+        adminChannel?.postMessage("logout");
+        await shopAuth.signOut();
+        window.location.reload();
+      } catch {
+        confirmAction("Logout failed", "Please try again.");
+      }
+    } else {
+      adminChannel?.postMessage("logout");
+      adminTabOpen = false;
+      refreshSessionNav();
+    }
+  };
+}
+
+async function setupAccount(auth) {
+  shopAuth = auth;
+  refreshSessionNav();
+  byId("account").onclick = () => showAccount(auth);
+  const user = auth.currentUser;
+  if (!user || user.isAnonymous) return;
+  try {
+    for (const seat of ["owner", "admin"]) {
+      const record = await auth.app.firestore().doc("access/" + seat).get({ source: "server" }).catch(() => null);
+      if (record?.data()?.uid === user.uid && record.data().active === true && user === auth.currentUser) {
+        customerIsAdmin = true;
+        refreshSessionNav();
+        break;
+      }
+    }
+  } catch {
+    // If permission cannot be checked, keep the dashboard shortcut hidden.
+  }
 }
 
 function showAccount(auth) {
   const user = auth.currentUser;
-  const guest = user.isAnonymous;
+  const guest = !user || user.isAnonymous;
   openDrawer("My account", guest ? `
     <p>Save your bag and wishlist across devices. You can still order as a guest.</p>
     <form id="accountForm">
@@ -76,7 +123,7 @@ function showAccount(auth) {
       feedback.textContent = "Wait for your selections to finish saving, then try again.";
       return;
     }
-    const source = { uid: user.uid, bag, saved };
+    const source = { uid: user?.uid || crypto.randomUUID(), bag, saved };
     changingAccount = true;
     drawer.inert = true;
     feedback.textContent = "Checking your account…";
@@ -84,6 +131,10 @@ function showAccount(auth) {
       const result = await action();
       if (result && result.user.uid !== source.uid && (bag.length || saved.length)) {
         localStorage.setItem(importKey(result.user.uid), JSON.stringify(source));
+        if (!user) {
+          localStorage.removeItem(bagKey);
+          localStorage.removeItem(savedKey);
+        }
       }
       window.location.reload();
     } catch (error) {
@@ -109,6 +160,7 @@ function showAccount(auth) {
   byId("accountForm").onsubmit = (event) => {
     event.preventDefault();
     if (event.submitter?.value === "register") {
+      if (!user) return change(() => auth.createUserWithEmailAndPassword(email.value.trim(), password.value));
       const credential = firebase.auth.EmailAuthProvider.credential(email.value.trim(), password.value);
       change(() => user.linkWithCredential(credential));
     } else {
@@ -117,6 +169,7 @@ function showAccount(auth) {
   };
   byId("googleLogin").onclick = () => change(async () => {
     try {
+      if (!user) return await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
       return await user.linkWithPopup(new firebase.auth.GoogleAuthProvider());
     } catch (error) {
       if (error.code !== "auth/credential-already-in-use" || !error.credential) throw error;
@@ -127,9 +180,22 @@ function showAccount(auth) {
     if (!email.reportValidity()) return;
     try {
       await auth.sendPasswordResetEmail(email.value.trim());
-      feedback.textContent = "If the account exists, check the emulator terminal for the reset link.";
+      feedback.textContent = "If the account exists, check your email for the reset link.";
     } catch {
       feedback.textContent = "Could not request a reset. Check your email and connection.";
     }
   };
+}
+
+if (adminChannel) {
+  adminChannel.onmessage = event => {
+    if (!["active", "inactive"].includes(event.data)) return;
+    adminTabOpen = event.data === "active";
+    refreshSessionNav();
+  };
+  window.addEventListener("pageshow", () => {
+    adminTabOpen = false;
+    refreshSessionNav();
+    adminChannel.postMessage("check");
+  });
 }

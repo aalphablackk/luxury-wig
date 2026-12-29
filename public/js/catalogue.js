@@ -9,17 +9,21 @@ const more = byId("more");
 // Build the category buttons from the current collection.
 const groups = byId("textures");
 groups.setAttribute("aria-label", "Filter by " + catalogue.group);
-const groupNames = [];
-for (const product of products) {
-  const name = product[catalogue.group];
-  if (!name || groupNames.includes(name)) continue;
-  groupNames.push(name);
-  const button = document.createElement("button");
-  button.textContent = name;
-  button.setAttribute("aria-pressed", "false");
-  groups.appendChild(button);
+let textures;
+function buildTextures() {
+  const groupNames = [];
+  for (const product of products) {
+    const name = product[catalogue.group];
+    if (!name || groupNames.includes(name)) continue;
+    groupNames.push(name);
+    const button = document.createElement("button");
+    button.textContent = name;
+    button.setAttribute("aria-pressed", "false");
+    groups.appendChild(button);
+  }
+  textures = document.querySelectorAll("#textures button");
+  textures.forEach(button => { button.onclick = () => selectTexture(button.textContent); });
 }
-const textures = document.querySelectorAll("#textures button");
 const pageSize = 8;
 let texture = "All";
 let matches = [];
@@ -126,9 +130,7 @@ function selectTexture(name) {
 }
 
 // Connect the controls to the functions above.
-textures.forEach((button) => {
-  button.onclick = () => selectTexture(button.textContent);
-});
+
 search.oninput = applyFilters;
 colour.onchange = applyFilters;
 lengthFilter.onchange = applyFilters;
@@ -144,6 +146,8 @@ reset.onclick = function () {
 };
 
 startShop(function () {
+  buildStyleLinks();
+  buildTextures();
   buildFilter(colour, catalogue.first);
   buildFilter(lengthFilter, catalogue.second);
   applyFilters();

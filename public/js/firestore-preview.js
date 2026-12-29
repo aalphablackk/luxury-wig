@@ -63,7 +63,35 @@ async function loadWave(product) {
 }
 
 async function startShop(render) {
-  if (!previewEnabled(window.location)) return render();
+  const demo = previewEnabled(window.location);
+  if (!demo && (typeof connection === "undefined" || !connection)) return render();
+  if (typeof loadCatalogue === "function") {
+    document.body.inert = true;
+    let published;
+    try {
+      published = await loadCatalogue();
+    } catch {
+      catalogueOffline = true;
+      products.length = featured.length = 0;
+      byId("previewStatus").hidden = false;
+      byId("previewStatus").textContent = "Unable to check stock. Reload to retry.";
+      document.body.inert = false;
+      return render();
+    }
+    document.body.inert = false;
+    if (!demo || published) {
+      if (demo) document.querySelectorAll('a[href="index.html"], a[href="catalogue.html"]').forEach(link => {
+        link.search = "?emulator=1";
+      });
+      document.body.inert = true;
+      try {
+        await startGuest();
+      } finally {
+        document.body.inert = false;
+      }
+      return render();
+    }
+  }
 
   const notice = byId("previewStatus");
   notice.hidden = false;

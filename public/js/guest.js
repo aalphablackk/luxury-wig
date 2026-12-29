@@ -1,4 +1,4 @@
-// This demo starts only from the local ?emulator=1 preview.
+// Hosted visitors can shop locally without an anonymous account.
 // The SDK owns the anonymous session. Never copy tokens into shopping data.
 let guestRecord;
 let guestPendingKey;
@@ -22,13 +22,21 @@ function loadLibrary(part) {
 
 async function guestSession() {
   for (const part of ["app", "auth", "firestore"]) await loadLibrary(part);
-  const app = firebase.initializeApp({
-    projectId: "demo-bceehairluxe", apiKey: "demo-key", authDomain: "demo-bceehairluxe.firebaseapp.com",
-  }, shopId + "-demo");
+  const demo = connection.project === "demo-bceehairluxe";
+  let config = { projectId: connection.project, apiKey: "demo-key", authDomain: connection.project + ".firebaseapp.com" };
+  if (!demo) {
+    const response = await fetch("/__/firebase/init.json", { redirect: "error", cache: "no-store" });
+    if (!response.ok) throw new Error("Missing Hosting configuration");
+    config = await response.json();
+    if (config.projectId !== connection.project || !config.apiKey) throw new Error("Unexpected project");
+  }
+  const app = firebase.initializeApp(config, shopId + (demo ? "-demo" : "-shop"));
   const auth = app.auth();
-  auth.useEmulator("http://127.0.0.1:9099", { disableWarnings: true });
   const database = app.firestore();
-  database.useEmulator("127.0.0.1", 8080);
+  if (demo) {
+    auth.useEmulator("http://127.0.0.1:9099", { disableWarnings: true });
+    database.useEmulator("127.0.0.1", 8080);
+  }
 
   // Wait for a returning session before creating another guest.
   const existing = await new Promise((resolve, reject) => {
@@ -37,6 +45,7 @@ async function guestSession() {
       resolve(user);
     }, reject);
   });
+  if (!existing && !demo) return { auth, database, uid: null };
   const user = existing || (await auth.signInAnonymously()).user;
   return { auth, database, uid: user.uid };
 }
@@ -52,7 +61,7 @@ function withDeadline(task) {
 function selectGuest(uid) {
   const prefix = shopId + "-guest-" + uid;
   const imported = shopId + "-guest-imported";
-  const firstVisit = !localStorage.getItem(imported);
+  const firstVisit = connection.project === "demo-bceehairluxe" && !localStorage.getItem(imported);
   bagKey = prefix + "-bag";
   savedKey = prefix + "-saved";
   guestPendingKey = prefix + "-pending";
@@ -90,7 +99,7 @@ async function flushGuest() {
       if (localStorage.getItem(guestPendingKey) === pending) localStorage.removeItem(guestPendingKey);
       pending = localStorage.getItem(guestPendingKey);
     }
-    guestNotice("Guest bag and wishlist saved.");
+    guestNotice(shopAuth?.currentUser?.isAnonymous ? "Guest bag and wishlist saved." : "Account bag and wishlist saved.");
   } catch {
     guestNotice("Saved on this device. Reconnect or reload to retry.");
   } finally {
@@ -101,6 +110,13 @@ async function flushGuest() {
 async function startGuest() {
   try {
     const { auth, database, uid } = await withDeadline(guestSession());
+    if (!uid) {
+      setupAccount(auth);
+      auth.onAuthStateChanged(user => {
+        if (user && !changingAccount) window.location.reload();
+      });
+      return;
+    }
     selectGuest(uid);
     guestRecord = database.doc("users/" + uid + "/shopping/current");
     auth.onAuthStateChanged((user) => {
@@ -140,6 +156,11 @@ async function startGuest() {
     refreshCounts();
     guestNotice(auth.currentUser.isAnonymous ? "Guest bag and wishlist restored." : "Account bag and wishlist restored.");
   } catch {
-    guestNotice("Guest sync unavailable. You can still shop on this device.");
+    guestNotice("Account sync unavailable. You can still shop on this device.");
+    if (byId("account").hidden) {
+      byId("account").hidden = false;
+      byId("account").onclick = () => window.location.reload();
+      byId("account").textContent = "Retry login";
+    }
   }
 }

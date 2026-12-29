@@ -1,5 +1,17 @@
 # bcee_hairluxe project handoff
 
+**29 December 2026 · Inventory and navigation**
+
+Run `npm ci --prefix tests/firestore --ignore-scripts` before the first Hosting deployment from a fresh checkout. Release Firestore rules and Hosting together. The predeploy hook prepares the browser SDK files. No changes to owner UIDs are needed.
+
+Log in from the main menu. Guests can skip this. Signing in imports the browser bag and wishlist. A verified owner or administrator gets a dashboard link with separate dashboard authentication. Log out from the menu to close the storefront session and notify open dashboard tabs on the same origin.
+
+Under Inventory, the owner can add, edit, publish, unpublish and delete styles. The first save imports the bundled styles and applies the change. Verify prices and stock. Check Published for public visibility. Pick up to five featured styles. If none are selected, the first five published styles appear. The gallery currently uses the bundled photo choices. Uploads are Phase 8.8. Orders are enquiries and do not decrement stock.
+
+Each inventory document stores a JSON list. Only the owner writes both lists in a single Firestore commit with version checks. The public shop reads inventory/published and checks its version again at checkout. Only the owner can read inventory/drafts. The small catalogue supports 100 products with up to 30 options each, subject to the 350,000 character limit per list. Keep private customer data out of both. For larger stores move to per-product documents. The older products/wave exercise stays separate.
+
+With Playwright installed, run `firebase emulators:exec --only auth,firestore,hosting --project demo-bceehairluxe "python tests/firestore/inventory_browser.py"` in a clean emulator session. Verify new prices, guest checkout and real account providers on Hosting after deployment.
+
 **25 December 2026 · Two dashboard accounts and optional customer accounts**
 
 Start with [the admin test](ADMIN-TEST.md). Both dashboard roles use email and password. The second role needs explicit permission to edit the number. Optional customer accounts are a separate feature in the local shop. The real Google popup and email delivery need verification. No live deployment or real account creation.

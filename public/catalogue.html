@@ -13,6 +13,7 @@
     <script src="js/confirmation.js" defer></script>
     <script src="js/branding.js" defer></script>
     <script src="js/products.js" defer></script>
+    <script src="js/inventory.js" defer></script>
     <script src="js/options.js" defer></script>
     <script src="js/navigation.js" defer></script>
     <script src="js/shop.js" defer></script>
@@ -28,9 +29,7 @@
   <body id="home">
     <p id="announcement" hidden></p>
     <div id="accountBar">
-      <a class="link" id="adminLink" href="/admin" hidden>Admin dashboard</a>
       <p id="guestStatus" role="status" hidden></p>
-      <button class="link" id="account" hidden>My account</button>
     </div>
     <p id="previewStatus" role="status" hidden></p>
     <!-- Shared outline icons. Each button also has a text label for screen readers. -->
@@ -74,6 +73,11 @@
         <button data-menu="guide" aria-expanded="false" aria-controls="drop">
           Shopping guide <svg><use href="#chevron" /></svg>
         </button>
+        <div id="sessionNav">
+          <a id="adminLink" href="/admin" hidden>Admin dashboard</a>
+          <button id="account" hidden>Log in</button>
+          <button id="navLogout" hidden>Log out</button>
+        </div>
         <div id="drop" hidden>
           <div id="styles" class="panel" hidden>
             <div id="styleLinks"></div>

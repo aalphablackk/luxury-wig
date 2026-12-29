@@ -7,8 +7,8 @@ function money(amount) {
 }
 
 function photo(product, back = false, option = product.variants[0]) {
-  const name = option.image || product.id;
-  const suffix = back ? "-back" : "";
+  const name = option.image || product.picture || product.id;
+  const suffix = back && product.hasBack && !option.image ? "-back" : "";
   return "images/" + name + suffix + ".webp";
 }
 

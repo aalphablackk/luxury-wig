@@ -1770,3 +1770,16 @@ dialog.confirmation {
 #business details { border-top: 1px solid #decfcc; }
 #business summary { cursor: pointer; padding: 16px 0; font: 1.3rem var(--serif); }
 #business p { white-space: pre-line; overflow-wrap: anywhere; padding-bottom: 20px; }
+
+#sessionNav { display: flex; gap: 14px; align-items: center; white-space: nowrap; color: var(--wine); }
+#sessionNav > * { padding: 10px 0; margin: 0; }
+#sessionNav button, #sessionNav #adminLink { margin: 0; }
+#sessionNav:not(:has(:not([hidden]))) { display: none; }
+@media (max-width: 1150px) and (min-width: 801px) {
+  header:has(#sessionNav > :not([hidden])) { height: auto; padding-block: 8px; grid-template-columns: 1fr auto; }
+  header:has(#sessionNav > :not([hidden])) nav { grid-row: 2; grid-column: 1 / -1; justify-content: center; gap: 14px; }
+}
+@media (max-width: 800px) {
+  nav.open { flex-wrap: wrap; }
+  #sessionNav { width: 100%; justify-content: center; border-top: 1px solid #eadad8; flex-wrap: wrap; }
+}

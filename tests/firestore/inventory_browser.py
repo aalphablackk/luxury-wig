@@ -1,0 +1,104 @@
+"""Run on fresh local emulators only. Creates a temporary owner and tests inventory and navigation."""
+from playwright.sync_api import sync_playwright
+from subprocess import check_output
+from os import environ
+assert environ.get('GCLOUD_PROJECT') == 'demo-bceehairluxe'
+credentials = check_output(['node', 'tests/firestore/admin-demo.js'], text=True).splitlines()
+email, password = [x.split()[-1] for x in credentials[-2:]]
+url = 'http://127.0.0.1:5000/'
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path=environ.get('CHROMIUM_PATH'))
+    a = b.new_context(viewport={'width': 360, 'height': 800}).new_page()
+    v = b.new_page(viewport={'width': 390, 'height': 800})
+    errors = []
+    for p in [a, v]:
+        p.set_default_timeout(9000)
+        p.on('pageerror', lambda e: errors.append(str(e)))
+
+    def login(a):
+        a.goto(url + 'admin')
+        a.fill('#login [name=email]', email)
+        a.fill('#login [name=password]', password)
+        a.click('#login button')
+        a.wait_for_selector('.stockRow')
+    login(a)
+    assert a.inner_text('#total') == '8'
+    other = b.new_page()
+    login(other)
+    a.click('#newItem')
+    for k, val in dict(name='Test curls', texture='Curly', lace='Full', detail='Hand tied', colour='Auburn', length='16', price='87000', stock='5').items():
+        a.fill('#itemForm [name=' + k + ']', val)
+    a.select_option('#itemForm [name=picture]', 'bob')
+    assert a.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+    def save():
+        a.click('#itemForm .primary')
+        a.click('.confirmation[open] .primary')
+        a.get_by_text('Inventory saved', exact=True).wait_for()
+        a.click('.confirmation[open] .primary')
+    save()
+    assert a.inner_text('#total') == '8'
+    other.click('[aria-label="Edit Sleek Bob"]')
+    other.click('#itemForm .primary')
+    other.click('.confirmation[open] .primary')
+    other.get_by_text('Save unconfirmed', exact=True).wait_for()
+    other.close()
+    print('PASS stale dashboard write rejected')
+    v.goto(url + 'catalogue.html?emulator=1')
+    v.wait_for_selector('.view')
+    assert 'Test curls' not in v.inner_text('body')
+    print('PASS create draft', flush=True)
+
+    def edit():
+        a.click('[aria-label="Edit Test curls"]')
+    edit()
+    a.check('[name=published]')
+    save()
+    assert a.inner_text('#total') == '9'
+    v.reload()
+    v.wait_for_selector('.view')
+    v.fill('#find', 'Test curls')
+    v.locator('.view').first.click()
+    v.click('#add')
+    v.get_by_text('Preview WhatsApp order', exact=True).click()
+    assert '87,000' in v.input_value('#message')
+    print('PASS publish, cart', flush=True)
+    edit()
+    a.fill('#itemForm [name=stock]', '0')
+    save()
+    v.click('#whatsapp')
+    v.get_by_text('The catalogue changed', exact=False).wait_for()
+    print('PASS stale order blocked', flush=True)
+    edit()
+    a.uncheck('[name=published]')
+    save()
+    edit()
+    a.click('#deleteItem')
+    a.click('.confirmation[open] .primary')
+    a.get_by_text('Inventory saved', exact=True).wait_for()
+    a.click('.confirmation[open] .primary')
+    login(a)
+    assert a.locator('.stockRow').count() == 8
+    print('PASS unpublish, delete, reload', flush=True)
+    shop = a.context.new_page()
+    shop.goto(url + '?emulator=1')
+    shop.click('#hamburger')
+    shop.click('#navLogout')
+    shop.click('.confirmation[open] .primary')
+    a.wait_for_selector('#login')
+    assert not errors, errors
+    print('PASS nav dashboard logout', flush=True)
+    v.goto(url + 'catalogue.html?emulator=1')
+    v.click('#hamburger')
+    v.click('#account')
+    v.fill('#customerEmail', email)
+    v.fill('#customerPassword', password)
+    v.click('#accountForm .primary')
+    v.wait_for_function('document.querySelector("#account").textContent==="My account"')
+    v.click('#hamburger')
+    v.wait_for_selector('#adminLink')
+    v.click('#navLogout')
+    v.click('.confirmation[open] .primary')
+    v.wait_for_function('document.querySelector("#account").textContent==="Log in" && !document.querySelector("#account").hidden')
+    assert not errors, errors
+    print('PASS nav login role and logout', flush=True)

@@ -55,6 +55,12 @@ function signOut() {
   clearTimeout(sessionTimer);
   adminChannel?.postMessage("inactive");
   overview.hidden = editor.hidden = logout.hidden = profileForm.hidden = true;
+  stockPanel.hidden = true;
+  stockItems = [];
+  itemForm.reset();
+  variantList.replaceChildren();
+  stockList.replaceChildren();
+  closeItem();
   profileForm.reset();
   shopTitle.textContent = "Store settings";
   document.getElementById("panelTitle").textContent = "Sign in";
@@ -121,7 +127,9 @@ login.onsubmit = async function (event) {
     sessionTimer = setTimeout(signOut, 55 * 60 * 1000);
     overview.hidden = logout.hidden = false;
     document.getElementById("panelTitle").textContent = "WhatsApp orders";
-    showStock();
+    document.getElementById("stock").hidden = true;
+    closeItem();
+    openInventory(access.seat === "owner");
     loadEditor(access.seat);
     adminChannel?.postMessage("active");
   } catch {
@@ -174,20 +182,20 @@ settings.onsubmit = function (event) {
 disable.onclick = () => saveRecipient("");
 
 
-function showStock() {
+function showStock(items) {
   const inventory = document.getElementById("inventory");
   inventory.replaceChildren();
   let available = 0;
-  for (const product of products) {
+  for (const product of items) {
     const count = product.variants.reduce((sum, option) => sum + option.stock, 0);
     if (count > 0) available++;
     const row = document.createElement("p");
     row.textContent = product.name + " · " + (count ? count + " in stock" : "Sold out");
     inventory.append(row);
   }
-  document.getElementById("total").textContent = products.length;
+  document.getElementById("total").textContent = items.length;
   document.getElementById("available").textContent = available;
-  document.getElementById("sold").textContent = products.length - available;
+  document.getElementById("sold").textContent = items.length - available;
 }
 
 async function loadEditor(seat) {
@@ -266,6 +274,7 @@ profileForm.onsubmit = async function (event) {
 
 if (adminChannel) {
   adminChannel.onmessage = event => {
+    if (token && event.data === "logout") signOut();
     if (token && event.data === "check") adminChannel.postMessage("active");
   };
   window.addEventListener("pagehide", () => {

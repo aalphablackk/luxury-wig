@@ -63,6 +63,20 @@ async function checkSettings(environment, guest, shopper) {
   const anonymous = environment.authenticatedContext("owner", {
     firebase: { sign_in_provider: "anonymous" },
   }).firestore();
+  const published = doc(owner, "inventory/published");
+  const drafts = doc(owner, "inventory/drafts");
+  await setDoc(published, { items: "[]" });
+  await setDoc(drafts, { items: "[]" });
+  assert.equal((await getDocFromServer(doc(guest, "inventory/published"))).data().items, "[]");
+  for (const visitor of [guest, shopper, anonymous, second]) {
+    await assertFails(getDocFromServer(doc(visitor, "inventory/drafts")));
+    await assertFails(setDoc(doc(visitor, "inventory/published"), { items: "[]" }));
+    await assertFails(setDoc(doc(visitor, "inventory/drafts"), { items: "[]" }));
+  }
+  await assertFails(updateDoc(published, { hidden: true }));
+  await assertFails(updateDoc(drafts, { items: 10 }));
+  await assertFails(deleteDoc(published));
+  console.log("PASS public catalogue, private drafts and owner-only writes");
   const brand = doc(owner, "settings/branding");
   const profile = {
     name: "Bcee Hairluxe", accent: "#64172d", announcement: "", heading: "", logo: "",
@@ -133,6 +147,8 @@ async function checkSecondAdmin(environment) {
     await updateDoc(doc(context.firestore(), path), { canManageCheckout: true });
   });
   await assertFails(updateDoc(doc(admin, "settings/branding"), { name: "No" }));
+  await assertFails(getDocFromServer(doc(admin, "inventory/drafts")));
+  await assertFails(setDoc(doc(admin, "inventory/published"), { items: "[]" }));
   await setDoc(settings, number);
   await assertFails(getDocFromServer(doc(admin, "access/owner")));
   await assertFails(setDoc(doc(admin, "access/owner"), original));

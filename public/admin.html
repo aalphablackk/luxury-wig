@@ -4,14 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Store settings · Admin</title>
-    <link rel="stylesheet" href="/css/style.css?v=86b">
-    <link rel="stylesheet" href="/css/admin.css?v=86b">
-    <script src="/js/settings.js?v=86b" defer></script>
-    <script src="/js/store.js?v=86b" defer></script>
-    <script src="/js/products.js?v=86b" defer></script>
-    <script src="/js/profile.js?v=86b" defer></script>
-    <script src="/js/confirmation.js?v=86b" defer></script>
-    <script src="/js/admin.js?v=86b" defer></script>
+    <link rel="stylesheet" href="/css/style.css?v=87a">
+    <link rel="stylesheet" href="/css/admin.css?v=87a">
+    <script src="/js/settings.js?v=87a" defer></script>
+    <script src="/js/store.js?v=87a" defer></script>
+    <script src="/js/products.js?v=87a" defer></script>
+    <script src="/js/profile.js?v=87a" defer></script>
+    <script src="/js/confirmation.js?v=87a" defer></script>
+    <script src="/js/inventory.js?v=87a" defer></script>
+    <script src="/js/admin.js?v=87a" defer></script>
+    <script src="/js/stock-editor.js?v=87a" defer></script>
   </head>
   <body>
     <main>
@@ -36,6 +38,34 @@
         </details>
         <p class="caption">Storefront catalogue · Stock totals include all variants. WhatsApp enquiries do not deduct stock.</p>
       </div>
+      <section id="stockPanel" hidden>
+        <div class="row">
+          <h2>Inventory</h2>
+          <button class="link" id="newItem">Add product</button>
+        </div>
+        <p id="stockMessage" role="status"></p>
+        <form id="itemForm" hidden>
+          <h2 id="itemTitle"></h2>
+          <div class="productFields">
+            <label>Product name<input name="name" required maxlength="65"></label>
+            <label>Texture<input name="texture" required maxlength="35"></label>
+            <label>Lace type<input name="lace" required maxlength="35"></label>
+            <label>Catalogue photo<select name="picture" required><option value="">Choose a photo</option></select></label>
+          </div>
+          <img id="stockPicture" alt="Selected product">
+          <label>Description<input name="detail" required maxlength="600"></label>
+          <label class="tick"><input type="checkbox" name="published"> Published in shop</label>
+          <label class="tick"><input type="checkbox" name="featured"> Featured on homepage (up to five)</label>
+          <div id="variantList"></div>
+          <button type="button" class="link" id="addOption">Add option</button>
+          <button class="primary">Save product</button>
+          <div class="row">
+            <button type="button" class="link" id="cancelItem">Cancel</button>
+            <button type="button" class="link" id="deleteItem">Delete product</button>
+          </div>
+        </form>
+        <div id="stockList"></div>
+      </section>
       <div class="workspace">
       <section>
         <h2 id="panelTitle">Sign in</h2>

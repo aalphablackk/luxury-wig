@@ -6,7 +6,7 @@ Follow [the manual setup and tests](ADMIN-TEST.md) for one owner and an optional
 
 ## Single-owner setup
 
-Use [the emulator exercise](#whatsapp-checkout-demo) for development. The steps below are for an authorised production handover. No live account or grant has been created.
+Use [the emulator exercise](#whatsapp-checkout-demo) for development. The steps below are for an authorised production handover. An existing owner does not need to be recreated.
 
 1. A trusted Firebase project administrator confirms the correct client project and the business owner's email address. Create or identify the owner's email/password account in Firebase Authentication. Have the owner set a private password using the password reset flow. Verify their control of the account before granting access. Never send passwords through the repository or chat.
 2. Copy the exact account UID from Authentication. In Firestore, check whether collection `access`, document `owner`, already exists. If so, stop and verify the existing owner before any change.
@@ -18,7 +18,7 @@ The storefront cannot create, edit or delete the owner record. Earlier `admins/{
 
 ## Guest shopping
 
-Customer accounts and the guest feature run only in the local emulator preview. Use a consistent hostname and port. Run these commands in the project root after installing the tools described below.
+The hosted shop keeps guest items in this browser. Signing in combines them with the account once. Anonymous Authentication is only required for the emulator exercise. Use a consistent hostname and port. Run these commands in the project root after installing the tools described below.
 
 ```bat
 npm ci --prefix tests/firestore --ignore-scripts
@@ -26,7 +26,7 @@ node tests/firestore/prepare.js
 firebase emulators:start --only auth,firestore,hosting --project demo-bceehairluxe
 ```
 
-The preparation command copies three pinned Firebase browser libraries into the ignored local folder `public/demo-sdk`. Repeat after a clean checkout. The normal storefront skips those downloads. Do not include this generated folder in a live release.
+The preparation command copies three pinned Firebase browser libraries into the ignored local folder `public/demo-sdk`. Repeat after a clean checkout. The Hosting predeploy hook copies these files for account login. Keep the dependencies installed when deploying.
 
 1. Visit [the local catalogue](http://127.0.0.1:5000/catalogue.html?emulator=1). Save a style and add a selection to the bag. Wait for the saved notice.
 2. Reload or open [the homepage](http://127.0.0.1:5000/index.html?emulator=1) in the same browser profile. Check both counts. The emulator UI shows the anonymous account and its `users/{uid}/shopping/current` record.
@@ -36,7 +36,7 @@ The preparation command copies three pinned Firebase browser libraries into the 
 For automated checks, stop the interactive emulators first. The optional browser check requires Python Playwright and Chromium. Set `CHROMIUM_PATH` only for an existing custom browser executable.
 
 ```bat
-firebase emulators:exec --only auth,firestore,hosting --project demo-bceehairluxe "node tests/firestore/rules.test.js && python tests/firestore/guest_browser.py"
+firebase emulators:exec --only auth,firestore,hosting --project demo-bceehairluxe "python tests/firestore/guest_browser.py && node tests/firestore/rules.test.js"
 ```
 
 The rules allow direct owner reads and writes to one document with two lists capped at 100 entries each. They do not validate every nested value. The storefront rebuilds rows using known variant IDs and current local prices. These preferences must never authorise payments, inventory changes or admin access. Separate tabs share browser storage. Simultaneous edits use the last saved list. Cross-device merging is a later exercise.
@@ -66,11 +66,11 @@ Only the public WhatsApp number belongs in this settings record. Only the design
 
 The WhatsApp dashboard and checkout target only https://bceehairluxe.web.app and https://bceehairluxe.firebaseapp.com. The dashboard checks the project ID in Hosting’s /__/firebase/init.json before showing login. For another shop, change storeProject in public/js/settings.js and review its Hosting domains. Never paste service credentials into the website.
 
-Before publishing, compare the live Firestore rules with firestore.rules and preserve any existing access requirements. Verify that visitors cannot write roles or settings. Apply reviewed rules before assigning real roles and releasing Hosting. Use verified email/password accounts and follow the [owner setup](#single-owner-setup). Confirm the correct destination in a guest WhatsApp draft before accepting orders. Guest checkout needs no Firebase sign-in. Customer account sync remains local only.
+Before publishing, compare the live Firestore rules with firestore.rules and preserve any existing access requirements. Verify that visitors cannot write roles or settings. Apply reviewed rules before assigning real roles and releasing Hosting. Use verified email/password accounts and follow the [owner setup](#single-owner-setup). Confirm the correct destination in a guest WhatsApp draft before accepting orders. Guest checkout needs no Firebase sign-in. Test email login, password reset and Google sign-in after deployment.
 
 ## Body Wave preview
 
-Phase 8.3 works locally. The normal storefront still reads the sample catalogue. No login, API key, live rule change or hosted deployment is needed. Use Node, Java and the Firebase CLI versions listed below.
+Phase 8.3 works locally. The shop uses samples until the first inventory save. No login, API key, live rule change or hosted deployment is needed. Use Node, Java and the Firebase CLI versions listed below.
 
 From the repository root in Windows Command Prompt, install the test packages once and start both emulators. Keep this terminal open.
 

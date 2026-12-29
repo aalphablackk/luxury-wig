@@ -25,6 +25,8 @@ function buildGallery() {
 // Five possible places, relative to the chosen print. Wrap around at either end.
 function choose(index) {
   current = index;
+  byId("back").hidden = !featured[current].hasBack;
+  byId("front").hidden = !featured[current].hasBack;
   arrangePortraits();
   turn(false);
   showCaption(featured[current]);
@@ -33,8 +35,8 @@ function choose(index) {
 function arrangePortraits() {
   featured.forEach((product, index) => {
     let place = index - current;
-    if (place > 2) place -= featured.length;
-    if (place < -2) place += featured.length;
+    if (place > featured.length / 2) place -= featured.length;
+    if (place < -featured.length / 2) place += featured.length;
     byId("print" + index).dataset.place = place;
     byId("print" + index).setAttribute("aria-pressed", index === current);
     byId("dot" + index).setAttribute("aria-pressed", index === current);
@@ -128,6 +130,14 @@ document.addEventListener("visibilitychange", stopShow);
 
 // Render the homepage once. New selections only change the gallery and caption.
 startShop(function () {
+  buildStyleLinks();
+  if (!featured.length) {
+    byId("hero").hidden = true;
+    byId("products").textContent = catalogueOffline ? "Please reload to check availability." : "No products available yet.";
+    watchReveals();
+    return;
+  }
+  current = Math.min(current, featured.length - 1);
   buildGallery();
   choose(current);
   byId("products").innerHTML = featured

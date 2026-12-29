@@ -28,7 +28,7 @@ function buildOrder(rows) {
     if (url && !links.includes(url)) links.push(url);
     pictures.push({ label, image, id: option.id });
   }
-  lines.push("", "Sample subtotal: " + money(subtotal));
+  lines.push("", (typeof catalogueVersion !== "undefined" && catalogueVersion ? "Subtotal: " : "Sample subtotal: ") + money(subtotal));
   lines.push("Please confirm the final price and delivery fee before payment.");
   const message = lines.join("\n");
   const heading = links.length === 1 ? "Photo" : "Photos";
@@ -108,7 +108,11 @@ function previewOrder(rows) {
     checkout.disabled = true;
     note.textContent = "Checking the shop’s WhatsApp number…";
     try {
-      const number = await readRecipient();
+      const [number, inventory] = await Promise.all([readRecipient(), readInventory("published")]);
+      if (inventory.version !== catalogueVersion) {
+        note.textContent = "The catalogue changed. Refresh the page and review your bag before ordering.";
+        return;
+      }
       // A shopper may close the drawer or start a different order during the read.
       if (!drawer.open || byId("whatsapp") !== checkout) return;
       const latest = buildOrder(rows);

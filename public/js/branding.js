@@ -86,12 +86,3 @@ if (typeof connection !== "undefined" && connection) {
     // Keep the local storefront usable if the public settings cannot load.
   });
 }
-
-if (adminChannel) {
-  const shortcut = document.getElementById("adminLink");
-  adminChannel.onmessage = event => { shortcut.hidden = event.data !== "active"; };
-  window.addEventListener("pageshow", () => {
-    shortcut.hidden = true;
-    adminChannel.postMessage("check");
-  });
-}

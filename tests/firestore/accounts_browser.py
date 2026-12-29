@@ -31,6 +31,7 @@ def counts(page):
 
 
 def enter_account(page, email, password, label):
+    page.click("#hamburger")
     page.click("#account")
     page.fill("#customerEmail", email)
     page.fill("#customerPassword", password)
@@ -62,10 +63,12 @@ def check_email(browser):
     assert counts(second) == ("2", "1")
     print("PASS second browser, merge and retry without double counting")
 
+    second.click("#hamburger")
     second.click("#account")
     second.click("#signOutCustomer")
-    second.get_by_text("Sign in or register", exact=True).wait_for()
+    second.wait_for_function('document.getElementById("account").textContent === "Log in" && !document.getElementById("account").hidden')
     assert uid(second) != account_uid and counts(second) == ("", "")
+    second.click("#hamburger")
     second.click("#account")
     second.fill("#customerEmail", email)
     second.click("#resetPassword")
@@ -82,6 +85,7 @@ def check_google(browser):
       const user = firebase.apps[0].auth().currentUser;
       user.linkWithPopup = async () => { throw {code: 'auth/popup-closed-by-user'}; };
     }""")
+    page.click("#hamburger")
     page.click("#account")
     page.click("#googleLogin")
     page.get_by_text("Sign-in cancelled.", exact=False).wait_for()

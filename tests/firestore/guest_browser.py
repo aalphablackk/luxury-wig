@@ -68,7 +68,7 @@ def check_guests(browser):
     fallback = browser.new_context(reduced_motion="reduce")
     fallback.route("http://127.0.0.1:9099/**", lambda route: route.abort())
     page = open_shop(fallback, "catalogue.html?emulator=1")
-    page.get_by_text("Guest sync unavailable.", exact=False).wait_for()
+    page.get_by_text("Account sync unavailable.", exact=False).wait_for()
     page.locator(".view").first.click()
     page.click("#add")
     page.get_by_text("Preview WhatsApp order", exact=True).click()

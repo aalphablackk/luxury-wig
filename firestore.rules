@@ -78,6 +78,15 @@ service cloud.firestore {
         && (request.resource.data.tiktok == '' || request.resource.data.tiktok.matches('https://(www[.])?tiktok[.]com/.+'));
     }
 
+    // Only published inventory is public. The editor commits both lists together.
+    match /inventory/{list} {
+      allow get: if list == 'published' || (list == 'drafts' && assigned('owner'));
+      allow create, update: if list in ['published', 'drafts'] && assigned('owner')
+        && request.resource.data.keys().hasOnly(['items'])
+        && request.resource.data.items is string
+        && request.resource.data.items.size() <= 350000;
+    }
+
     // No listing, role changes or other client writes.
   }
 }

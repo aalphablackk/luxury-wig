@@ -71,3 +71,22 @@ textarea, select {
   .workspace:has(#editor:not([hidden])) { grid-template-columns: 2fr 3fr; }
   #inventory { grid-template-columns: 1fr 1fr; }
 }
+
+#stockPanel { margin-bottom: 24px; }
+#stockMessage:empty { display: none; }
+#stockList { max-height: 360px; overflow: auto; }
+.stockRow { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 6px; border-bottom: 1px solid #eadad8; overflow-wrap: anywhere; }
+.stockRow img { height: 60px; border-radius: 5px; }
+.stockRow small { display: block; color: #664550; }
+#stockPicture { width: 110px; height: 140px; border-radius: 6px; }
+#itemForm .tick { display: flex; align-items: center; }
+.tick input { width: 20px; height: 20px; accent-color: var(--wine); }
+#variantList fieldset, .productFields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; min-width: 0; }
+#variantList fieldset { border: 1px solid #eadad8; border-radius: 8px; padding: 14px; margin: 0 0 12px; }
+#variantList button { grid-column: 1 / -1; justify-self: start; }
+#itemForm label, #itemForm input, #itemForm select { min-width: 0; }
+#deleteItem { color: var(--wine); }
+@media (max-width: 520px) {
+  .productFields { grid-template-columns: minmax(0,1fr); }
+  #variantList input { padding: 10px 5px; }
+}

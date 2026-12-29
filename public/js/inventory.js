@@ -1,0 +1,78 @@
+// Small catalogue. Only the owner can write the two lists. Drafts are private.
+const bundled = products.slice();
+let catalogueVersion = "";
+let catalogueOffline = false;
+
+function inventoryPath(list) {
+  return settingsUrl().replace("/settings/store", "/inventory/" + list);
+}
+
+function validText(value, max) {
+  return typeof value === "string" && value.trim() && value.length <= max && !/[<>"\x00-\x1f]/.test(value);
+}
+
+function checkInventory(items) {
+  if (!Array.isArray(items) || items.length > 100) throw new Error("Use at most 100 products.");
+  const ids = new Set();
+  function checkId(id) {
+    if (typeof id !== "string" || !/^[a-z0-9-]{1,60}$/.test(id) || ids.has(id)) throw new Error("Invalid or repeated ID.");
+    ids.add(id);
+  }
+  for (const item of items) {
+    checkId(item.id);
+    if (!validText(item.name, 65) || !validText(item.detail, 600) ||
+        !validText(item.texture, 35) || !validText(item.lace, 35)) {
+      throw new Error("Complete all product details. Avoid angle brackets, double quotes and line breaks.");
+    }
+    if (!bundled.some(sample => sample.id === item.picture) ||
+        typeof item.featured !== "boolean" || typeof item.published !== "boolean") throw new Error("Check product settings.");
+    if (!Array.isArray(item.variants) || !item.variants.length || item.variants.length > 30) {
+      throw new Error("Each product needs 1 to 30 options.");
+    }
+    const choices = new Set();
+    for (const option of item.variants) {
+      checkId(option.id);
+      if (!validText(option.colour, 45) || !Number.isInteger(option.length) || option.length < 1 || option.length > 100 ||
+          !Number.isInteger(option.price) || option.price < 1 || option.price > 100000000 ||
+          !Number.isInteger(option.stock) || option.stock < 0 || option.stock > 10000 ||
+          (option.image !== undefined && option.image !== "wave-chestnut")) {
+        throw new Error("Check the colour, length, whole naira price and stock for every option.");
+      }
+      const choice = option.colour.trim().toLowerCase() + ":" + option.length;
+      if (choices.has(choice)) throw new Error("Each colour and length combination must be unique.");
+      choices.add(choice);
+    }
+    const source = bundled.find(sample => sample.id === item.picture);
+    item.hasBack = Boolean(source.hasBack);
+    item.wall = source.wall || "#f4e6df";
+  }
+  if (items.filter(item => item.featured && item.published).length > 5) throw new Error("Unfeature a product before adding a sixth featured style.");
+}
+
+async function readInventory(list, token) {
+  const response = await fetch(inventoryPath(list), {
+    cache: "no-store", redirect: "error", signal: AbortSignal.timeout(6500),
+    headers: token ? { Authorization: "Bearer " + token } : {},
+  });
+  if (response.status === 404) return { version: "", items: [] };
+  if (!response.ok) throw new Error("Could not load inventory.");
+  const record = await response.json();
+  const items = JSON.parse(record.fields.items.stringValue);
+  checkInventory(items);
+  if (items.some(item => item.published !== (list === "published"))) throw new Error("Invalid publication status.");
+  return { version: record.updateTime, items };
+}
+
+async function loadCatalogue() {
+  const data = await readInventory("published");
+  if (!data.version) return false;
+  catalogueVersion = data.version;
+  document.querySelector("footer small").textContent = "Confirm availability and delivery before payment.";
+  products.splice(0, products.length, ...data.items);
+  const picks = products.filter(item => item.featured);
+  if (!picks.length) picks.push(...products.slice(0, 5));
+  featured.splice(0, featured.length, ...picks);
+  featuredIds.splice(0, featuredIds.length, ...picks.map(item => item.id));
+  syncShop();
+  return true;
+}

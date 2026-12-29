@@ -95,34 +95,37 @@ document.addEventListener("keydown", (event) => {
 window.addEventListener("resize", closeMenus);
 
 // Preview a hairstyle by hovering over or tabbing to its name.
-featured.forEach((product, index) => {
-  const button = document.createElement("button");
-  button.textContent = product.name;
+function buildStyleLinks() {
+  featured.forEach((product, index) => {
+    const button = document.createElement("button");
+    button.textContent = product.name;
 
-  function previewPhoto() {
-    byId("navPhoto").src = photo(product, false);
-  }
-
-  button.onfocus = previewPhoto;
-  button.onpointerenter = previewPhoto;
-  button.onclick = function () {
-    if (!byId("rail")) {
-      showProduct(product);
-      return;
+    function previewPhoto() {
+      byId("navPhoto").src = photo(product, false);
     }
-    choose(index);
-    closeMenus();
-    byId("print" + index).focus({ preventScroll: true });
-    byId("hero").scrollIntoView({ block: "nearest" });
-  };
-  byId("styleLinks").appendChild(button);
-});
 
-const shopLink = document.createElement("a");
-shopLink.href = "catalogue.html";
-shopLink.textContent = "All " + catalogue.items;
-shopLink.onclick = closeMenus;
-byId("styleLinks").appendChild(shopLink);
+    button.onfocus = previewPhoto;
+    button.onpointerenter = previewPhoto;
+    button.onclick = function () {
+      if (!byId("rail")) {
+        showProduct(product);
+        return;
+      }
+      choose(index);
+      closeMenus();
+      byId("print" + index).focus({ preventScroll: true });
+      byId("hero").scrollIntoView({ block: "nearest" });
+    };
+    byId("styleLinks").appendChild(button);
+  });
+
+  const shopLink = document.createElement("a");
+  shopLink.href = connection?.project === "demo-bceehairluxe" ? "catalogue.html?emulator=1" : "catalogue.html";
+  shopLink.textContent = "All " + catalogue.items;
+  shopLink.onclick = closeMenus;
+  byId("styleLinks").appendChild(shopLink);
+  if (featured.length) byId("navPhoto").src = photo(featured[0]);
+}
 
 for (const collection of collections) {
   const button = document.createElement("button");
