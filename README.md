@@ -43,3 +43,29 @@
 | Product photography | Cloudinary Media Library | Planned |
 
 [Product workflow](docs/WORKFLOW.md) · [Design brief](docs/DESIGN.md) · [Roadmap](docs/ROADMAP.md) · [Technical README](docs/README.md)
+
+## Automated tests
+
+Run `npm test` from the repository root for the fast Node checks. These cover validation, stock, prices, variants, rebranding, shopping lists, order drafts and Hosting configuration.
+
+For the full suite, use Node 24, Java 25 and Python 3.12 on your PATH. Install the dependencies once from the root.
+
+```sh
+npm ci --ignore-scripts
+npm ci --prefix tests/firestore --ignore-scripts
+python -m pip install -r tests/requirements.txt
+python -m playwright install chromium
+```
+
+| Command | Coverage |
+| --- | --- |
+| `npm run test:layout` | Five viewport widths, navigation, social links and simulated owner editing |
+| `npm run test:firebase` | Hosting routes, Firestore permissions and preview data |
+| `npm run test:accounts` | Inventory, role changes, customer accounts, guest orders and offline recovery |
+| `npm run test:photos` | Product photos and a simulated Cloudinary picker |
+| `npm run test:emulators` | All three Firebase suites |
+| `npm run test:ci` | All Node, layout and Firebase suites in the order used by GitHub Actions |
+
+Stop any manually started emulators before running the Firebase suites. Each suite starts a fresh local session for `demo-bceehairluxe` and shuts it down on exit. The inventory and photo suites each need an empty owner seat. The first run downloads the Firestore emulator.
+
+[Storefront tests](.github/workflows/test.yml) runs on pull requests targeting `main`, pushes to `main` and manual dispatch. It uses read-only repository access and requires no production credentials. There is no deployment step.
