@@ -77,7 +77,25 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
     }""")
     login(page, owner)
     expect(page.locator("#backupReminder")).to_contain_text("Weekly")
+    # Simulate the browser deadline without holding CI open for 70 seconds.
+    page.evaluate("""() => {
+        window.realFetch = window.fetch;
+        window.attempts = 0;
+        window.fetch = async (url, options) => {
+            if (String(url).endsWith(":batchGet") && ++window.attempts <= 3) {
+                throw new DOMException("signal timed out", "TimeoutError");
+            }
+            return window.realFetch(url, options);
+        };
+    }""")
+    page.click("#downloadBackup")
+    expect(page.locator("#backupStatus")).to_contain_text("after two attempts")
+    expect(page.locator("#backupReminder")).to_contain_text("Weekly")
+    assert page.evaluate("window.attempts") == 2
     initial = download(page, "#downloadBackup")
+    assert page.evaluate("window.attempts") == 4
+    page.evaluate("() => { window.fetch = window.realFetch; }")
+    print("PASS timeout recovery, retry limit and unchanged reminder on failure", flush=True)
     original = json.loads(initial.read_text())
     assert len(original["published"]) == 8 and original["whatsapp"] == ""
     assert owner[0] not in initial.read_text() and owner[1] not in initial.read_text()
