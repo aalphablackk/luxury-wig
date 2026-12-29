@@ -4,6 +4,8 @@
 
 The two storefront pages and dashboard use plain JavaScript. A local static preview uses sample data. Production uses Firebase and the SDK prepared during deployment. Only the files inside `public/` belong in the hosted storefront.
 
+[Contributor instructions](../AGENTS.md) · [Live verification](QA.md#live-shop-check) · [Latest checks](https://github.com/aalphablackk/luxury-wig/actions/workflows/test.yml)
+
 ## Open the right version
 
 For a fresh checkout, run the following from a parent folder.
@@ -65,9 +67,58 @@ A loopback address such as `127.0.0.1` works only on the device running the prev
 
 Configure the number in [Admin → Store settings](FIREBASE.md#whatsapp-checkout-demo). **Checkout on WhatsApp** looks it up when clicked. The link uses the text in the preview. Photo URLs are off by default. Checking **Include photo links in the message** appends each distinct URL once and updates what gets copied or opened in WhatsApp. **Share with photos** separately requests the device share menu when it accepts the files. It sends each distinct photo to the share menu with a link-free caption. The shopper must choose the app and recipient. Check that both text and photos survive on the receiving device. **Save photo** and **Copy message** are the manual alternatives.
 
+## Running the shop
+
+| Access | Capabilities |
+| --- | --- |
+| Owner | Manage published products, drafts, stock, Cloudinary photos, branding, policies, socials and the checkout number |
+| Second admin | Manage products, drafts, stock, photos, branding and policies. View the WhatsApp number only |
+| Customer or guest | Browse, save choices and prepare orders |
+
+The dashboard has a separate email and password sign-in. Only a Firebase project administrator can assign the two roles. See the [operations handover](HANDOFF.md) for access, publishing, release checks and recovery.
+
+## Manual deployment
+
+Follow the [Windows CMD release guide](RELEASE.md) for setup, testing, publishing Hosting and Firestore rules, assigning the second admin and rolling back. GitHub Actions runs tests only.
+
+## Local preview
+
+Use `main` for releases. The storefront uses HTML, CSS and plain JavaScript in `public/`. Firebase Hosting serves the pages, Firebase Authentication handles accounts, Firestore stores the shop and customer lists, and Cloudinary serves uploaded product photos.
+
+For a sample preview run `python -m http.server 8000 --directory public` and open [localhost](http://localhost:8000/). Use the emulator suites below for Firebase behaviour. Keep production user data and service account credentials out of the repository.
+
+[Adapt the shop](REUSE.md) · [Photo setup](ADMIN-TEST.md#cloudinary-product-photos)
+
 ## Run the local checks
 
-Run `npm test` for fast checks or follow the [full setup](../README.md#automated-tests) for `npm run test:ci`. All emulator commands explicitly select the demo project.
+Run commands from the repository root. Use the demo project for all Firebase tests.
+
+### Automated tests
+
+Run `npm test` from the repository root for the fast Node checks. These cover validation, stock, prices, variants, rebranding, shopping lists, order drafts and Hosting configuration.
+
+For the full suite, use Node 24, Java 25 and Python 3.12 on your PATH. Install the dependencies once from the root.
+
+```sh
+npm ci --ignore-scripts
+npm ci --prefix tests/firestore --ignore-scripts
+python -m pip install -r tests/requirements.txt
+python -m playwright install chromium
+```
+
+| Command | Coverage |
+| --- | --- |
+| `npm run test:layout` | Five viewport widths, navigation, social links and simulated owner editing |
+| `npm run test:firebase` | Hosting routes, Firestore permissions and preview data |
+| `npm run test:accounts` | Inventory, role changes, customer accounts, guest orders and offline recovery |
+| `npm run test:photos` | Product photos and a simulated Cloudinary picker |
+| `npm run test:backups` | Owner export, preview, reauthentication, restore and rollback |
+| `npm run test:emulators` | All four Firebase suites |
+| `npm run test:ci` | All Node, layout and Firebase suites in the order used by GitHub Actions |
+
+Stop any manually started emulators before running the Firebase suites. Each suite starts a fresh local session for `demo-bceehairluxe` and shuts it down on exit. The inventory, photo and backup suites each need an empty owner seat. The first run downloads the Firestore emulator.
+
+[Storefront tests](../.github/workflows/test.yml) runs on pull requests targeting `main`, pushes to `main` and manual dispatch. It uses read-only repository access and requires no production credentials. There is no deployment step.
 
 ## How we work
 

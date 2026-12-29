@@ -6,7 +6,7 @@ Start with the [improvement roadmap](docs/ROADMAP.md). It separates owner decisi
 
 1. Run `git status --short --branch` and identify the starting commit. Preserve existing edits. For new work, branch from current `main` and keep unrelated changes separate.
 2. Read the [latest live check](docs/QA.md#live-shop-check), [operating guide](docs/HANDOFF.md) and the files for your task below. Dated lessons may describe old permissions or sample stock. Check current code, [rules](firestore.rules) and tests before drawing conclusions.
-3. Describe the behaviour you expect, reproduce the problem safely and choose a test that would catch it. Use the [setup commands](README.md#automated-tests) once per checkout. Static previews use samples. Run Firebase tests only against `demo-bceehairluxe`.
+3. Describe the behaviour you expect, reproduce the problem safely and choose a test that would catch it. Use the [setup commands](docs/README.md#automated-tests) once per checkout. Static previews use samples. Run Firebase tests only against `demo-bceehairluxe`.
 
 ## Find the change
 

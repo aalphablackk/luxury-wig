@@ -47,6 +47,6 @@ The editor allows 100 products total and up to 30 variants per product. Firestor
 
 ## Releases
 
-Follow the [release instructions](RELEASE.md). Review the [test commands](../README.md#automated-tests) before merging. Emulator tests use disposable accounts. Google sign-in and the Cloudinary picker are simulated in CI. Actual provider login, delivery of reset emails and the final WhatsApp recipient need a live account or device to verify.
+Follow the [release instructions](RELEASE.md). Review the [test commands](README.md#automated-tests) before merging. Emulator tests use disposable accounts. Google sign-in and the Cloudinary picker are simulated in CI. Actual provider login, delivery of reset emails and the final WhatsApp recipient need a live account or device to verify.
 
 If a release breaks the shop, roll back to the last known good version in Firebase Hosting and revert the offending change on GitHub before the next release. Review rules separately. A code rollback does not recover Firestore data, authentication records or deleted media.
