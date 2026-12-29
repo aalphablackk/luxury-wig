@@ -86,8 +86,16 @@ async function backupTask(message, action) {
   }
 }
 
+function readCurrentShop(owner, active) {
+  return captureShop(token, owner.uid, () => {
+    if (!active()) return false;
+    backupStatus.textContent = "Still waiting for Firebase. Retrying once…";
+    return true;
+  });
+}
+
 document.getElementById("downloadBackup").onclick = () => backupTask("Preparing backup…", async (owner, active) => {
-  const snapshot = await captureShop(token, owner.uid);
+  const snapshot = await readCurrentShop(owner, active);
   if (!active()) return;
   const name = downloadShop(snapshot.data, "backup");
   showBackupReminder(true);
@@ -101,7 +109,7 @@ document.getElementById("previewBackup").onclick = () => backupTask("Checking ba
   const contents = await readBackupFile(backupFile.files[0]);
   if (!active()) return;
   const data = validateBackup(JSON.parse(contents));
-  const current = await captureShop(token, owner.uid);
+  const current = await readCurrentShop(owner, active);
   if (!active()) return;
   preview = { data, current };
   document.getElementById("backupSummary").textContent = [

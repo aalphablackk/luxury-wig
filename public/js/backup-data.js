@@ -82,19 +82,43 @@ function shopDocumentRoot() {
   return "projects/" + connection.project + "/databases/(default)/documents";
 }
 
-// Read the owner grant and the four shop documents together. Firestore may reorder them.
-async function captureShop(ownerToken, uid) {
-  const root = shopDocumentRoot();
-  const paths = ["access/owner", ...Object.values(backupPaths)];
-  const response = await fetch(connection.database + "/v1/" + root + ":batchGet", {
+// Retry only reads. A restore may have committed even if its response never arrived.
+async function readBackupRows(documents, ownerToken, onRetry) {
+  const url = connection.database + "/v1/" + shopDocumentRoot() + ":batchGet";
+  const options = {
     method: "POST",
     headers: { Authorization: "Bearer " + ownerToken, "Content-Type": "application/json" },
-    body: JSON.stringify({ documents: paths.map(path => root + "/" + path) }),
-    cache: "no-store", redirect: "error", signal: AbortSignal.timeout(15000),
-  });
-  if (!response.ok) throw new Error("Cannot read shop data. Check owner access and reconnect.");
+    body: JSON.stringify({ documents }),
+    cache: "no-store", redirect: "error",
+  };
+
+  const timeouts = [25000, 45000];
+  for (const [attempt, timeout] of timeouts.entries()) {
+    if (attempt && onRetry && !onRetry()) throw new Error("Session ended.");
+    const signal = AbortSignal.timeout(timeout);
+    try {
+      const response = await fetch(url, { ...options, signal });
+      if (response.ok) return await response.json();
+      if (response.status === 401 || response.status === 403) {
+        throw new Error("Cannot read shop data. Check owner access and sign in again.");
+      }
+      if (![408, 500, 502, 503, 504].includes(response.status)) {
+        throw new Error("Firebase rejected the backup request. Check your dashboard access.");
+      }
+    } catch (error) {
+      if (!signal.aborted && error.name !== "TimeoutError" && !(error instanceof TypeError)) throw error;
+    }
+  }
+  throw new Error("Could not reach Firebase after two attempts. Check your connection and try again. No shop data was changed.");
+}
+
+// Read the owner grant and the four shop documents together. Firestore may reorder them.
+async function captureShop(ownerToken, uid, onRetry) {
+  const root = shopDocumentRoot();
+  const paths = ["access/owner", ...Object.values(backupPaths)];
+  const rows = await readBackupRows(paths.map(path => root + "/" + path), ownerToken, onRetry);
   const docs = new Map();
-  for (const row of await response.json()) {
+  for (const row of rows) {
     if (row.found) docs.set(row.found.name, row.found);
     else if (row.missing) docs.set(row.missing, null);
   }

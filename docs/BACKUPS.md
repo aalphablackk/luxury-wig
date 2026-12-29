@@ -11,6 +11,10 @@ Use [the dashboard](https://bceehairluxe.web.app/admin) on a trusted device. Sig
 
 The reminder checks the last download request on this browser when the owner signs in. It appears on first use and after seven days. Browser storage holds the date, not the backup. Clearing browser data resets the reminder. There is no scheduled job, email reminder or automatic cloud upload. Confirm that the download completed even if the reminder resets.
 
+## If the download stalls
+
+The dashboard allows 25 seconds for the first read and 45 seconds for one retry on a timeout or temporary connection failure. Leave the tab open. If both attempts fail, check your connection and click **Download backup** again. If access is denied, sign in again as the owner. A failed read leaves the reminder unchanged. Restore writes are never retried automatically.
+
 ## Contents and limits
 
 | Included | Excluded |
