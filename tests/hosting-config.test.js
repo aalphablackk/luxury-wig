@@ -5,8 +5,10 @@ const vm = require("node:vm");
 for (const page of ["admin", "index", "catalogue"]) {
   const html = fs.readFileSync("public/" + page + ".html", "utf8");
   assert.match(html, /js\/store\.js[\s\S]*js\/settings\.js/);
+  assert.ok(html.includes('rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"'));
   assert.doesNotMatch(html, /\son[a-z]+\s*=/i);
 }
+assert.ok(fs.existsSync("public/favicon.svg"));
 const headers = require("../firebase.json").hosting.headers.find(entry => entry.source === "**").headers;
 const policy = headers.find(header => header.key === "Content-Security-Policy").value;
 assert.match(policy, /script-src-attr 'none'/);

@@ -8,6 +8,8 @@ Save the checkout number in international format, including the country code. Co
 
 ## Set up a separate shop
 
+Replace [favicon.svg](../public/favicon.svg) with the new brand icon. The storefront, catalogue and dashboard share this file.
+
 1. Copy the repository. Give the new business its own Firebase project, Authentication users, Firestore database, Hosting site and Cloudinary account. Do not copy user records, role documents, local emulator exports or private credentials.
 2. Set the default project in `.firebaserc` and the matching `storeProject` in [store.js](../public/js/store.js). The app accepts the project's two default HTTPS Hosting domains. Review the explicit allowlist in [settings.js](../public/js/settings.js) before using a custom domain. Keep the local demo project separate.
 3. In the same store file, set the fallback name and social links, a new stable `shopId`, `shopLocale` and `currencySymbol`. Keep the ID when renaming an existing shop so saved bags keep working. The current price editor uses positive whole units.
