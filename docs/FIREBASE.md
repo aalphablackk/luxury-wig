@@ -1,8 +1,10 @@
 # Firebase Hosting, Firestore and service limits
 
+Use the [manual deployment guide](RELEASE.md) for live releases. Earlier exercises below use the local demo project.
+
 ## Two dashboard accounts
 
-Follow [the manual setup and tests](ADMIN-TEST.md) for one owner and an optional second administrator. A separate permission controls whether the second person can change the order destination. The owner record continues to work without a migration.
+Follow [the manual setup and tests](ADMIN-TEST.md) for one owner and an optional second administrator. Both can edit inventory and branding. Only the owner can change or disable the order destination. The owner record continues to work without a migration.
 
 ## Single-owner setup
 
@@ -64,7 +66,7 @@ node tests/firestore/admin-demo.js
 
 Only the public WhatsApp number belongs in this settings record. Only the designated active owner can read the owner record. The rules recheck the active role and checkout permission on every save. Never place the demo provisioning script or role grants in the public directory.
 
-The WhatsApp dashboard and checkout target only https://bceehairluxe.web.app and https://bceehairluxe.firebaseapp.com. The dashboard checks the project ID in Hosting’s /__/firebase/init.json before showing login. For another shop, change storeProject in public/js/settings.js and review its Hosting domains. Never paste service credentials into the website.
+The WhatsApp dashboard and checkout target only https://bceehairluxe.web.app and https://bceehairluxe.firebaseapp.com. The dashboard checks the project ID in Hosting’s /__/firebase/init.json before showing login. For another shop, change storeProject in public/js/store.js and review its Hosting domains. Never paste service credentials into the website.
 
 Before publishing, compare the live Firestore rules with firestore.rules and preserve any existing access requirements. Verify that visitors cannot write roles or settings. Apply reviewed rules before assigning real roles and releasing Hosting. Use verified email/password accounts and follow the [owner setup](#single-owner-setup). Confirm the correct destination in a guest WhatsApp draft before accepting orders. Guest checkout needs no Firebase sign-in. Test email login, password reset and Google sign-in after deployment.
 

@@ -1,48 +1,41 @@
 # bcee_hairluxe
 
-**A mobile-first wig boutique for shoppers in Nigeria.** bcee_hairluxe lets shoppers compare textures, see a style from different angles and choose a colour and length at a price in naira. The first release will take orders through WhatsApp.
+A mobile-first wig shop for customers in Nigeria. Choose a colour and length, review prices in naira and send a WhatsApp enquiry without creating an account.
 
-[Visit the storefront](https://bceehairluxe.web.app/) · [Explore all wigs](https://bceehairluxe.web.app/catalogue.html)
+[Visit the shop](https://bceehairluxe.web.app/) · [Browse wigs](https://bceehairluxe.web.app/catalogue.html) · [Dashboard](https://bceehairluxe.web.app/admin) · [Latest checks](https://github.com/aalphablackk/luxury-wig/actions/workflows/test.yml)
 
-![The bcee_hairluxe wig collection, with long black waves against a blush background](public/images/guide.webp)
+![Three featured wig styles](public/images/collection.jpg)
 
-**Current availability** · The preview uses eight sample styles, twelve colour and length combinations, illustrative prices and stock counts, and AI-generated photos. Shoppers can review an enquiry locally. The shop’s WhatsApp number is still unconnected.
+## Shopping and fulfilment
 
-## The shopping experience
+1. Search by name or filter the catalogue by texture, colour and length. Select an available variant to add it to the bag. A wishlist can also hold a style before choosing a length.
+2. Preview a single item or the whole bag. The draft includes quantities, prices and the subtotal before delivery. Customers can include photo links or share images separately on supported devices.
+3. Checkout reads the saved WhatsApp number and checks the inventory version again. If stock changed, refresh and review the bag. The customer chooses whether to send the message in WhatsApp.
+4. The seller confirms availability, delivery charges and payment, then updates stock in the dashboard. A draft does not create a paid order or reserve inventory.
 
-- **The Wig Edit** features five portraits with front and back views. Body Wave starts at ₦85,000.
-- **All wigs** opens the complete collection. Shoppers can search by name, combine texture, colour and length filters, and sort by price.
-- **Product details** show the selected colour, available lengths, lace type, price and stock. Sold-out lengths stay visible for comparison.
-- **Wishlist and bag** remember your choices in the same browser. Tap a heart to save a look now and choose a length later. Save two colours separately to compare their photos and prices.
-- **The wig guide** explains how to measure length, compare textures and care for a wig.
+Guest selections stay in the browser. Optional email or Google sign-in lets a customer save their bag and wishlist across devices.
 
-## One style, two colours
+## Running the shop
 
-| Body Wave in Natural black | Body Wave in Chestnut brown |
+| Access | Capabilities |
 | --- | --- |
-| <img src="public/images/wave.webp" alt="Natural black Body Wave" width="220"> | <img src="public/images/wave-chestnut.webp" alt="Chestnut brown Body Wave" width="220"> |
-| 18 inches · ₦105,000 | 18 inches · ₦115,000 |
+| Owner | Manage published products, drafts, stock, Cloudinary photos, branding, policies, socials and the checkout number |
+| Second admin | Manage products, drafts, stock, photos, branding and policies. View the WhatsApp number only |
+| Customer or guest | Browse, save choices and prepare orders |
 
-## From browsing to an order
+The dashboard has a separate email and password sign-in. Only a Firebase project administrator can assign the two roles. See the [operations handover](docs/HANDOFF.md) for access, publishing, release checks and recovery.
 
-1. The shopper chooses an available option and quantity or prepares an enquiry for the whole bag. No account is required.
-2. **Preview WhatsApp order** shows each photo alongside the selection. The message lists quantities, prices and a subtotal before delivery. Shoppers can add photo links, save the pictures or share the files on supported devices.
-3. Once the shop number is connected, the shopper can review the draft in WhatsApp and decide whether to send it. The business confirms stock, price and delivery costs before payment.
-4. The business verifies payment, dispatches the wig and updates the remaining stock. The owner will manage products through a planned admin page.
+## Manual deployment
 
-## Technology stack
+Follow the [Windows CMD release guide](docs/RELEASE.md) for setup, testing, publishing Hosting and Firestore rules, assigning the second admin and rolling back. GitHub Actions runs tests only.
 
-| Product area | Technology | Status |
-| --- | --- | --- |
-| Storefront and interactions | HTML, CSS and plain JavaScript | Working preview |
-| Saved favourites and bag | Browser local storage | Working preview |
-| Order enquiries | WhatsApp | Local draft with photos, shop connection pending |
-| Hosting | Firebase Hosting | Public sample collection available |
-| Guest, shopper and admin accounts | Firebase Authentication | Planned |
-| Shared catalogue, stock, bags and wishlists | Cloud Firestore | One sample product saved. Storefront connection planned. |
-| Product photography | Cloudinary Media Library | Planned |
+## Development
 
-[Product workflow](docs/WORKFLOW.md) · [Design brief](docs/DESIGN.md) · [Roadmap](docs/ROADMAP.md) · [Technical README](docs/README.md)
+Use `main` for releases. The storefront uses HTML, CSS and plain JavaScript in `public/`. Firebase Hosting serves the pages, Firebase Authentication handles accounts, Firestore stores the shop and customer lists, and Cloudinary serves uploaded product photos.
+
+For a sample preview run `python -m http.server 8000 --directory public` and open [localhost](http://localhost:8000/). Use the emulator suites below for Firebase behaviour. Keep production user data and service account credentials out of the repository.
+
+[Technical guide](docs/README.md) · [Adapt the shop](docs/REUSE.md) · [Photo setup](docs/ADMIN-TEST.md#cloudinary-product-photos)
 
 ## Automated tests
 

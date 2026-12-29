@@ -2,9 +2,9 @@
 
 ## Everyday changes
 
-Sign in at `/admin` as the owner. Edit the name, logo, accent, announcement, featured heading, contacts, socials, delivery information and policies. Leave unused links blank. Use Inventory to set product photos, descriptions, options, prices, stock and visibility. A saved draft stays private. Preview the shop in a separate guest window.
+Sign in at `/admin` as the owner or second administrator. Edit the name, logo, accent, announcement, featured heading, contacts, socials, delivery information and policies. Leave unused links blank. Use Inventory to set product photos, descriptions, options, prices, stock and visibility. A saved draft stays private. Preview the shop in a separate guest window.
 
-Save the checkout number in international format, including the country code. Confirm the recipient on a phone before taking orders. The owner can delegate this one setting to the second admin. Customers can order as guests. The WhatsApp message is editable and reserves no stock. Verify price, availability and payment before fulfilment.
+Save the checkout number in international format, including the country code. Confirm the recipient on a phone before taking orders. Only the owner can change or disable checkout. Customers can order as guests. The WhatsApp message is editable and reserves no stock. Verify price, availability and payment before fulfilment.
 
 ## Set up a separate shop
 
@@ -14,7 +14,7 @@ Replace [favicon.svg](../public/favicon.svg) with the new brand icon. The storef
 2. Set the default project in `.firebaserc` and the matching `storeProject` in [store.js](../public/js/store.js). The app accepts the project's two default HTTPS Hosting domains. Review the explicit allowlist in [settings.js](../public/js/settings.js) before using a custom domain. Keep the local demo project separate.
 3. In the same store file, set the fallback name and social links, a new stable `shopId`, `shopLocale` and `currencySymbol`. Keep the ID when renaming an existing shop so saved bags keep working. The current price editor uses positive whole units.
 4. Enable Email/Password and Google. Select linking for accounts with the same email. In Authentication settings require at least six characters with uppercase, lowercase, numeric and special characters. Leave forced upgrades off to preserve existing logins. A future change to password policy should also update [validation.js](../public/js/validation.js) and its tests. Firebase enforces registration uniqueness. The form trims and lowercases addresses without stripping dots or plus tags.
-5. Deploy the rules and Hosting to the new project. Create the owner in Authentication and set `access/owner` in Firestore with the exact new UID in `uid` and boolean `active` set to true. Optionally set `access/admin` for a different UID, with `canManageCheckout` false unless explicitly delegated. Customers cannot write either document.
+5. Deploy the rules and Hosting to the new project. Create the owner in Authentication and set `access/owner` in Firestore with the exact new UID in `uid` and boolean `active` set to true. Optionally set `access/admin` for a different UID, with `active` set to true for a trusted product and branding editor. Customers cannot write either document.
 6. Configure public information, stock and checkout in the dashboard. Follow the [photo setup](ADMIN-TEST.md#cloudinary-product-photos). Never include the Cloudinary API secret in browser files.
 
 ## Change product types before adding stock

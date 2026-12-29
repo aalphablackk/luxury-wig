@@ -37,23 +37,26 @@ service cloud.firestore {
       allow get: if seat in ['owner', 'admin'] && assigned(seat);
     }
 
+    function canManageShop() {
+      return assigned('owner') || assigned('admin');
+    }
+
+    // Only the owner can change or disable the checkout destination.
     match /settings/store {
       allow get: if true;
-      allow create, update: if (assigned('owner') || (assigned('admin')
-        && get(/databases/$(database)/documents/access/admin).data.canManageCheckout == true))
+      allow create, update: if assigned('owner')
         && request.resource.data.keys().hasOnly(['whatsapp'])
         && request.resource.data.whatsapp is string
         && request.resource.data.whatsapp.matches('^([1-9][0-9]{7,14})?$');
     }
 
-    // The checkout delegate cannot edit public branding.
     function shortText(data, field, limit) {
       return data[field] is string && data[field].size() <= limit;
     }
 
     match /settings/branding {
       allow get: if true;
-      allow create, update: if assigned('owner')
+      allow create, update: if canManageShop()
         && request.resource.data.keys().hasOnly([
           'name', 'accent', 'announcement', 'heading', 'logo', 'email', 'address',
           'about', 'delivery', 'returns', 'instagram', 'tiktok', 'facebook'
@@ -84,8 +87,8 @@ service cloud.firestore {
 
     // Only published inventory is public. The editor commits both lists together.
     match /inventory/{list} {
-      allow get: if list == 'published' || (list == 'drafts' && assigned('owner'));
-      allow create, update: if list in ['published', 'drafts'] && assigned('owner')
+      allow get: if list == 'published' || (list == 'drafts' && canManageShop());
+      allow create, update: if list in ['published', 'drafts'] && canManageShop()
         && request.resource.data.keys().hasOnly(['items'])
         && request.resource.data.items is string
         && request.resource.data.items.size() <= 350000;

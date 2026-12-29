@@ -5,9 +5,8 @@ const { randomUUID } = require("node:crypto");
 
 async function createAccount() {
   const seat = process.argv[2] || "owner";
-  const permission = process.argv[3];
-  if (!["owner", "admin"].includes(seat) || (permission && permission !== "--checkout")) {
-    throw new Error("Use owner, admin or admin --checkout");
+  if (!["owner", "admin"].includes(seat) || process.argv.length > 3) {
+    throw new Error("Use owner or admin");
   }
   await fetch("http://127.0.0.1:8080/", { redirect: "error", signal: AbortSignal.timeout(3000) });
   const environment = await initializeTestEnvironment({
@@ -32,7 +31,6 @@ async function createAccount() {
       await runTransaction(db, async (transaction) => {
         if ((await transaction.get(grant)).exists()) throw new Error("Seat already configured.");
         const fields = { uid: user.localId, active: true };
-        if (seat === "admin") fields.canManageCheckout = permission === "--checkout";
         transaction.set(grant, fields);
       });
       console.log("Local demo email", email);

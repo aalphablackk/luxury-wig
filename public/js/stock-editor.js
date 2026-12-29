@@ -26,16 +26,16 @@ pictureMenu.onchange = () => {
   if (pictureMenu.value) image.src = "/images/" + pictureMenu.value + ".webp";
 };
 
-async function openInventory(owner) {
+async function openInventory() {
   const session = token;
-  stockPanel.hidden = !owner;
+  stockPanel.hidden = false;
   itemForm.hidden = true;
   stockList.replaceChildren();
   stockMessage.textContent = "Loading products…";
   document.getElementById("newItem").disabled = true;
   try {
     const [published, drafts] = await Promise.all([
-      readInventory("published"), owner ? readInventory("drafts", session) : { items: [] },
+      readInventory("published"), readInventory("drafts", session),
     ]);
     if (session !== token) return;
     stockVersions = { published: published.version, drafts: drafts.version };
@@ -163,7 +163,7 @@ async function commitInventory(next, title, message, action) {
     });
     if (result.status === 401 || result.status === 403) {
       signOut();
-      return confirmAction("Save denied", "Sign in again with the owner account.");
+      return confirmAction("Save denied", "Check dashboard access and sign in again.");
     }
     if (!result.ok) throw new Error();
     const data = await result.json();

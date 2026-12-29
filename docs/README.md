@@ -2,14 +2,14 @@
 
 [Product overview](../README.md) · [Current handoff](HANDOFF.md) · [Workflow](WORKFLOW.md) · [Roadmap](ROADMAP.md)
 
-The preview is a static two-page website. It uses HTML, CSS and plain JavaScript. It runs without a package manager, build step, Firebase credentials or a WhatsApp number. Only the files inside `public/` belong in the hosted storefront.
+The two storefront pages and dashboard use plain JavaScript. A local static preview uses sample data. Production uses Firebase and the SDK prepared during deployment. Only the files inside `public/` belong in the hosted storefront.
 
 ## Open the right version
 
 For a fresh checkout, run the following from a parent folder.
 
 ```sh
-git clone --branch feature/firebase-integration https://github.com/aalphablackk/luxury-wig.git
+git clone --branch main https://github.com/aalphablackk/luxury-wig.git
 cd luxury-wig
 ```
 
@@ -17,8 +17,8 @@ For an existing clone, check `git status` first. Preserve any local edits before
 
 ```sh
 git fetch origin
-git switch feature/firebase-integration
-git pull --ff-only origin feature/firebase-integration
+git switch main
+git pull --ff-only origin main
 ```
 
 Open `public/index.html` with Live Server. The tab should read **bcee_hairluxe — The Wig Edit**. Older root-level copies can show a different storefront. Keep both pages on the same address and port for shared wishlist and bag tests. No package installation is required. Older downloadable previews are snapshots. Use the files in this branch for current study and edits.
@@ -36,20 +36,20 @@ Open `public/index.html` with Live Server. The tab should read **bcee_hairluxe �
 | Landing page | [index.html](../public/index.html) and [index.js](../public/js/index.js) display the five portraits, featured cards and length guide. |
 | Catalogue | [catalogue.html](../public/catalogue.html) and [catalogue.js](../public/js/catalogue.js) search, filter and sort before showing batches of eight. |
 | Shop settings | [Reuse guide](REUSE.md) covers public contacts, product attributes and the visual theme. |
-| Product data | [products.js](../public/js/products.js) supplies both pages. It holds the sample products, five featured IDs and the old ID mapping. [options.js](../public/js/options.js) handles choices, photos and naira prices. |
+| Product data | [products.js](../public/js/products.js) supplies fallback samples. [inventory.js](../public/js/inventory.js) loads the published Firestore catalogue. It holds the sample products, five featured IDs and the old ID mapping. [options.js](../public/js/options.js) handles choices, photos and naira prices. |
 | Shared interface | [shop.js](../public/js/shop.js) draws cards, opens the drawer and displays guide, search and wishlist results. |
 | Options | [details.js](../public/js/details.js) handles colour, length, photo, quantity and availability. |
 | Saved selections | [bag.js](../public/js/bag.js) saves individual or grouped variant IDs in `luxury-saved` and rows of `{ id, quantity }` in `luxury-bag`. |
 | Order draft | [order.js](../public/js/order.js) validates rows, totals prices, displays the photos and prepares copying, saving and optional sharing. |
 | Shared presentation | [navigation.js](../public/js/navigation.js), [reveal.js](../public/js/reveal.js) and [style.css](../public/css/style.css) handle menus, entrance effects and responsive styling. |
 
-The Hosting branch starts from the tested `preview/luxury-portrait-rail` storefront. See the [Firebase guide](FIREBASE.md#first-preview) for local and hosted preview commands. The storage keys stay the same so returning shoppers can retrieve earlier selections on the same origin.
+The release branch is `main`. See the [Firebase guide](FIREBASE.md#first-preview) for local and hosted preview commands. The storage keys stay the same so returning shoppers can retrieve earlier selections on the same origin.
 
 ## How a page starts
 
 Both pages use deferred scripts. The browser finishes parsing the HTML, then runs the files in the order listed in each page. The shared scripts provide data, menus, shopping controls and scroll effects. The last script builds the homepage or catalogue.
 
-Load `store.js`, `branding.js`, `products.js`, `options.js`, `navigation.js`, `shop.js`, `bag.js`, `order.js`, `details.js` and `reveal.js` before `index.js` or `catalogue.js`. Event handlers run after setup. Both pages use the same [variants](WORKFLOW.md#products-and-variants). A saved ID is looked up again for its current price and stock.
+Keep the deferred scripts in the order specified by the HTML. Store configuration must load before connection settings. The storefront reads branding and published inventory, restores the shopping session and renders the catalogue. The dashboard checks the role before showing its editor. The [handover](HANDOFF.md) describes the records and release process.
 
 ## Wishlist and exact choices
 
@@ -65,15 +65,7 @@ Configure the number in [Admin → Store settings](FIREBASE.md#whatsapp-checkout
 
 ## Run the local checks
 
-With Node.js installed, run the following from the project root. No packages are required.
-
-```sh
-node tests/variants.test.js
-```
-
-The [test script](../tests/variants.test.js) uses temporary data in memory and checks each local product photo, filters, stock, saved selections and message totals. It leaves the browser bag untouched. See [QA](QA.md) for the separate browser checks.
-
-The separate [Firestore exercise](FIREBASE.md#firestore-access-exercise) uses test-only packages and a local database emulator. It requires no production login.
+Run `npm test` for fast checks or follow the [full setup](../README.md#automated-tests) for `npm run test:ci`. All emulator commands explicitly select the demo project.
 
 ## How we work
 

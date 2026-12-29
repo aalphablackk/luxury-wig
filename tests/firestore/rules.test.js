@@ -76,7 +76,7 @@ async function checkSettings(environment, guest, shopper) {
   await assertFails(updateDoc(published, { hidden: true }));
   await assertFails(updateDoc(drafts, { items: 10 }));
   await assertFails(deleteDoc(published));
-  console.log("PASS public catalogue, private drafts and owner-only writes");
+  console.log("PASS public catalogue, private drafts and unassigned writes denied");
   const brand = doc(owner, "settings/branding");
   const profile = {
     name: "Bcee Hairluxe", accent: "#64172d", announcement: "", heading: "", logo: "",
@@ -93,7 +93,7 @@ async function checkSettings(environment, guest, shopper) {
     await assertFails(setDoc(doc(visitor, "settings/branding"), profile));
   }
   await assertFails(deleteDoc(brand));
-  console.log("PASS owner-only branding, public read and invalid profile rejection");
+  console.log("PASS branding permissions, public read and invalid profile rejection");
   const grant = doc(owner, "access/owner");
   assert.equal((await getDocFromServer(grant)).data().uid, "owner");
   await assertFails(updateDoc(grant, { uid: "shopper" }));
@@ -134,22 +134,32 @@ async function checkSecondAdmin(environment) {
   const path = "access/admin";
   const grant = doc(admin, path);
   const settings = doc(admin, "settings/store");
-  const original = { uid: "assistant", active: true, canManageCheckout: false };
+  const original = { uid: "assistant", active: true };
   const number = { whatsapp: "12025550123" };
   await assertFails(setDoc(grant, original));
   await environment.withSecurityRulesDisabled(async (context) => {
     await setDoc(doc(context.firestore(), path), original);
   });
   assert.deepEqual((await getDocFromServer(grant)).data(), original);
+  const branding = doc(admin, "settings/branding");
+  const drafts = doc(admin, "inventory/drafts");
+  const published = doc(admin, "inventory/published");
+  await updateDoc(branding, { name: "Updated shop" });
+  await updateDoc(drafts, { items: "[]" });
+  await setDoc(published, { items: "[]" });
+  assert.equal((await getDocFromServer(drafts)).data().items, "[]");
+  await assertFails(updateDoc(branding, { whatsapp: number.whatsapp }));
   await assertFails(updateDoc(grant, { canManageCheckout: true }));
   await assertFails(setDoc(settings, number));
+  await assertFails(updateDoc(settings, { whatsapp: "" }));
+  await assertFails(deleteDoc(settings));
+
+  // An older grant must never restore checkout access.
   await environment.withSecurityRulesDisabled(async (context) => {
     await updateDoc(doc(context.firestore(), path), { canManageCheckout: true });
   });
-  await assertFails(updateDoc(doc(admin, "settings/branding"), { name: "No" }));
-  await assertFails(getDocFromServer(doc(admin, "inventory/drafts")));
-  await assertFails(setDoc(doc(admin, "inventory/published"), { items: "[]" }));
-  await setDoc(settings, number);
+  await assertFails(updateDoc(settings, { whatsapp: "12025550124" }));
+  await assertFails(updateDoc(settings, { whatsapp: "" }));
   await assertFails(getDocFromServer(doc(admin, "access/owner")));
   await assertFails(setDoc(doc(admin, "access/owner"), original));
   await environment.withSecurityRulesDisabled(async (context) => {
@@ -157,7 +167,11 @@ async function checkSecondAdmin(environment) {
   });
   await assertFails(setDoc(settings, number));
   await assertFails(getDocFromServer(grant));
-  console.log("PASS second admin view-only, delegated checkout, no self-promotion and suspension.");
+  await assertFails(getDocFromServer(drafts));
+  await assertFails(updateDoc(drafts, { items: "[]" }));
+  await assertFails(updateDoc(published, { items: "[]" }));
+  await assertFails(updateDoc(branding, { name: "Suspended" }));
+  console.log("PASS second admin edits inventory and branding, owner-only checkout and suspension.");
 }
 
 async function checkGuestPrivacy(environment, visitor, shopper) {
