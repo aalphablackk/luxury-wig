@@ -3,26 +3,26 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Store settings · Admin</title>
-    <link rel="stylesheet" href="/css/style.css?v=87a">
-    <link rel="stylesheet" href="/css/admin.css?v=87a">
-    <script src="/js/settings.js?v=87a" defer></script>
-    <script src="/js/store.js?v=87a" defer></script>
-    <script src="/js/products.js?v=87a" defer></script>
-    <script src="/js/profile.js?v=87a" defer></script>
-    <script src="/js/confirmation.js?v=87a" defer></script>
-    <script src="/js/inventory.js?v=87a" defer></script>
-    <script src="/js/admin.js?v=87a" defer></script>
-    <script src="/js/stock-editor.js?v=87a" defer></script>
+    <title>Sign in</title>
+    <link rel="stylesheet" href="/css/style.css?v=87b">
+    <link rel="stylesheet" href="/css/admin.css?v=87b">
+    <script src="/js/settings.js?v=87b" defer></script>
+    <script src="/js/store.js?v=87b" defer></script>
+    <script src="/js/products.js?v=87b" defer></script>
+    <script src="/js/profile.js?v=87b" defer></script>
+    <script src="/js/confirmation.js?v=87b" defer></script>
+    <script src="/js/inventory.js?v=87b" defer></script>
+    <script src="/js/admin.js?v=87b" defer></script>
+    <script src="/js/stock-editor.js?v=87b" defer></script>
   </head>
   <body>
     <main>
       <div class="row">
-        <span class="eyebrow">Admin dashboard</span>
+        <span class="eyebrow" id="dashboardLabel" hidden>Admin dashboard</span>
         <a class="link" target="_blank" rel="noopener" id="shopLink" href="/index.html">View shop</a>
       </div>
       <div class="row">
-        <h1 id="shopTitle">Store settings</h1>
+        <h1 id="shopTitle" hidden>Store settings</h1>
         <button type="button" class="link" id="logout" hidden>Sign out</button>
       </div>
       <div id="overview" hidden>

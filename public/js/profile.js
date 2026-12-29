@@ -44,6 +44,6 @@ async function readProfile() {
   return profile;
 }
 
-// Tabs share only whether to show the shortcut. The dashboard checks every login.
+// Shop logout also closes open dashboard sessions. This channel never grants access.
 const adminChannel = typeof BroadcastChannel === "function" && typeof connection !== "undefined" && connection
   ? new BroadcastChannel("shop-dashboard") : null;

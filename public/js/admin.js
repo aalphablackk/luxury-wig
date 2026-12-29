@@ -53,7 +53,6 @@ numberInput.oninput = previewNumber;
 function signOut() {
   token = "";
   clearTimeout(sessionTimer);
-  adminChannel?.postMessage("inactive");
   overview.hidden = editor.hidden = logout.hidden = profileForm.hidden = true;
   stockPanel.hidden = true;
   stockItems = [];
@@ -63,6 +62,8 @@ function signOut() {
   closeItem();
   profileForm.reset();
   shopTitle.textContent = "Store settings";
+  shopTitle.hidden = document.getElementById("dashboardLabel").hidden = true;
+  document.title = "Sign in";
   document.getElementById("panelTitle").textContent = "Sign in";
   settings.reset();
   settings.hidden = true;
@@ -126,12 +127,13 @@ login.onsubmit = async function (event) {
     settings.hidden = false;
     sessionTimer = setTimeout(signOut, 55 * 60 * 1000);
     overview.hidden = logout.hidden = false;
+    shopTitle.hidden = document.getElementById("dashboardLabel").hidden = false;
+    document.title = "Store settings · Admin";
     document.getElementById("panelTitle").textContent = "WhatsApp orders";
     document.getElementById("stock").hidden = true;
     closeItem();
     openInventory(access.seat === "owner");
     loadEditor(access.seat);
-    adminChannel?.postMessage("active");
   } catch {
     notice.textContent = "Could not verify dashboard access. Check your account and connection.";
   } finally {
@@ -275,7 +277,6 @@ profileForm.onsubmit = async function (event) {
 if (adminChannel) {
   adminChannel.onmessage = event => {
     if (token && event.data === "logout") signOut();
-    if (token && event.data === "check") adminChannel.postMessage("active");
   };
   window.addEventListener("pagehide", () => {
     if (token) signOut();

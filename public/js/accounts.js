@@ -45,57 +45,84 @@ async function importGuest(database, uid) {
 }
 
 let shopAuth;
-let adminTabOpen = false;
-let customerIsAdmin = false;
+let stopRoleChecks = () => {};
 
-function refreshSessionNav() {
-  const user = shopAuth?.currentUser;
-  const signedIn = user && !user.isAnonymous;
-  byId("adminLink").hidden = !adminTabOpen && !customerIsAdmin;
-  byId("account").hidden = !shopAuth || (adminTabOpen && !signedIn);
-  byId("account").textContent = signedIn ? "My account" : "Log in";
-  byId("navLogout").hidden = !signedIn && !adminTabOpen;
-  byId("navLogout").onclick = async () => {
-    closeMenus();
-    if (!await confirmAction("Log out?", "End your shop and dashboard sessions in this browser.", "Log out")) return;
-    if (signedIn) {
-      if (savingGuest || localStorage.getItem(guestPendingKey)) {
-        confirmAction("Still saving", "Reconnect and wait for your selections to finish saving before logging out.");
-        return;
-      }
-      try {
-        adminChannel?.postMessage("logout");
-        await shopAuth.signOut();
-        window.location.reload();
-      } catch {
-        confirmAction("Logout failed", "Please try again.");
-      }
+// Create the shortcut only for a server-confirmed role on this shop account.
+function watchDashboardAccess(auth) {
+  stopRoleChecks();
+  const user = auth.currentUser;
+  if (!user || user.isAnonymous) return;
+
+  const roles = new Set();
+  const link = document.createElement("a");
+  link.id = "adminLink";
+  link.href = "/admin";
+  link.textContent = "Admin dashboard";
+  let watching = true;
+
+  function update(seat, snapshot) {
+    if (!watching) return;
+    const role = snapshot?.data();
+    if (role?.uid === user.uid && role.active === true &&
+        !snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites) {
+      roles.add(seat);
     } else {
-      adminChannel?.postMessage("logout");
-      adminTabOpen = false;
-      refreshSessionNav();
+      roles.delete(seat);
     }
+    if (roles.size && auth.currentUser === user) {
+      if (!link.isConnected) byId("sessionNav").prepend(link);
+    } else link.remove();
+  }
+
+  const listeners = ["owner", "admin"].map(seat =>
+    auth.app.firestore().doc("access/" + seat).onSnapshot(
+      { includeMetadataChanges: true },
+      snapshot => update(seat, snapshot),
+      () => update(seat, null)
+    )
+  );
+  stopRoleChecks = () => {
+    watching = false;
+    link.remove();
+    listeners.forEach(unsubscribe => unsubscribe());
   };
 }
 
-async function setupAccount(auth) {
+window.addEventListener("pagehide", () => stopRoleChecks());
+window.addEventListener("pageshow", event => {
+  if (event.persisted && shopAuth) watchDashboardAccess(shopAuth);
+});
+
+function setupAccount(auth) {
   shopAuth = auth;
-  refreshSessionNav();
-  byId("account").onclick = () => showAccount(auth);
   const user = auth.currentUser;
-  if (!user || user.isAnonymous) return;
-  try {
-    for (const seat of ["owner", "admin"]) {
-      const record = await auth.app.firestore().doc("access/" + seat).get({ source: "server" }).catch(() => null);
-      if (record?.data()?.uid === user.uid && record.data().active === true && user === auth.currentUser) {
-        customerIsAdmin = true;
-        refreshSessionNav();
-        break;
-      }
+  const signedIn = user && !user.isAnonymous;
+  const account = byId("account");
+  account.hidden = false;
+  account.textContent = signedIn ? "My account" : "Log in";
+  account.onclick = () => showAccount(auth);
+  byId("navLogout").hidden = !signedIn;
+  if (!signedIn) return;
+
+  watchDashboardAccess(auth);
+  auth.onAuthStateChanged(current => {
+    if (current?.uid !== user.uid) stopRoleChecks();
+  });
+  byId("navLogout").onclick = async () => {
+    closeMenus();
+    if (!await confirmAction("Log out?", "End your shop and dashboard sessions in this browser.", "Log out")) return;
+    if (savingGuest || localStorage.getItem(guestPendingKey)) {
+      confirmAction("Still saving", "Reconnect and wait for your selections to finish saving before logging out.");
+      return;
     }
-  } catch {
-    // If permission cannot be checked, keep the dashboard shortcut hidden.
-  }
+    try {
+      adminChannel?.postMessage("logout");
+      await auth.signOut();
+      window.location.reload();
+    } catch {
+      confirmAction("Logout failed", "Please try again.");
+    }
+  };
 }
 
 function showAccount(auth) {
@@ -185,17 +212,4 @@ function showAccount(auth) {
       feedback.textContent = "Could not request a reset. Check your email and connection.";
     }
   };
-}
-
-if (adminChannel) {
-  adminChannel.onmessage = event => {
-    if (!["active", "inactive"].includes(event.data)) return;
-    adminTabOpen = event.data === "active";
-    refreshSessionNav();
-  };
-  window.addEventListener("pageshow", () => {
-    adminTabOpen = false;
-    refreshSessionNav();
-    adminChannel.postMessage("check");
-  });
 }

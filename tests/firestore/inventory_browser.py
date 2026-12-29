@@ -83,11 +83,28 @@ with sync_playwright() as pw:
     shop = a.context.new_page()
     shop.goto(url + '?emulator=1')
     shop.click('#hamburger')
-    shop.click('#navLogout')
-    shop.click('.confirmation[open] .primary')
-    a.wait_for_selector('#login')
-    assert not errors, errors
-    print('PASS nav dashboard logout', flush=True)
+    shop.wait_for_selector('#account')
+    assert shop.locator('#adminLink').count() == 0
+    assert shop.is_hidden('#navLogout')
+    shop.click('#account')
+    shop.fill('#customerEmail', 'customer-role-test@example.test')
+    shop.fill('#customerPassword', password)
+    shop.get_by_role('button', name='Create account').click()
+    shop.wait_for_function('document.querySelector("#account").textContent === "My account"')
+    shop.click('#hamburger')
+    shop.wait_for_selector('#navLogout')
+    assert shop.locator('#adminLink').count() == 0
+    assert a.is_visible('#settings')
+    assert a.is_visible('#dashboardLabel')
+    a.click('#logout')
+    assert a.is_hidden('#dashboardLabel')
+    a.fill('#login [name=email]', 'customer-role-test@example.test')
+    a.fill('#login [name=password]', password)
+    a.click('#login button')
+    a.get_by_text('Could not verify dashboard access', exact=False).wait_for()
+    assert all(a.is_hidden(selector) for selector in ['#dashboardLabel', '#stockPanel', '#overview', '#settings', '#editor'])
+    print('PASS direct dashboard sign-in denied to customer', flush=True)
+    print('PASS guest and customer have no shortcut with an open owner tab', flush=True)
     v.goto(url + 'catalogue.html?emulator=1')
     v.click('#hamburger')
     v.click('#account')
@@ -100,5 +117,23 @@ with sync_playwright() as pw:
     v.click('#navLogout')
     v.click('.confirmation[open] .primary')
     v.wait_for_function('document.querySelector("#account").textContent==="Log in" && !document.querySelector("#account").hidden')
+    assert v.locator('#adminLink').count() == 0
     assert not errors, errors
     print('PASS nav login role and logout', flush=True)
+
+    credentials = check_output(['node', 'tests/firestore/admin-demo.js', 'admin'], text=True).splitlines()
+    email, password = [x.split()[-1] for x in credentials[-2:]]
+    v.click('#hamburger')
+    v.click('#account')
+    v.fill('#customerEmail', email)
+    v.fill('#customerPassword', password)
+    v.click('#accountForm .primary')
+    v.wait_for_function('document.querySelector("#account").textContent === "My account"')
+    v.click('#hamburger')
+    v.wait_for_selector('#adminLink')
+    response = v.request.patch(
+        'http://127.0.0.1:8080/v1/projects/demo-bceehairluxe/databases/(default)/documents/access/admin?updateMask.fieldPaths=active',
+        headers={'Authorization': 'Bearer owner'}, data={'fields': {'active': {'booleanValue': False}}})
+    assert response.ok
+    v.wait_for_selector('#adminLink', state='detached')
+    print('PASS active second admin and revocation without reload')
