@@ -1,4 +1,4 @@
-# Ecommerce
+# Bcee Hairluxe — Nigerian Wig Storefront
 
 **Bcee Hairluxe** is a mobile-friendly wig shop for customers in Nigeria. Browse styles, compare prices in naira and start an order on WhatsApp without creating an account.
 
