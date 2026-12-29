@@ -1,5 +1,7 @@
 # Preview verification record
 
+See [current dashboard permissions](HANDOFF.md#account-access). The dated checks below describe earlier versions, including the retired checkout delegation option.
+
 ## 25 December 2026 · Two dashboard logins and optional accounts
 
 The local Auth and Firestore emulators accepted separate owner and administrator logins. Chromium verified a delegated destination change, guest checkout, duplicate setup rejection and revocation. Rules tests checked view-only access, delegation, forbidden self-promotion and suspension.

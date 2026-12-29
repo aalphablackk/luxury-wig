@@ -132,6 +132,24 @@ with sync_playwright() as pw:
     v.locator('#account:not([hidden])').filter(has_text='My account').wait_for(state="attached")
     v.click('#hamburger')
     v.wait_for_selector('#adminLink')
+    login(a)
+    assert a.locator('#settings input').is_editable() is False
+    assert a.is_hidden('#settings .primary') and a.is_hidden('#disable')
+    a.fill('#profile [name=name]', 'Updated by administrator')
+    a.click('#profile .primary')
+    a.click('.confirmation[open] .primary')
+    a.get_by_text('Storefront updated', exact=True).wait_for()
+    a.click('.confirmation[open] .primary')
+    a.click('#newItem')
+    for field, value in dict(name='Admin draft', texture='Curly', lace='Full', detail='Test',
+                             colour='Black', length='16', price='87000', stock='5').items():
+        a.fill('#itemForm [name=' + field + ']', value)
+    a.select_option('#itemForm [name=picture]', 'bob')
+    save()
+    login(a)
+    a.wait_for_selector('[aria-label="Edit Admin draft"]')
+    a.get_by_role('heading', name='Updated by administrator').wait_for()
+    print('PASS admin saves branding and a new draft with read-only checkout', flush=True)
     response = v.request.patch(
         'http://127.0.0.1:8080/v1/projects/demo-bceehairluxe/databases/(default)/documents/access/admin?updateMask.fieldPaths=active',
         headers={'Authorization': 'Bearer owner'}, data={'fields': {'active': {'booleanValue': False}}})

@@ -85,19 +85,23 @@ async function dashboardAccess(user) {
     if (!response.ok) continue;
     const fields = (await response.json()).fields;
     if (fields?.uid?.stringValue === user.localId && fields.active?.booleanValue === true) {
-      return { seat, canEdit: seat === "owner" || fields.canManageCheckout?.booleanValue === true };
+      return seat;
     }
   }
 }
 
-function showPermissions(access) {
-  const role = access.seat === "owner" ? "Owner" : "Administrator";
-  document.getElementById("seat").textContent = role + (access.canEdit ? " · Can manage checkout" : " · View only");
-  numberInput.readOnly = !access.canEdit;
-  settings.querySelector(".primary").hidden = !access.canEdit;
-  disable.hidden = !access.canEdit;
-  document.getElementById("hint").hidden = !access.canEdit;
-  document.getElementById("destination").hidden = !access.canEdit;
+function showPermissions(seat) {
+  const owner = seat === "owner";
+  document.getElementById("seat").textContent = owner
+    ? "Owner · Products, storefront and checkout"
+    : "Administrator · Products and storefront only";
+  numberInput.readOnly = !owner;
+  settings.querySelector(".primary").hidden = !owner;
+  disable.hidden = !owner;
+  document.getElementById("hint").textContent = owner
+    ? "Include the country code. Use 8 to 15 digits without spaces or a leading zero."
+    : "Only the owner can change the WhatsApp number or disable checkout.";
+  document.getElementById("destination").hidden = !owner;
 }
 
 login.onsubmit = async function (event) {
@@ -141,8 +145,8 @@ login.onsubmit = async function (event) {
     document.getElementById("panelTitle").textContent = "WhatsApp orders";
     document.getElementById("stock").hidden = true;
     closeItem();
-    openInventory(access.seat === "owner");
-    loadEditor(access.seat);
+    openInventory();
+    loadEditor();
   } catch {
     notice.textContent = "Could not verify dashboard access. Check your account and connection.";
   } finally {
@@ -153,6 +157,7 @@ login.onsubmit = async function (event) {
 };
 
 async function saveRecipient(number) {
+  if (!token || numberInput.readOnly) return;
   const confirmed = number
     ? await confirmAction("Save WhatsApp number?", "New orders will open in WhatsApp for +" + number + ".", "Save number")
     : await confirmAction("Disable checkout?", "Customers will no longer be able to open orders in WhatsApp from the shop.", "Disable checkout");
@@ -210,15 +215,14 @@ function showStock(items) {
   document.getElementById("sold").textContent = items.length - available;
 }
 
-async function loadEditor(seat) {
+async function loadEditor() {
   const session = token;
-  editor.hidden = seat !== "owner";
+  editor.hidden = false;
   profileStatus.textContent = "Loading storefront…";
   try {
     const profile = await readProfile();
     if (session !== token) return;
     shopTitle.textContent = profile.name || store.name;
-    if (seat !== "owner") return;
     for (const key of profileKeys) {
       const input = profileForm.elements.namedItem(key);
       input.value = profile[key] || store[key] || input.defaultValue || "";
@@ -270,7 +274,7 @@ profileForm.onsubmit = async function (event) {
     });
     if ([401, 403].includes(response.status)) {
       signOut();
-      notice.textContent = "Save denied. Check owner access and sign in again.";
+      notice.textContent = "Save denied. Check dashboard access and sign in again.";
       return;
     }
     if (!response.ok) throw new Error();

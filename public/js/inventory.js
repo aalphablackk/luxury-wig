@@ -1,4 +1,4 @@
-// Small catalogue. Only the owner can write the two lists. Drafts are private.
+// Small catalogue. The owner and administrator can edit both lists. Drafts are private.
 const bundled = catalogue.useSamples ? products.slice() : [];
 if (!catalogue.useSamples) {
   products.length = featured.length = featuredIds.length = 0;

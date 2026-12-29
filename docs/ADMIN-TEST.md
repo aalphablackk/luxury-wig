@@ -4,11 +4,11 @@ Use the local Firebase emulators for this exercise. They are separate from the l
 
 ## Start the test shop
 
-From the project folder on the Firebase branch, run the following commands. The project has been tested with Node 24, Java 25 and Firebase CLI 16.0.1.
+From the project folder on main, run the following commands. The project has been tested with Node 24, Java 25 and Firebase CLI 16.0.1.
 
 ```bat
-git switch feature/firebase-integration
-git pull --ff-only origin feature/firebase-integration
+git switch main
+git pull --ff-only origin main
 npm ci --prefix tests/firestore --ignore-scripts
 node tests/firestore/prepare.js
 firebase emulators:start --only auth,firestore,hosting --project demo-bceehairluxe
@@ -27,14 +27,13 @@ Leave this terminal running. If the command prints different ports, use its addr
 | `owner` | `active` | boolean | true |
 | `admin` | `uid` | string | Second person's UID |
 | `admin` | `active` | boolean | true |
-| `admin` | `canManageCheckout` | boolean | true to allow edits, false for view only |
 
 3. Open [Store settings](http://127.0.0.1:5000/admin) with the first login. Set the confirmed WhatsApp destination. Check the country code and confirm the number.
-4. Use a private window to sign in with the second account. Check the role shown. With permission enabled, save a different test destination. With permission disabled, the form is read-only. Sign in again after changing permissions to refresh the controls.
+4. Use a private window to sign in with the second account. Check the role shown. Verify that checkout is read-only, add a draft and save a branding change. Sign in again after changing permissions to refresh the controls.
 5. Open [the catalogue](http://127.0.0.1:5000/catalogue.html?emulator=1). Choose Sleek Bob, add it to the bag and preview the message as a guest. Checkout opens the current destination. Do not send a test message to an unintended recipient.
 6. Set `active` to false on `access/admin`. A previously open session should fail on its next save. The owner remains active. The saved WhatsApp destination stays unchanged until an authorised person changes it.
 
-Only a trusted Firebase project administrator assigns these records. Neither dashboard user can grant a role. No Firebase Console access is needed for someone who only uses the dashboard. These permissions apply to the current WhatsApp settings screen. Inventory editing is a later phase.
+Only a trusted Firebase project administrator assigns these records. Neither dashboard user can grant a role. No Firebase Console access is needed for someone who only uses the dashboard. Both accounts manage inventory and branding. Only the owner controls the WhatsApp destination.
 
 ## Alternative using generated accounts
 
@@ -42,10 +41,10 @@ Skip manual account creation if you use these commands. From a second terminal i
 
 ```bat
 node tests/firestore/admin-demo.js owner
-node tests/firestore/admin-demo.js admin --checkout
+node tests/firestore/admin-demo.js admin
 ```
 
-Omit `--checkout` for a view-only second administrator. Each command prints temporary login details and refuses to replace an existing record. The helper is restricted to local emulators.
+Each command prints temporary login details and refuses to replace an existing record. The helper is restricted to local emulators.
 
 ## Production boundary
 
@@ -59,11 +58,11 @@ Deploy the updated rules and Hosting together. Leave existing owner and admin re
 - Change the WhatsApp number. Cancel first and verify that the current destination stays unchanged. Repeat, choose Save number, then Done. Confirm that a guest draft opens the new recipient without sending. Disabling checkout should leave preview and copy available.
 - As owner, publish the business name, an HTTPS logo URL, accent colour, featured heading, announcement, contact information, social URLs and policies. Use public details only. Blank optional fields hide their content or restore defaults. Reload both shop pages and check the footer, title, logo and order greeting.
 - View shop opens a separate tab. An open dashboard tab never grants a storefront shortcut. Sign in on the shop with an active owner or admin account to see it. Check that it disappears on logout or revocation. The shortcut never shares credentials and requires a fresh login when opened. Firestore enforces every protected write.
-- Confirm the second admin cannot edit branding even when checkout access is enabled. Test invalid social links, missing logo images and long names on mobile.
+- Confirm the second admin can publish branding but cannot edit or disable WhatsApp checkout. Test invalid social links, missing logo images and long names on mobile.
 
 ## Cloudinary product photos
 
-1. Sign in as the store owner at /admin and open Inventory. Edit a product or choose Add product.
+1. Sign in as the owner or administrator at /admin and open Inventory. Edit a product or choose Add product.
 2. Enter the cloud name from your Cloudinary product environment. The browser remembers this public name when you open the picker. Never enter an API secret, password or API key in this field.
 3. Choose Upload or choose next to the front photo. Sign in through Cloudinary if asked. Upload a new public photo or select one from your Media Library and choose Use photo. Repeat for an optional back photo. The picker uses Cloudinary authentication. It needs no unsigned preset.
 4. If the widget is unavailable, paste the original HTTPS image URL from Cloudinary. Use the standard res.cloudinary.com delivery URL with an image extension and simple file names. Wait for the Ready preview. The shop requests a WebP copy limited to 1200 by 1600 pixels with automatic quality. Check transformation permissions if it does not appear.
