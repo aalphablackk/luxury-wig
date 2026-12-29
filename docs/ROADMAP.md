@@ -13,13 +13,13 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 | 3 · Catalogue | Eight sample styles share the same product data as the homepage | Add a ninth sample product with multiple variants. Show more must reveal just one extra card with a photo, name and naira price. Keep five featured looks. |
 | 4 · Options and WhatsApp | Five Body Wave variants, stock checks and local drafts with optional photo links work on both pages | Explain the photo lookup. Confirm the business number and test the recipient, message and files on a real phone before launch. |
 | 5 · Discovery | Colour, length and search match the same variant. Sorting uses the price on the card. | Predict the results for chestnut at 20 and 22 inches. Retest pagination with a larger collection. |
-| 6 · Bag and wishlist | One-tap bookmarks, exact choices, individual removal and quantity limits work locally. | Review a restored sold-out selection together. Test restricted storage, price updates and changes across tabs. |
+| 6 · Bag and wishlist | One-tap bookmarks, exact choices, individual removal, confirmed cart clearing and quantity limits work locally. | Review a restored sold-out selection together. Test restricted storage, price updates and changes across tabs. |
 | 8.1 · Hosting | [Public sample storefront](https://bceehairluxe.web.app/) verified in Chrome | Repeat the catalogue and image checks on a physical phone. See [QA](QA.md). |
 | 8.2 · Product data | [Body Wave saved and verified](QA.md) with five variants | Compare the document ID and five options with the local data. |
 | 8.3 · Firestore access | [Local read verified on both pages](FIREBASE.md#body-wave-preview). Live access remains closed. | Compare the 16-inch price in published, private and invalid modes. Check the fallback with a private product. |
 | 8.4 · Guest identity | [Verified in emulators](FIREBASE.md#guest-shopping) | Import earlier selections, restore both lists and check access from a second browser profile. |
 | 8.5 · Optional accounts | Email and merge tested locally. Google tested with a simulated credential. | Link a guest to email or Google without losing their UID. Test cancellation, recovery and merging into an existing account without duplicating quantities. |
-| 8.6 · Store settings | [Two dashboard roles](ADMIN-TEST.md) and WhatsApp destination tested locally | Add editable branding, social profiles and business information. Test admin access and revocation. |
+| 8.6 · Store settings | [Two dashboard roles](ADMIN-TEST.md) and WhatsApp destination deployed. Owner login confirmed. Both roles tested locally | Add editable branding, social profiles and business information. Test admin access and revocation. |
 | 8.7 · Inventory | Planned | Add and edit products, variants, prices, availability and stock through protected forms. |
 | 8.8 · Product photos | Planned | Select Cloudinary photos, validate them and map images to the appropriate options. |
 | 8.9 · Catalogue integration | Planned | Replace samples with published inventory, check stale selections and verify updates across devices without redeployment. |
@@ -27,9 +27,9 @@ The phase numbers follow the original learning plan. **Version 1 uses WhatsApp f
 
 ## Phase 8 store settings
 
-The [local template](REUSE.md) now reads shared settings from `store.js`. The [WhatsApp dashboard](FIREBASE.md#whatsapp-checkout-demo) works in the emulators. The other settings below remain planned.
+The [local template](REUSE.md) now reads shared settings from `store.js`. The [WhatsApp dashboard](https://bceehairluxe.web.app/admin) is live. The other settings below remain planned.
 
-Under **Admin Dashboard → Store Settings**, let the owner edit the public business name, WhatsApp order number and optional Instagram, TikTok and Facebook profile links. Save these together in `settings/store` in Firestore. Keep private information out of this public document. Allow only authorised admins to write it.
+Under **Admin Dashboard → Store Settings**, let the owner edit the public business name, WhatsApp order number and optional Instagram, TikTok and Facebook profile links. Keep the WhatsApp number in `settings/store` and store branding separately so checkout permissions can remain independent. Keep private information out of this public document. Allow only authorised admins to write it.
 
 - Use the same name in the homepage and catalogue titles, header, accessible home link, footer and WhatsApp greeting. Preserve spaces and punctuation. Require a nonblank name and render it as text. A fresh installation should never display another shop’s name or contact details.
 - Show only configured social links in both footers. Validate HTTPS links against the corresponding platform domains. Validate the international WhatsApp number and show the destination to the admin before saving. Keep draft preview available if the number is missing or invalid, with direct ordering disabled.

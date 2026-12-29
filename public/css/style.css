@@ -1717,3 +1717,40 @@ footer .logo {
   border-radius: 4px;
 }
 #accountForm .link { justify-self: start; }
+
+/* Center confirmations above the shopping drawer or admin settings. */
+dialog.confirmation {
+  width: min(410px, 92vw);
+  height: auto;
+  max-height: 90dvh;
+  margin: auto;
+  padding: clamp(20px, 5vw, 30px);
+  border-radius: 14px;
+  box-shadow: 0 18px 60px #30141a33;
+  animation: none;
+}
+.confirmation h2 {
+  font: 400 1.75rem/1.2 var(--serif);
+  color: var(--wine);
+  margin: 0;
+}
+.confirmation p {
+  margin: 12px 0 24px;
+  overflow-wrap: anywhere;
+}
+.confirmation form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.confirmation button {
+  flex: 1 0 auto;
+  width: auto;
+  min-height: 48px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  border-radius: 5px;
+}
+.confirmation button[value="cancel"] {
+  border: 1px solid #bba9a9;
+}

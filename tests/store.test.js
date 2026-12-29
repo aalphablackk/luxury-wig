@@ -101,9 +101,26 @@ function checkShop() {
   assert.equal(buildOrder(restoreBag()).message.includes("Hello New shop name,"), true);
 }
 
-for (const page of ["index", "catalogue"]) {
-  const run = loadPage(page, {});
-  run(page === "index" ? 'assert.equal(featured.length, 5)' : 'assert.equal(matches.length, 8)');
-  run("(" + checkShop.toString() + ")()");
+async function checkClearCart() {
+  saveLook("blue-40");
+  confirmAction = () => false;
+  await clearCart();
+  assert.equal(restoreBag().length, 1);
+  confirmAction = () => true;
+  await clearCart();
+  assert.equal(restoreBag().length, 0);
+  assert.equal(restoreWishlist()[0], "blue-40");
+  assert.equal(byId("bagCount").textContent, "");
+  assert.ok(!inside.innerHTML.includes("Clear cart"));
 }
-console.log("PASS: both pages, contact links, rebranding, shoe sizes, bag and orders");
+
+async function runTests() {
+  for (const page of ["index", "catalogue"]) {
+    const run = loadPage(page, {});
+    run(page === "index" ? 'assert.equal(featured.length, 5)' : 'assert.equal(matches.length, 8)');
+    run("(" + checkShop.toString() + ")()");
+    await run("(" + checkClearCart.toString() + ")()");
+  }
+  console.log("PASS: both pages, contact links, rebranding, sizes, cart clearing, wishlist and orders");
+}
+runTests().catch(error => { console.error(error); process.exitCode = 1; });

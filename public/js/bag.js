@@ -125,6 +125,24 @@ function removeOne(id) {
   showBag();
 }
 
+async function clearCart() {
+  if (!bag.length) return;
+  const currentKey = bagKey;
+  const contents = JSON.stringify(bag);
+  const units = bag.reduce((total, row) => total + row.quantity, 0);
+  const confirmed = await confirmAction(
+    "Clear cart?",
+    "Remove " + units + (units === 1 ? " item" : " items") + " from your bag? Your wishlist will stay the same.",
+    "Clear cart"
+  );
+  if (!confirmed) return;
+  // A different tab or account may have changed the bag during confirmation.
+  if (currentKey !== bagKey || contents !== JSON.stringify(bag)) return showBag();
+  bag = [];
+  saveShop();
+  showBag();
+}
+
 function showBag() {
   let rows = "";
   let total = 0;
@@ -164,7 +182,10 @@ function showBag() {
     : "";
   openDrawer("Shopping bag", `
     ${rows}${summary}${preview}
-    <button class="link" onclick="drawer.close()">Continue shopping</button>`);
+    <div class="row">
+      <button class="link" onclick="drawer.close()">Continue shopping</button>
+      ${bag.length ? '<button class="link" onclick="clearCart()">Clear cart</button>' : ""}
+    </div>`);
 }
 
 function syncShop() {

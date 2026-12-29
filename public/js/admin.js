@@ -114,8 +114,10 @@ login.onsubmit = async function (event) {
 };
 
 async function saveRecipient(number) {
-  const question = number ? "Route orders to +" + number + "?" : "Disable WhatsApp checkout?";
-  if (!window.confirm(question)) return;
+  const confirmed = number
+    ? await confirmAction("Save WhatsApp number?", "New orders will open in WhatsApp for +" + number + ".", "Save number")
+    : await confirmAction("Disable checkout?", "Customers will no longer be able to open orders in WhatsApp from the shop.", "Disable checkout");
+  if (!confirmed) return;
   settings.inert = true;
   notice.textContent = "Saving…";
   try {
