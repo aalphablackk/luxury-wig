@@ -32,6 +32,8 @@ New passwords require at least six characters including uppercase, lowercase, a 
 
 ## Data and recovery
 
+The owner should use [Backup & restore](BACKUPS.md) every week and before bulk changes. Verify the download and keep it outside the repository. Restoration requires the current owner password and a verified pre-restore copy. The reminder is local to each browser.
+
 | Location | Contents |
 | --- | --- |
 | `inventory/published` and `inventory/drafts` | Published and private draft lists editable by either dashboard role. Both are saved together with version checks. |
@@ -39,7 +41,7 @@ New passwords require at least six characters including uppercase, lowercase, a 
 | `users/{uid}/shopping/current` and `users/{uid}/imports` | Private saved selections and import receipts |
 | Firebase Authentication and Cloudinary | User identities and source media respectively |
 
-The editor allows 100 products total and up to 30 variants per product. Firestore rules also limit the size of each list. Before bulk edits, keep a private dated copy of the affected inventory and settings and preserve original media. Test restoration in an isolated project first. No scheduled data backup is configured. A Hosting rollback restores website files only.
+The editor allows 100 products total and up to 30 variants per product. Firestore rules also limit the size of each list. Before bulk edits, keep a private dated copy of the affected inventory and settings and preserve original media. Practise with demo files in the emulator. Production files are project-specific. No scheduled data backup is configured. A Hosting rollback restores website files only.
 
 ## Releases
 

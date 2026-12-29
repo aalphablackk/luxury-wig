@@ -99,3 +99,12 @@ textarea, select {
 .photoField small { color: var(--wine); }
 .photoField small:empty { display: none; }
 #variantList .photoField { grid-column: 1 / -1; }
+
+#backups { margin-top: 24px; overflow-wrap: anywhere; }
+#backups, #backups * { min-width: 0; }
+#backups details > :not(summary), #restoreForm { margin-top: 16px; }
+#backupReminder, #backupStatus { color: var(--wine); font-weight: 600; }
+#backupStatus:empty { display: none; }
+#backupSummary, #backupContents { white-space: pre-wrap; }
+#backupContents { max-height: 16rem; overflow: auto; padding: 12px; background: var(--base); }
+#backups button { width: fit-content; max-width: 100%; white-space: normal; }

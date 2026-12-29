@@ -31,6 +31,8 @@
       { "source": "/admin/", "destination": "/admin.html" }
     ],
     "ignore": [
+      "**/*-backup-*.json",
+      "**/*-before-restore-*.json",
       "firebase.json",
       "**/.*",
       "**/node_modules/**"

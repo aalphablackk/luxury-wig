@@ -56,9 +56,10 @@ python -m playwright install chromium
 | `npm run test:firebase` | Hosting routes, Firestore permissions and preview data |
 | `npm run test:accounts` | Inventory, role changes, customer accounts, guest orders and offline recovery |
 | `npm run test:photos` | Product photos and a simulated Cloudinary picker |
-| `npm run test:emulators` | All three Firebase suites |
+| `npm run test:backups` | Owner export, preview, reauthentication, restore and rollback |
+| `npm run test:emulators` | All four Firebase suites |
 | `npm run test:ci` | All Node, layout and Firebase suites in the order used by GitHub Actions |
 
-Stop any manually started emulators before running the Firebase suites. Each suite starts a fresh local session for `demo-bceehairluxe` and shuts it down on exit. The inventory and photo suites each need an empty owner seat. The first run downloads the Firestore emulator.
+Stop any manually started emulators before running the Firebase suites. Each suite starts a fresh local session for `demo-bceehairluxe` and shuts it down on exit. The inventory, photo and backup suites each need an empty owner seat. The first run downloads the Firestore emulator.
 
 [Storefront tests](.github/workflows/test.yml) runs on pull requests targeting `main`, pushes to `main` and manual dispatch. It uses read-only repository access and requires no production credentials. There is no deployment step.

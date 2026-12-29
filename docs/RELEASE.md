@@ -80,7 +80,7 @@ python -m playwright install chromium
 npm run test:ci
 ```
 
-Individual commands are `npm run test:layout`, `npm run test:firebase`, `npm run test:accounts` and `npm run test:photos`. Run `npm run test:emulators` for all Firebase suites. They start and stop disposable demo instances. Never point these tests at live data.
+Individual commands are `npm run test:layout`, `npm run test:firebase`, `npm run test:accounts`, `npm run test:photos` and `npm run test:backups`. Run `npm run test:emulators` for all Firebase suites. They start and stop disposable demo instances. Never point these tests at live data.
 
 For an interactive preview, start this command in one terminal and leave it running.
 
@@ -134,6 +134,8 @@ npx --no-install firebase deploy --only hosting --project bceehairluxe
 Both roles can add, publish, unpublish and delete products, edit draft inventory, update prices and stock, and publish branding, social links and policy text. Only the owner can set or disable the WhatsApp destination. The old `canManageCheckout` flag no longer grants permission. No role field belongs in Authentication.
 
 ## Verify and recover
+
+The [owner backup panel](BACKUPS.md) is a Hosting-only update for shops already running the shared-editor rules. Use the combined deployment command if you have not yet published those rules. After release, sign in as the owner, download a first copy and preview it without restoring. Check the panel stays hidden for the second administrator.
 
 - Open the [home page](https://bceehairluxe.web.app/) and [catalogue](https://bceehairluxe.web.app/catalogue.html) in a private window. Hard refresh with Ctrl+F5 if an old dashboard is cached.
 - Check a guest order preview, then verify the WhatsApp destination without sending. Check a normal customer cannot enter the dashboard. Confirm the owner still has checkout controls.

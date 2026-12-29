@@ -8,3 +8,7 @@ node_modules/
 .env
 .env.*
 public/demo-sdk/
+
+# Owner downloads contain private shop data
+*-backup-*.json
+*-before-restore-*.json
