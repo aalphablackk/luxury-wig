@@ -1,0 +1,96 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // First storefront read. A missing publication flag keeps Body Wave private.
+    match /products/wave {
+      allow get: if database == '(default)' && resource.data.get('published', false) == true
+        && resource.data.keys().hasOnly(['name', 'published', 'variants', 'texture', 'wall', 'hasBack', 'detail', 'lace']);
+    }
+
+    // These lists are private shopping preferences, never trusted prices or orders.
+    match /users/{uid}/shopping/current {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['bag', 'saved'])
+        && request.resource.data.bag is list && request.resource.data.bag.size() <= 100
+        && request.resource.data.saved is list && request.resource.data.saved.size() <= 100;
+    }
+
+    // A merge receipt prevents a retry from adding the same guest bag twice.
+    match /users/{uid}/imports/{guestId} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.resource.data.keys().hasOnly(['done'])
+        && request.resource.data.done == true;
+    }
+
+    // Only a trusted project administrator can assign these two seats.
+    function assigned(seat) {
+      let path = /databases/$(database)/documents/access/$(seat);
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'password'
+        && exists(path) && get(path).data.uid == request.auth.uid && get(path).data.active == true;
+    }
+
+    match /access/{seat} {
+      allow get: if seat in ['owner', 'admin'] && assigned(seat);
+    }
+
+    match /settings/store {
+      allow get: if true;
+      allow create, update: if (assigned('owner') || (assigned('admin')
+        && get(/databases/$(database)/documents/access/admin).data.canManageCheckout == true))
+        && request.resource.data.keys().hasOnly(['whatsapp'])
+        && request.resource.data.whatsapp is string
+        && request.resource.data.whatsapp.matches('^([1-9][0-9]{7,14})?$');
+    }
+
+    // The checkout delegate cannot edit public branding.
+    function shortText(data, field, limit) {
+      return data[field] is string && data[field].size() <= limit;
+    }
+
+    match /settings/branding {
+      allow get: if true;
+      allow create, update: if assigned('owner')
+        && request.resource.data.keys().hasOnly([
+          'name', 'accent', 'announcement', 'heading', 'logo', 'email', 'address',
+          'about', 'delivery', 'returns', 'instagram', 'tiktok', 'facebook'
+        ])
+        && shortText(request.resource.data, 'name', 60)
+        && shortText(request.resource.data, 'accent', 7)
+        && shortText(request.resource.data, 'announcement', 140)
+        && shortText(request.resource.data, 'heading', 70)
+        && shortText(request.resource.data, 'logo', 500)
+        && shortText(request.resource.data, 'email', 120)
+        && (request.resource.data.email == '' ||
+          (request.resource.data.email.matches("^[a-zA-Z0-9!#$%&'*+/=?^_{}|~`-]+([.][a-zA-Z0-9!#$%&'*+/=?^_{}|~`-]+)*@([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?[.])+[a-zA-Z]{2,63}$")
+           && request.resource.data.email.matches('^[^@]{1,64}@.+$')))
+        && shortText(request.resource.data, 'address', 180)
+        && shortText(request.resource.data, 'about', 900)
+        && shortText(request.resource.data, 'delivery', 900)
+        && shortText(request.resource.data, 'returns', 900)
+        && shortText(request.resource.data, 'instagram', 300)
+        && shortText(request.resource.data, 'tiktok', 300)
+        && shortText(request.resource.data, 'facebook', 300)
+        && request.resource.data.name.matches('.*[^[:space:]].*')
+        && request.resource.data.accent in ['#64172d', '#174939', '#25365b', '#452852', '#292929']
+        && (request.resource.data.logo == '' || request.resource.data.logo.matches('https://.+'))
+        && (request.resource.data.instagram == '' || request.resource.data.instagram.matches('https://(www[.])?instagram[.]com/.+'))
+        && (request.resource.data.facebook == '' || request.resource.data.facebook.matches('https://(www[.])?facebook[.]com/.+'))
+        && (request.resource.data.tiktok == '' || request.resource.data.tiktok.matches('https://(www[.])?tiktok[.]com/.+'));
+    }
+
+    // Only published inventory is public. The editor commits both lists together.
+    match /inventory/{list} {
+      allow get: if list == 'published' || (list == 'drafts' && assigned('owner'));
+      allow create, update: if list in ['published', 'drafts'] && assigned('owner')
+        && request.resource.data.keys().hasOnly(['items'])
+        && request.resource.data.items is string
+        && request.resource.data.items.size() <= 350000;
+    }
+
+    // No listing, role changes or other client writes.
+  }
+}

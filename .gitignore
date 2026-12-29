@@ -1,0 +1,10 @@
+# Local Firebase CLI cache and logs
+.firebase/
+firebase-debug.log*
+*-debug.log*
+
+# Local development files
+node_modules/
+.env
+.env.*
+public/demo-sdk/

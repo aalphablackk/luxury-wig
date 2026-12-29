@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Shop metadata -->
+    <title>The Wig Edit | bcee_hairluxe</title>
+    <meta name="description" content="Explore featured wigs from bcee_hairluxe. Compare styles, save favourites and send your order on WhatsApp without an account." />
+    <link rel="canonical" href="https://bceehairluxe.web.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="bcee_hairluxe" />
+    <meta property="og:title" content="The Wig Edit | bcee_hairluxe" />
+    <meta property="og:description" content="Explore featured wigs from bcee_hairluxe. Compare styles, save favourites and send your order on WhatsApp without an account." />
+    <meta property="og:url" content="https://bceehairluxe.web.app/" />
+    <meta property="og:image" content="https://bceehairluxe.web.app/images/collection.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Wig Edit" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://bceehairluxe.web.app/images/collection.jpg" />
+    <!-- End shop metadata -->
+    <link rel="preload" href="fonts/playfair.woff" as="font" type="font/woff" crossorigin />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Read shared code first, then run the setup for this page. -->
+    <script src="js/validation.js" defer></script>
+    <script src="js/store.js" defer></script>
+    <script src="js/settings.js" defer></script>
+    <script src="js/profile.js" defer></script>
+    <script src="js/confirmation.js" defer></script>
+    <script src="js/branding.js" defer></script>
+    <script src="js/products.js" defer></script>
+    <script src="js/photos.js" defer></script>
+    <script src="js/inventory.js" defer></script>
+    <script src="js/options.js" defer></script>
+    <script src="js/navigation.js" defer></script>
+    <script src="js/shop.js" defer></script>
+    <script src="js/bag.js" defer></script>
+    <script src="js/order.js" defer></script>
+    <script src="js/details.js" defer></script>
+    <script src="js/reveal.js" defer></script>
+    <script src="js/accounts.js" defer></script>
+    <script src="js/guest.js" defer></script>
+    <script src="js/firestore-preview.js" defer></script>
+    <script src="js/index.js" defer></script>
+  </head>
+  <body id="home">
+    <a class="skip" href="#main">Skip to main content</a>
+    <p id="announcement" hidden></p>
+    <div id="accountBar">
+      <p id="guestStatus" role="status" hidden></p>
+    </div>
+    <p id="previewStatus" role="status" hidden></p>
+    <button id="retryStock" class="primary" hidden>Retry loading products</button>
+    <!-- Shared outline icons. Each button also has a text label for screen readers. -->
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path
+          d="M20.8 4.8a5.6 5.6 0 0 0-8 0l-.8.9-.9-.9a5.6 5.6 0 0 0-8 8L12 21l8.8-8.2a5.6 5.6 0 0 0 0-8Z"
+        />
+      </symbol>
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path d="M4.5 7h15l1.4 14H3.1L4.5 7ZM8 8V6a4 4 0 0 1 8 0v2" />
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M19 5 5 19" />
+      </symbol>
+    </svg>
+
+    <!-- Main navigation, collection menus and shopping tools -->
+    <header>
+      <button
+        class="icon mobile"
+        id="hamburger"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h14" /></svg>
+      </button>
+      <a class="logo" href="#home">Shop</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#home">Home</a>
+        <button data-menu="styles" aria-expanded="false" aria-controls="drop">
+          Shop <span data-copy="items">products</span> <svg><use href="#chevron" /></svg>
+        </button>
+        <button data-menu="edits" aria-expanded="false" aria-controls="drop">
+          Collections <svg><use href="#chevron" /></svg>
+        </button>
+        <button data-menu="guide" aria-expanded="false" aria-controls="drop">
+          Shopping guide <svg><use href="#chevron" /></svg>
+        </button>
+        <div id="sessionNav">
+          <button id="account" hidden>Log in</button>
+          <button id="navLogout" hidden>Log out</button>
+        </div>
+        <div id="drop" hidden>
+          <div id="styles" class="panel" hidden>
+            <div id="styleLinks"></div>
+            <img id="navPhoto" hidden alt="" />
+          </div>
+          <div id="edits" class="panel" hidden></div>
+          <div id="guide" class="panel" hidden></div>
+        </div>
+      </nav>
+      <div class="actions">
+        <button
+          class="icon"
+          aria-label="Search products"
+          data-action="search"
+        >
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="7.6" />
+            <path d="M16 16l5.5 5.5" />
+          </svg>
+        </button>
+        <button
+          class="icon"
+          aria-label="Wishlist"
+          data-action="wishlist"
+        >
+          <svg><use href="#heart" /></svg><span id="savedCount" aria-live="polite"></span>
+        </button>
+        <button class="icon" aria-label="Shopping bag" data-action="bag">
+          <svg><use href="#bag" /></svg><span id="bagCount" aria-live="polite"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="hero" aria-label="Featured collection">
+        <div class="studio">
+          <div class="gallery">
+            <div id="rail" aria-label="Choose a product" role="group">
+              <div class="rod"></div>
+              <!-- Five buttons are created from the featured list in index.js. -->
+            </div>
+            <div class="controls">
+              <button
+                class="icon prev"
+                aria-label="Previous style"
+                data-action="previous"
+              >
+                <svg><use href="#chevron" /></svg>
+              </button>
+              <div id="dots"></div>
+              <button
+                class="icon next"
+                aria-label="Next style"
+                data-action="next"
+              >
+                <svg><use href="#chevron" /></svg>
+              </button>
+              <button
+                class="icon"
+                id="play"
+                aria-label="Play slideshow"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path class="start" d="M6 4 19 12 6 20Z" />
+                  <path class="pause" d="M8 5v14m8-14v14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="copy">
+            <div class="eyebrow" data-copy="collection">Collection</div>
+            <div id="caption" aria-live="polite" aria-atomic="true">
+              <h1 id="name"></h1>
+              <p id="spec"></p>
+              <p id="price"></p>
+            </div>
+            <div class="angles">
+              <button id="front" aria-pressed="true" data-action="front">
+                Front
+              </button>
+              <button id="back" aria-pressed="false" data-action="back">
+                Back
+              </button>
+            </div>
+            <button
+              class="primary"
+              data-action="current"
+            >
+              Shop this look
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Only the five featured products belong on the homepage. -->
+      <section id="shop">
+        <div class="row reveal">
+          <h2 id="featuredHeading">Featured <span data-copy="items">products</span></h2>
+          <a class="link" href="catalogue.html">Explore all <span data-copy="items">products</span></a>
+        </div>
+        <div id="products"></div>
+      </section>
+      <section class="feature-banner reveal" aria-labelledby="guide-heading">
+        <img src="images/guide.webp" alt="" loading="lazy" />
+        <div>
+          <p class="eyebrow">Shopping guide</p>
+          <h2 id="guide-heading">Find your <em><span data-copy="choice">option</span>.</em></h2>
+          <button class="primary" data-action="guide">
+            View <span data-copy="choice">option</span> guide
+          </button>
+        </div>
+      </section>
+    </main>
+    <section id="business" aria-label="Shop information" hidden></section>
+    <footer>
+      <a class="logo" href="#home">Shop</a>
+      <div id="socials" hidden></div>
+      <small>Preview collection · Sample imagery and prices</small>
+    </footer>
+
+    <!-- shop.js fills this shared panel when a shopper opens an item. -->
+    <dialog id="drawer" aria-labelledby="drawerTitle">
+      <div class="row">
+        <h2 id="drawerTitle" tabindex="-1"></h2>
+        <button class="icon" aria-label="Close" data-action="close">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <noscript>Turn on JavaScript to explore the collection.</noscript>
+  </body>
+</html>

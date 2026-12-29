@@ -1,33 +1,71 @@
-# Luxury
+# bcee_hairluxe
 
-A mobile-first wig shop for customers in Nigeria. **Luxury** is the working name.
+**A mobile-first wig boutique for shoppers in Nigeria.** bcee_hairluxe lets shoppers compare textures, see a style from different angles and choose a colour and length at a price in naira. The first release will take orders through WhatsApp.
 
-The first shopping journey is simple. A customer finds a style, checks the texture and length, sees the exact price in naira and reviews the cost of delivery before ordering.
+[Visit the storefront](https://bceehairluxe.web.app/) · [Explore all wigs](https://bceehairluxe.web.app/catalogue.html)
 
-**Status** · Phase 1 — planning. This repository contains project documentation. There is no running storefront or live checkout yet.
+![The bcee_hairluxe wig collection, with long black waves against a blush background](public/images/guide.webp)
 
-## Start here
+**Current availability** · The preview uses eight sample styles, twelve colour and length combinations, illustrative prices and stock counts, and AI-generated photos. Shoppers can review an enquiry locally. The shop’s WhatsApp number is still unconnected.
 
-| If you want to… | Open |
+## The shopping experience
+
+- **The Wig Edit** features five portraits with front and back views. Body Wave starts at ₦85,000.
+- **All wigs** opens the complete collection. Shoppers can search by name, combine texture, colour and length filters, and sort by price.
+- **Product details** show the selected colour, available lengths, lace type, price and stock. Sold-out lengths stay visible for comparison.
+- **Wishlist and bag** remember your choices in the same browser. Tap a heart to save a look now and choose a length later. Save two colours separately to compare their photos and prices.
+- **The wig guide** explains how to measure length, compare textures and care for a wig.
+
+## One style, two colours
+
+| Body Wave in Natural black | Body Wave in Chestnut brown |
 | --- | --- |
-| Pick up the next task | [Current handoff](docs/HANDOFF.md) |
-| See the ten phases and their completion checks | [Roadmap](docs/ROADMAP.md) |
-| Understand the brand and page layout | [Design brief](docs/DESIGN.md) |
-| Trace each feature to a JavaScript concept | [Learning guide](docs/LEARNING.md) |
-| Prepare a preview or release | [Firebase Hosting guide](docs/FIREBASE.md) |
-| Check past decisions and progress | [Worklog](docs/WORKLOG.md) |
+| <img src="public/images/wave.webp" alt="Natural black Body Wave" width="220"> | <img src="public/images/wave-chestnut.webp" alt="Chestnut brown Body Wave" width="220"> |
+| 18 inches · ₦105,000 | 18 inches · ₦115,000 |
 
-## How we build
+## From browsing to an order
 
-Use HTML, CSS, Bootstrap where helpful and plain JavaScript. Firebase Hosting is the deployment target. Start with a small working page and add one behaviour at a time.
+1. The shopper chooses an available option and quantity or prepares an enquiry for the whole bag. No account is required.
+2. **Preview WhatsApp order** shows each photo alongside the selection. The message lists quantities, prices and a subtotal before delivery. Shoppers can add photo links, save the pictures or share the files on supported devices.
+3. Once the shop number is connected, the shopper can review the draft in WhatsApp and decide whether to send it. The business confirms stock, price and delivery costs before payment.
+4. The business verifies payment, dispatches the wig and updates the remaining stock. The owner will manage products through a planned admin page.
 
-1. Agree on the smallest visible change.
-2. Explain the idea and predict the result before writing it.
-3. Write the change together. Review it on a phone and a desktop.
-4. Explain how it works, commit the tested change and update the handoff.
+## Technology stack
 
-## Business boundaries
+| Product area | Technology | Status |
+| --- | --- | --- |
+| Storefront and interactions | HTML, CSS and plain JavaScript | Working preview |
+| Saved favourites and bag | Browser local storage | Working preview |
+| Order enquiries | WhatsApp | Local draft with photos, shop connection pending |
+| Hosting | Firebase Hosting | Public sample collection available |
+| Guest, shopper and admin accounts | Firebase Authentication | Planned |
+| Shared catalogue, stock, bags and wishlists | Cloud Firestore | One sample product saved. Storefront connection planned. |
+| Product photography | Cloudinary Media Library | Planned |
 
-Sample products and simulated orders are for development. Before launch, the business must confirm its product photographs, prices, stock, delivery coverage, returns and customer support details. Real orders need shared records and verified payment status. Browser storage alone cannot do that.
+[Product workflow](docs/WORKFLOW.md) · [Design brief](docs/DESIGN.md) · [Roadmap](docs/ROADMAP.md) · [Technical README](docs/README.md)
 
-Keep customer information, credentials and private notes out of this public repository.
+## Automated tests
+
+Run `npm test` from the repository root for the fast Node checks. These cover validation, stock, prices, variants, rebranding, shopping lists, order drafts and Hosting configuration.
+
+For the full suite, use Node 24, Java 25 and Python 3.12 on your PATH. Install the dependencies once from the root.
+
+```sh
+npm ci --ignore-scripts
+npm ci --prefix tests/firestore --ignore-scripts
+python -m pip install -r tests/requirements.txt
+python -m playwright install chromium
+```
+
+| Command | Coverage |
+| --- | --- |
+| `npm run test:layout` | Five viewport widths, navigation, social links and simulated owner editing |
+| `npm run test:firebase` | Hosting routes, Firestore permissions and preview data |
+| `npm run test:accounts` | Inventory, role changes, customer accounts, guest orders and offline recovery |
+| `npm run test:photos` | Product photos and a simulated Cloudinary picker |
+| `npm run test:emulators` | All three Firebase suites |
+| `npm run test:ci` | All Node, layout and Firebase suites in the order used by GitHub Actions |
+
+Stop any manually started emulators before running the Firebase suites. Each suite starts a fresh local session for `demo-bceehairluxe` and shuts it down on exit. The inventory and photo suites each need an empty owner seat. The first run downloads the Firestore emulator.
+
+[Storefront tests](.github/workflows/test.yml) runs on pull requests targeting `main`, pushes to `main` and manual dispatch. It uses read-only repository access and requires no production credentials. There is no deployment step.
