@@ -1,4 +1,4 @@
-# bcee_hairluxe
+# Ecommerce 
 
 A mobile-first wig shop for customers in Nigeria. Choose a colour and length, review prices in naira and send a WhatsApp enquiry without creating an account.
 
